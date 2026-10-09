@@ -23,4 +23,4 @@ Campsite owners list their campsites and run lotteries for reservation spots. En
 ## Links
 
 - [Repository](https://github.com/CMPUT301F26VECTOR/vector-grid)
-- [Issues](<insert link here>)
+- [Issues]<This link is not working, yet>
