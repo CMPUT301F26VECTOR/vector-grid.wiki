@@ -18,6 +18,8 @@ Campsite owners list their campsites and run lotteries for reservation spots. En
 |Parneet Kaur |parneet5 | Product backlog |
 |Mirah Sayed |na862 | Product backlog |
 | | | UI mockups and storyboards |
+| | | UI mockups and storyboards |
+| | | CRC cards |
 | | | CRC cards |
 
 ## Links
