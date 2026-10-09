@@ -1,6 +1,6 @@
 # Welcome to the vector-grid wiki!
 
-Campsite reservation app for CMPUT 301 (Fall 2026), by team CMPUT301F26VECTOR.
+**Campsite reservation app for CMPUT 301 (Fall 2026), by team CMPUT301F26VECTOR.**
 
 Campsites are vital to Alberta tourism. The province is home to five spectacular national parks, and people love to visit them. But campsites are hard to reserve, and harder still when they have to be booked far in advance. They are also spread out across many different websites and applications.
 
