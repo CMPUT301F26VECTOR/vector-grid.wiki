@@ -1,5 +1,7 @@
 _To be completed by the UI mockups and storyboards team._
 
+TA Guidelines (Delete after implementation):
+
 -Create mockups for the major screens covering all user stories.
 
 -Include relevant user story numbers to connect your designs to the requirements.
