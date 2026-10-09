@@ -2,10 +2,8 @@ _To be completed by the CRC cards team._
 
 TA Guidelines (Delete after implementation):
 
--Create mockups for the major screens covering all user stories.
+Identify important classes based on the user stories.
 
--Include relevant user story numbers to connect your designs to the requirements.
+Create CRC cards describing each class's responsibilities and collaborators.
 
--Create storyboards showing how users move between screens, with clearly labelled transitions.
-
--Include both mockups and storyboards as PNG images in your GitHub Wiki.
+Make sure your analysis covers all user stories.
