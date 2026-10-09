@@ -1,6 +1,6 @@
 # Product Backlog
 
-User stories are taken from the CMPUT 301 Project Problem Description and keep their original IDs. Click ([here](https://ualberta-cmput301.github.io/projects/project_problem_descr.html) to view.
+User stories are taken from the CMPUT 301 Project Problem Description and keep their original IDs. Click [here](https://ualberta-cmput301.github.io/projects/project_problem_descr.html) to view.
 
 **Numbering note:** the problem description uses US 01.03.01 twice (win notification and lose notification). The lose notification is numbered US 01.03.02 here so that every ID is unique.
 
