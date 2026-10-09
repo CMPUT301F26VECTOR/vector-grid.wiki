@@ -9,6 +9,7 @@ We are building [WorkInProg] a mobile application where people can reserve camps
 As per the project description, we do this with a lottery. A campsite owner posts one or more campsites for a block of time and opens a waiting list for a set period, such as a week. When that period ends, our system draws a set number of entrants, for example five, who can then reserve on a first-come, first-served basis. The system notifies the people who were chosen, and anyone who no longer wants to reserve is free to decline. The owner can monitor progress throughout and see the final list of everyone who reserved.
 
 A lottery means you don't have to be first to get a chance to go. You only have to say you are interested, and if you are lucky you will be offered a spot. That gives people the time they need to sign up properly, without the pressure of time.
+
 ### Team Members:
 
 - Parneet Kaur - parneet5
