@@ -2,8 +2,13 @@
 
 Campsite reservation app for CMPUT 301 (Fall 2026), by team CMPUT301F26VECTOR.
 
-Campsite owners list their campsites and run lotteries for reservation spots. Entrants browse campsites, join a lottery's waiting list, and reserve if they are drawn.
+Campsites are vital to Alberta tourism. The province is home to five spectacular national parks, and people love to visit them. But campsites are hard to reserve, and harder still when they have to be booked far in advance. They are also spread out across many different websites and applications.
 
+We are building [WorkInProg] a mobile application where people can reserve campsites that are popular and fill up fast. Our goal is to let people with limitations such as work or disability sign up fairly, without having to sit refreshing a webpage for a chance at a spot.
+
+As per the project description, we do this with a lottery. A campsite owner posts one or more campsites for a block of time and opens a waiting list for a set period, such as a week. When that period ends, our system draws a set number of entrants, for example five, who can then reserve on a first-come, first-served basis. The system notifies the people who were chosen, and anyone who no longer wants to reserve is free to decline. The owner can monitor progress throughout and see the final list of everyone who reserved.
+
+A lottery means you don't have to be first to get a chance to go. You only have to say you are interested, and if you are lucky you will be offered a spot. That gives people the time they need to sign up properly, without the pressure of time.
 ### Team Members:
 
 - Parneet Kaur - parneet5
