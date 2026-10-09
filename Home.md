@@ -14,7 +14,9 @@ Campsite owners list their campsites and run lotteries for reservation spots. En
 
 | Name | GitHub | Part 2 role |
 |---|---|---|
-| | | Product backlog |
+|Samarth Sathya Karthik |samarthsathyakarthik | Product backlog |
+|Parneet Kaur |parneet5 | Product backlog |
+|Mirah Sayed |na862 | Product backlog |
 | | | UI mockups and storyboards |
 | | | CRC cards |
 
