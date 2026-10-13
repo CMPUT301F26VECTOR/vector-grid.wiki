@@ -10,7 +10,7 @@ Each user story is also an issue as directed by the TA. Click [here](https://git
 |---|---|---|---|---|
 | Entrant | 26 | | | |
 | Campsite owner | 24 | | | |
-| Admin | 10 | | | |
+| Admin | 10 | 25 | 1 | 3 |
 | **Total** | **60** | | | |
 
 ## Entrant
@@ -77,13 +77,13 @@ Each user story is also an issue as directed by the TA. Click [here](https://git
 
 | ID | User story | Story points | Risk | Half-way |
 |---|---|---|---|---|
-| US 03.01.01 | As an admin, I want to remove registered campsites. | | | |
-| US 03.02.01 | As an admin, I want to remove profiles. | | | |
-| US 03.03.01 | As an admin, I want to remove images. | | | |
-| US 03.04.01 | As an admin, I want to browse campsites. | | | |
-| US 03.05.01 | As an admin, I want to browse profiles. | | | |
-| US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary. | | | |
-| US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy. | | | |
-| US 03.08.01 | As an admin, I want to review logs of all notifications. | | | |
-| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | | | |
-| US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | | | |
+| US 03.01.01 | As an admin, I want to remove registered campsites. | 2 | Low | No |
+| US 03.02.01 | As an admin, I want to remove profiles. | 2 | Low | No |
+| US 03.03.01 | As an admin, I want to remove images. | 2 | Medium | No |
+| US 03.04.01 | As an admin, I want to browse campsites. | 2 | Low | No |
+| US 03.05.01 | As an admin, I want to browse profiles. | 2 | Low | No |
+| US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary. | 3 | Medium | No |
+| US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy. | 3 | Medium | No |
+| US 03.08.01 | As an admin, I want to review logs of all notifications. | 3 | Medium | No |
+| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | 3 | Medium | Yes |
+| US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | 3 | Medium | No |
