@@ -8,7 +8,7 @@ Each user story is also an issue as directed by the TA. Click [here](https://git
 
 | Actor | Stories | Total points | Half-way stories | Half-way points |
 |---|---|---|---|---|
-| Entrant | 26 | | | |
+| Entrant | 26 |64 |10 |23 |
 | Campsite owner | 24 | | | |
 | Admin | 10 | 25 | 1 | 3 |
 | **Total** | **60** | | | |
