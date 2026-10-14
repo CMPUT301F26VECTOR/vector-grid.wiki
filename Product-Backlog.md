@@ -17,8 +17,8 @@ Each user story is also an issue as directed by the TA. Click [here](https://git
 
 | ID | User story | Story points | Risk | Half-way |
 |---|---|---|---|---|
-| US 01.01.01 | As an entrant, I want to search for campsites. |3 |Medium |Yes |
-| US 01.01.02 | As an entrant, I want to filter campsites by location, date, and number of guests. |5 |Medium |No |
+| US 01.01.01 | As an entrant, I want to search for campsites. |3 |Low |Yes |
+| US 01.01.02 | As an entrant, I want to filter campsites by location, date, and number of guests. |4 |Low |Yes |
 | US 01.01.03 | As an entrant, I want to see a list of campsites based on my filters. |2 |Low |Yes |
 | US 01.01.04 | As an entrant, I want to see campsite summary information including name, location, maximum occupancy, and rating. |1 |Low |Yes |
 | US 01.01.05 | As an entrant, I want to see details of a campsite. | 2 |Low |Yes |
