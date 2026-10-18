@@ -206,96 +206,99 @@
 
 ## Service / controller classes
 
+
 ### CampSearch
 *Search and filtering of campsites.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Search campsites by text | Campsite |
-| Filter by location, date range, number of guests | Availability |
-| Return list of matching campsites with summary info | LocationService |
-| | FirebaseRepository |
+| Search campsites by text | Campsite, FirebaseRepository |
+| Filter campsites by location, date range, and number of guests | Campsite, Availability, LocationService |
+| Return matching campsites with summary information | Campsite, FirebaseRepository |
 
 **US:** 01.01.01, 01.01.02, 01.01.03, 01.01.04
 
 ### LotteryDrawer
-*Draws winners automatically when registration ends.*
+*Automatically draws lottery winners when registration ends.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Detect that a registration period has ended | Lottery |
-| Randomly pick the configured number of winners from the waitlist | WaitingList |
-| Mark winners and losers | Reservation |
-| Send win / lose notifications | Notification |
-| Start the booking period for winners | |
+| Detect when lottery registration has ended | Lottery |
+| Randomly select the configured number of winners from eligible entrants | Lottery, WaitingList |
+| Record winners and non-winners | Lottery, WaitingList |
+| Send win/loss notifications | NotificationService |
+| Start the winners' booking period | Lottery |
 
 **US:** 02.05.01, 01.03.01, 01.03.02
 
 ### QRCodeService
-*Generates and scans QR codes.*
+*Generates and scans QR codes for campsite listings.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Generate a unique QR code encoding the campsite ID | Campsite |
-| Scan a QR code (camera) and resolve it to a campsite | Entrant |
-| Open the campsite details screen from a scan | FirebaseRepository |
+| Generate a unique QR code linked to a campsite | Campsite |
+| Scan a QR code and identify its campsite | Campsite, FirebaseRepository |
+| Retrieve the campsite details after scanning | Campsite, FirebaseRepository |
 
 **US:** 02.02.01, 01.12.01
 
 ### ImageService
-*Image upload, display and removal.*
+*Handles uploading, retrieving, and removing images.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Upload and store campsite promo images and profile images | Campsite, User |
-| Provide image URLs for display | FirebaseRepository |
-| Delete images (admin) | Administrator |
-| List all images for admin browsing | |
+| Upload and store campsite and profile images | Campsite, User, FirebaseRepository |
+| Retrieve images for display | Campsite, User, FirebaseRepository |
+| Delete images when requested by an administrator | Administrator, FirebaseRepository |
+| Retrieve uploaded images for administrator browsing | Administrator, FirebaseRepository |
 
 **US:** 02.01.02, 03.03.01, 03.06.01, 01.07.03
 
 ### LocationService
-*Geolocation for campsites.*
+*Handles campsite locations and map information.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store the owner-provided coordinates | Campsite |
-| Show a campsite on a map | CampSearch |
-| Match campsites to a location filter | |
+| Store and retrieve campsite coordinates | Campsite, FirebaseRepository |
+| Display campsite locations on a map | Campsite |
+| Support location-based campsite filtering | CampSearch, Campsite |
 
 **US:** 02.01.02, 01.01.02, 01.01.04
 
 ### CSVExporter
-*Creates downloadable CSV records.*
+*Creates downloadable CSV records for reservations.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Build a CSV for a reservation confirmation | Reservation |
-| Build a CSV for a cancellation confirmation | Notification |
-| Offer the file for download/share | Entrant |
+| Generate CSV reservation confirmations | Reservation |
+| Generate CSV cancellation confirmations | Reservation |
+| Provide CSV files for download or sharing | Entrant |
 
 **US:** 01.05.02, 01.07.02
 
 ### DeviceAuth
-*Identifies a user by device, without credentials.*
+*Identifies users through their device without requiring login credentials.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Read a stable device ID | User |
-| Look up the profile for that ID, or create one on first launch | FirebaseRepository |
+| Obtain the device identifier | User |
+| Find an existing user profile associated with the device | FirebaseRepository |
+| Create a new user profile when no matching profile exists | User, FirebaseRepository |
 
 **US:** 01.09.01
 
 ### FirebaseRepository
-*Single gateway to Firebase.*
+*Handles storing and retrieving application data in Firebase.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Read/write users, campsites, lotteries, waitlists, reservations, ratings, notifications, messages | All model classes |
-| Provide real-time listeners for status updates | LotteryDrawer, Notification |
-| Delete records (profile deletion, admin removal) | ImageService |
+| Store and retrieve user profiles and campsite information | User, Campsite |
+| Store and retrieve lotteries, waiting lists, availability, and reservations | Lottery, WaitingList, Availability, Reservation |
+| Store and retrieve ratings, notifications, and messages | Rating, Notification, Message |
+| Provide real-time data updates | Lottery, WaitingList, NotificationService |
+| Delete user and campsite records when requested | User, Administrator, Campsite |
 
-**US:** supports all (Firebase integration feature)
+**US:** Supports Firebase integration across the application.
 
 ---
 
