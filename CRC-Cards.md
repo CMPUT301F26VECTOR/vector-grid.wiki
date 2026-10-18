@@ -106,77 +106,101 @@
 | Track lottery results and notify winners and non-winners | LotteryDrawer, NotificationService |
 
 **US:** 01.01.06, 02.04.01, 02.04.02, 02.04.03, 02.04.04, 02.04.05, 02.04.06, 02.04.07
+
 ### WaitingList
 *Entrants who joined a specific lottery.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Add an entrant (check capacity and duplicates) | Lottery |
-| Remove an entrant (leave) | Entrant |
-| Provide entrant list to owner and to the drawer | LotteryDrawer |
-| Track each entrant's status: waiting / won / lost / declined | CampsiteOwner |
+| Add an entrant (checking capacity and duplicate entries) | Lottery, Entrant |
+| Remove an entrant who leaves the lottery | Entrant, Lottery |
+| Provide entrant list to campsite owners and the lottery drawer | CampsiteOwner, LotteryDrawer |
+| Track each entrant's status (waiting, won, lost, declined) | CampsiteOwner, Reservation, LotteryDrawer |
 
 **US:** 01.02.01, 01.02.02, 02.09.01
 
+
 ### Reservation
-*A booking created when a lottery winner confirms dates.*
+*A campsite booking created when a lottery winner selects and confirms available dates.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store entrant, campsite, chosen dates, status (offered / active / declined / past / cancelled / rejected) | Entrant |
-| Let a winner choose campsite (multi-campsite lottery) and dates | Campsite |
-| Let a winner decline | Availability |
-| Cancel or be rejected by owner | Lottery |
-| Require policy acknowledgement before confirming | PolicyAgreement |
-| Trigger confirmation / cancellation / rejection notices and CSV | Notification, CSVExporter |
-| Provide lists by status to entrant and owner | |
+| Store entrant, campsite, selected dates, and reservation status | Entrant, Campsite |
+| Allow lottery winners to select a campsite and available dates | Lottery, Campsite, Availability |
+| Record when a winner declines a reservation offer | Entrant, Lottery |
+| Confirm reservations and update booked dates | Entrant, Availability |
+| Cancel reservations or record owner rejection | Entrant, CampsiteOwner, Availability |
+| Require acknowledgement of campsite policies before confirmation | PolicyAgreement |
+| Generate reservation confirmations and cancellation records | CSVExporter, NotificationService |
+| Provide reservation lists by status to entrants and campsite owners | Entrant, CampsiteOwner |
 
 **US:** 01.04.01, 01.04.02, 01.04.03, 01.05.01, 01.05.02, 01.06.01, 01.06.02, 01.07.01, 01.07.02, 02.07.01, 02.07.02, 02.07.03, 02.08.01, 02.11.01
 
 ### Rating
-*An entrant's rating of a campsite.*
+*An entrant's rating of a campsite they have used.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store score, author, campsite | Entrant |
-| Allow rating only for campsites the entrant has used | Campsite |
-| Feed campsite's average rating | Reservation |
+| Store rating score, entrant, campsite | Entrant, Campsite |
+| Verify that the entrant has used the campsite before rating| Reservation |
+| Provide rating scores for calculating a campsite's average rating | Campsite |
 
 **US:** 01.13.01, 01.01.04
 
+
 ### Notification
-*Message pushed to a user, with a log entry kept for admin review.*
+*A notification sent to a user, with a record stored for later review.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store recipient, sender, type (win, lose, confirmation, cancellation, rejection, owner broadcast), text, timestamp | User |
-| Deliver only if recipient has not opted out | Lottery, LotteryDrawer |
-| Be listed by owner (sent) and admin (all) | Reservation |
-| | FirebaseRepository |
+| Store sender, recipient, notification type, message, and timestamp | User |
+| Record notification delivery status | NotificationService |
+| Store notification records for future retrieval | FirebaseRepository |
+| Provide notification records for owner and administrator history | CampsiteOwner, Administrator, FirebaseRepository |
 
 **US:** 01.03.01, 01.03.02, 01.05.01, 01.05.02, 01.07.02, 01.10.01, 02.08.01, 02.10.01, 02.10.02, 03.08.01
 
-### Message
-*Direct message from an owner to an entrant who reserved their campsite.*
+
+### NotificationService
+*Handles sending notifications to users based on app events and their notification preferences.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store sender, recipient, reservation, text, timestamp | CampsiteOwner |
-| Only allow sending to users with a reservation at that owner's campsite | Reservation |
-| Be listed in the admin message log | Administrator |
+| Send lottery win/loss notifications | Lottery, LotteryDrawer, Notification |
+| Send reservation confirmation, cancellation, and rejection notifications | Reservation, Notification |
+| Send owner announcements to waiting-list entrants | CampsiteOwner, WaitingList, Notification |
+| Check user notification preferences before sending | User |
+| Store sent notifications and their delivery status | Notification, FirebaseRepository |
+| Retrieve notification history for owners and administrators | CampsiteOwner, Administrator, FirebaseRepository |
+
+**US:** 01.03.01, 01.03.02, 01.05.01, 01.05.02, 01.07.02, 01.10.01, 02.08.01, 02.10.01, 02.10.02, 03.08.01
+
+
+### Message
+*A direct message from a campsite owner to an entrant who has reserved their campsite.*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Store sender, recipient, reservation, message text, and timestamp | CampsiteOwner, Entrant, Reservation |
+| Verify that the recipient has a reservation at the owner's campsite | Reservation, Campsite |
+| Store messages for later retrieval | FirebaseRepository |
+| Provide message records for administrator review | Administrator, FirebaseRepository |
 
 **US:** 02.12.01, 03.12.01
 
+
 ### PolicyAgreement
-*App policy and guidelines, plus owner's campsite rules.*
+*Manages application policies, campsite rules, and entrant acknowledgements.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Provide app policy and guidelines text | Entrant |
-| Show campsite rules and cancellation policy | Campsite |
-| Record entrant's acknowledgement before a reservation is confirmed | Reservation |
+| Provide application policies and guidelines | User |
+| Provide campsite rules and cancellation policies | Campsite |
+| Record an entrant's agreement to campsite rules before booking | Entrant, Reservation |
+| Verify policy acknowledgement before reservation confirmation | Reservation |
 
 **US:** 01.11.01, 02.11.01
+
 
 ---
 
