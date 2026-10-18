@@ -96,7 +96,7 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Maintain associated campsites, registration period, booking period, and number of winners | Campsite, CampsiteOwner |
+| Maintain associated campsites, registration period, booking period and number of winners | Campsite, CampsiteOwner |
 | Maintain optional waiting-list capacity | WaitingList |
 | Determine whether lottery registration is open or closed | WaitingList |
 | Allow entrants to join or leave during the registration period | Entrant, WaitingList |
@@ -125,7 +125,7 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store entrant, campsite, selected dates, and reservation status | Entrant, Campsite |
+| Store entrant, campsite, selected dates and reservation status | Entrant, Campsite |
 | Allow lottery winners to select a campsite and available dates | Lottery, Campsite, Availability |
 | Record when a winner declines a reservation offer | Entrant, Lottery |
 | Confirm reservations and update booked dates | Entrant, Availability |
@@ -153,7 +153,7 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store sender, recipient, notification type, message, and timestamp | User |
+| Store sender, recipient, notification type, message and timestamp | User |
 | Record notification delivery status | NotificationService |
 | Store notification records for future retrieval | FirebaseRepository |
 | Provide notification records for owner and administrator history | CampsiteOwner, Administrator, FirebaseRepository |
@@ -167,7 +167,7 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Send lottery win/loss notifications | Lottery, LotteryDrawer, Notification |
-| Send reservation confirmation, cancellation, and rejection notifications | Reservation, Notification |
+| Send reservation confirmation, cancellation and rejection notifications | Reservation, Notification |
 | Send owner announcements to waiting-list entrants | CampsiteOwner, WaitingList, Notification |
 | Check user notification preferences before sending | User |
 | Store sent notifications and their delivery status | Notification, FirebaseRepository |
@@ -181,7 +181,7 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store sender, recipient, reservation, message text, and timestamp | CampsiteOwner, Entrant, Reservation |
+| Store sender, recipient, reservation, message text and timestamp | CampsiteOwner, Entrant, Reservation |
 | Verify that the recipient has a reservation at the owner's campsite | Reservation, Campsite |
 | Store messages for later retrieval | FirebaseRepository |
 | Provide message records for administrator review | Administrator, FirebaseRepository |
@@ -213,7 +213,7 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Search campsites by text | Campsite, FirebaseRepository |
-| Filter campsites by location, date range, and number of guests | Campsite, Availability, LocationService |
+| Filter campsites by location, date range and number of guests | Campsite, Availability, LocationService |
 | Return matching campsites with summary information | Campsite, FirebaseRepository |
 
 **US:** 01.01.01, 01.01.02, 01.01.03, 01.01.04
@@ -293,8 +293,8 @@
 | Responsibilities | Collaborators |
 |---|---|
 | Store and retrieve user profiles and campsite information | User, Campsite |
-| Store and retrieve lotteries, waiting lists, availability, and reservations | Lottery, WaitingList, Availability, Reservation |
-| Store and retrieve ratings, notifications, and messages | Rating, Notification, Message |
+| Store and retrieve lotteries, waiting lists, availability and reservations | Lottery, WaitingList, Availability, Reservation |
+| Store and retrieve ratings, notifications and messages | Rating, Notification, Message |
 | Provide real-time data updates | Lottery, WaitingList, NotificationService |
 | Delete user and campsite records when requested | User, Administrator, Campsite |
 
