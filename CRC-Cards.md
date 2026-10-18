@@ -3,30 +3,31 @@
 ## Model classes
 
 ### User
-*A person using the app, identified by device. Holds role flags.*
+*A person using the app, identified by device. Can hve multiple roles (Entrant, Campsite Owner, Admin).*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store name, email, phone, profile image, device ID, role flags | FirebaseRepository |
-| Identify the user by device ID (no username/password) | DeviceAuth |
-| Update personal info | ImageService |
-| Store notification opt-in/out preference | Notification |
-| Delete own profile | Reservation, WaitingList |
-| Report whether user is entrant, owner and/or admin | |
+| Maintain user profile information and roles | FirebaseRepository |
+| Update personal information and profile image | ImageService, FirebaseRepository |
+| Maintain notification preference (opt in/out) | NotificationService |
+| Request deletion of own profile | FirebaseRepository |
 
 **US:** 01.07.03, 01.08.01, 01.09.01, 01.10.01, 03.11.01
 
 ### Entrant (role view of User)
-*A user acting on behalf of a group who wants to reserve a campsite.*
+*An app user who searches for campsites, join lotteries, and make reservations.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Join / leave a waiting list | WaitingList, Lottery |
-| View active and past reservations | Reservation |
-| Cancel a reservation | Reservation |
+| Join and leave a lottery waiting list | WaitingList, Lottery |
+| View active and past reservations and cancel active reservations | Reservation |
+| Search and filter campsites by location, date and number of guests | Campsite, FirebaseRepository|
 | Give a rating for a campsite | Rating, Campsite |
-| Scan a QR code to view a campsite | QRCodeService |
-| Accept policy before confirming a reservation | PolicyAgreement |
+| Scan a QR code to view a campsite | QRCodeService, Campsite |
+| Confirm agreement to campsite rules and policies before reserving | PolicyAgreement, Reservation |
+| View lottery results and receive win/loss notifications | Lottery, NotificationService|
+| Select available dates and confirm/decline a reservation after winning | Lottery, Availability, Reservation |
+| Receive reservation and cancellation notifications | Reservation, NotificationService|
 
 **US:** 01.01.06, 01.02.01, 01.02.02, 01.06.01, 01.06.02, 01.07.01, 01.12.01, 01.13.01
 
@@ -35,27 +36,28 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Register and update campsites | Campsite |
-| View own list of campsites | Campsite |
-| Create and update lottery listings | Lottery |
-| View waitlist entrants | WaitingList |
+| Register and update campsite listings | Campsite, FirebaseRepository |
+| View own list of campsites | Campsite, FirebaseRepository |
+| Create and manage lotteries including the dates, winner count and waiting list capacity | Lottery |
+| View entrants on campsite waiting lists | WaitingList |
 | View active, past and cancelled reservations | Reservation |
-| Reject a reservation | Reservation, Notification |
+| Reject a reservation and notify the entrant | Reservation, NotificationService |
 | Send notifications to waitlisted entrants and view sent history | Notification |
-| Message a user who is reserving the campsite | Message |
+| Message entrants reserving the campsite | Message |
+| Manage campsite availability and booking dates | Campsite, Availability |
 
 **US:** 02.01.01, 02.03.01, 02.04.06, 02.07.01, 02.07.02, 02.07.03, 02.08.01, 02.09.01, 02.10.01, 02.10.02, 02.12.01
 
 ### Administrator (role view of User)
-*Moderates the application.*
+*Moderates the campsite listings, user accounts and application activity.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Browse all campsites, profiles and uploaded images | Campsite, User, ImageService |
-| Remove campsites, profiles, images | Campsite, User, ImageService |
-| Remove owners who violate policy (and their campsites) | CampsiteOwner, Campsite |
-| Review log of all notifications | Notification |
-| Review log of all owner-to-entrant messages | Message |
+| Browse all campsites, profiles and uploaded images | Campsite, User, ImageService, FirebaseRepository |
+| Remove campsites, user profiles and uploaded images | Campsite, User, ImageService, FirebaseRepository |
+| Remove owners who violate policy (and their assocaited campsites) | CampsiteOwner, Campsite, FirebaseRepository |
+| Review log of all notifications | Notification, FirebaseRepository |
+| Review log of all owner-to-entrant messages | Message, FirebaseRepository |
 
 **US:** 03.01.01, 03.02.01, 03.03.01, 03.04.01, 03.05.01, 03.06.01, 03.07.01, 03.08.01, 03.12.01
 
@@ -64,43 +66,46 @@
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store name, location, description/amenities, max occupancy, price, tags, rules and cancellation policy, optional image | CampsiteOwner |
-| Provide summary info (name, location, max occupancy, rating) | LocationService |
-| Provide full details | ImageService |
-| Compute average rating | Rating |
-| Own its availability schedule | Availability |
-| Own its unique QR code | QRCodeService |
-| Know its lotteries | Lottery |
+| Maintain campsite details including name, location, description, amenities, capacity, price, tags, rules and cancellation policy | CampsiteOwner, FirebaseRepository |
+| Provide summary info (name, location, max occupancy, rating) | ImageService, LocationService |
+| Maintain campsite images | ImageService |
+| Compute average campsite rating | Rating |
+| Maintain campsite availabilty| Availability |
+| Associate a unique promotional QR code with the campsite | QRCodeService |
+| Track associated lotteries| Lottery |
+| Track associated reservations| Reservations|
 
 **US:** 01.01.04, 01.01.05, 02.01.02, 02.01.03, 02.01.04, 02.02.01, 02.03.01
 
 ### Availability
-*Dates a campsite can be booked, set by the owner (calendar view).*
+*Manages the dates a campsite is available for booking.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store the available date ranges | Campsite |
+| Maintain available date ranges | Campsite, CampsiteOwner |
 | Mark dates as booked when a reservation is confirmed | Reservation |
-| Release dates on cancellation or rejection | CampsiteOwner |
-| Report open dates for a given range (used by filters and by winners) | CampSearch |
-| Report booked dates to the owner | |
+| Release dates when reservations are cancelled or rejected | Reservation |
+| Check if requested dates are avialable| CampSearch, Reservation |
+| Provide available dates to the lottery winners| Lottery, Reservation |
+| Report booked dates to the owner | CampsiteOwner, Reservation |
 
 **US:** 01.01.02, 01.04.01, 02.06.01
 
 ### Lottery
-*A time-boxed lottery listing for one or more campsites.*
+*A time-limited lottery for campsite reservations, with registration dates, booking periods, and a specified number of winners.*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store campsites included (one or many), registration period, booking period, number of winners | Campsite |
-| Store optional waitlist capacity | WaitingList |
-| Report whether it is active (registration open) | LotteryDrawer |
-| Accept updates from the owner | CampsiteOwner |
-| Reject joins when waitlist is full | Notification |
-| Record drawn winners and booking deadline | Reservation |
+| Maintain associated campsites, registration period, booking period, and number of winners | Campsite, CampsiteOwner |
+| Maintain optional waiting-list capacity | WaitingList |
+| Determine whether lottery registration is open or closed | WaitingList |
+| Allow entrants to join or leave during the registration period | Entrant, WaitingList |
+| Prevent entries when the waiting list is full | WaitingList |
+| Manage lottery settings updated by the owner | CampsiteOwner |
+| Record selected winners and their booking deadlines | LotteryDrawer, Reservation |
+| Track lottery results and notify winners and non-winners | LotteryDrawer, NotificationService |
 
 **US:** 01.01.06, 02.04.01, 02.04.02, 02.04.03, 02.04.04, 02.04.05, 02.04.06, 02.04.07
-
 ### WaitingList
 *Entrants who joined a specific lottery.*
 
