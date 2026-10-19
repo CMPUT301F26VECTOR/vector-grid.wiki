@@ -3,7 +3,7 @@
 ## Model classes
 
 ### User
-*A person using the app, identified by device. Can hve multiple roles (Entrant, Campsite Owner, Admin).*
+*A person using the app, identified by device. Can have multiple roles (Entrant, Campsite Owner, Admin).*
 
 | Responsibilities | Collaborators |
 |---|---|
