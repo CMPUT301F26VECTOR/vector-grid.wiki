@@ -1,11 +1,1 @@
-_To be completed by the UI mockups and storyboards team._
-
-TA Guidelines (Delete after implementation):
-
--Create mockups for the major screens covering all user stories.
-
--Include relevant user story numbers to connect your designs to the requirements.
-
--Create storyboards showing how users move between screens, with clearly labelled transitions.
-
--Include both mockups and storyboards as PNG images in your GitHub Wiki.
+<img width="11929" height="29626" alt="CMPUT 301 Vector UI Mockup" src="https://github.com/user-attachments/assets/cfdad357-e380-4143-b174-b9a69815cdd7" />
