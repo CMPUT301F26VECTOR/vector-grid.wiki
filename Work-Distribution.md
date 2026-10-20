@@ -35,9 +35,8 @@ This page records which team members worked on each project deliverable.
 *Product Backlog and GitHub issues*
 
 >1. Check all the deliverables for Project Part 2 and make sure everything is there.
->2. Recheck the findings about the issues. I think you were looking at an older version of the page.
->3. Fill in all the issues one by one so they match the Product Backlog table. Add a small note at the end of every issue saying that the estimates in the issue will always be a copy of the ones in the Product Backlog table, and that in case of inconsistency, the figures in the Product Backlog table will be taken as correct.
->4. Fix the issue number inconsistency so that it matches in both places.
+>2. Fill in all the issues one by one so they match the Product Backlog table. Add a small note at the end of every issue saying that the estimates in the issue will always be a copy of the ones in the Product Backlog table, and that in case of inconsistency, the figures in the Product Backlog table will be taken as correct.
+>3. Fix the issue number inconsistency so that it matches in both places.
 
 ## Part 3
 
