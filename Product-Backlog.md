@@ -90,6 +90,6 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 
 ---
 
-_Note: The story points, risk levels and half-way choices above are only estimates. They were somewhat arbitrary, even to us, and future versions of the project will refine them as we go; only progress will show how precise they are. 
+_Note: The story points, risk levels and half-way choices above are only estimates. They were somewhat arbitrary, even to us, and future versions of the project will refine them as we go; only progress will show how precise they are._
 
-**IMPORTANT:** Any changes made to any estimates on this page must also be updated individually in each matching [GitHub issue](https://github.com/CMPUT301F26VECTOR/vector-grid/issues)._
+**IMPORTANT:** Any changes made to any estimates on this page must also be updated individually in each matching [GitHub issue](https://github.com/CMPUT301F26VECTOR/vector-grid/issues).
