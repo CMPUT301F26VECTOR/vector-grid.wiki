@@ -87,3 +87,7 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 03.08.01 | As an admin, I want to review logs of all notifications. | 3 | Medium | No |
 | US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | 3 | Medium | Yes |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | 3 | Medium | No |
+
+---
+
+_Note: The story points, risk levels and half-way choices above are only estimates. They were somewhat arbitrary, even to us, and future versions of the project will refine them as we go; only progress will show how precise they are. Any change made on this page must also be updated individually in each matching [GitHub issue](https://github.com/CMPUT301F26VECTOR/vector-grid/issues)._
