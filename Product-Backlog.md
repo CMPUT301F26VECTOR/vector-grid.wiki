@@ -2,7 +2,7 @@
 
 User stories are taken from the CMPUT 301 Project Problem Description and keep their original IDs. Click [here](https://ualberta-cmput301.github.io/projects/project_problem_descr.html) to view.
 
-Each user story is also an issue as directed by the TA. Click [here](https://github.com/CMPUT301F26VECTOR/vector-grid/issues) to view all issues.
+Each user story is also a GitHub issue as directed by the TA. Click [here](https://github.com/CMPUT301F26VECTOR/vector-grid/issues) to view all issues.
 
 ## Summary
 
