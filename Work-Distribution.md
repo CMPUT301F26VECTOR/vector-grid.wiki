@@ -2,6 +2,7 @@ This page records which team members worked on each project deliverable.
 
 ## Part 2
 
+### Work Distribution by Deliverable
 | Deliverable | Team members |
 |---|---|
 | [Product Backlog](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/Product-Backlog) | Samarth Sathya Karthik, Mirah Sayed, Parneet Kaur |
