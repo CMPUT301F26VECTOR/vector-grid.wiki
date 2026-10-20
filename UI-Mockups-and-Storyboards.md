@@ -8,7 +8,7 @@ The mockups show every screen for each role. The storyboards show how those scre
 
 > **Source:** [CMPUT 301 Vector UI Mockup (Figma)](https://www.figma.com/design/lyzfpRiT4IlCxn89kdX9dt/CMPUT-301-Vector-UI-Mockup) (team access required, contact vtalwar@ualberta.ca)<br>
 > **Figma version:** Oct 18, 10:13 PM<br>
-> **Vector PDF:** [Download the full design as a PDF](https://github.com/user-attachments/files/33733692/CMPUT301-Vector-UI-Mockups-and-Storyboards.pdf) (16 MB, one page per section, stays sharp at any zoom)
+> **Vector PDF:** [Download the full design as a PDF](https://github.com/user-attachments/files/33733692/CMPUT301-Vector-UI-Mockups-and-Storyboards.pdf) (16 MB)
 
 **Contents:** [Entrant UI](#entrant-ui) · [Owner UI](#owner-ui) · [Admin UI](#admin-ui) · [Storyboards](#storyboards)
 
