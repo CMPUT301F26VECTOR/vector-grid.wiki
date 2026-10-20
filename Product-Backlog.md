@@ -62,8 +62,8 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | 3 | medium | no |
 | US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | 2 | low | yes |
 | US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | 8 | High | No |
-| US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | 3 | medium | no |
-| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | | | |
+| US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | 3 | Medium | no |
+| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | 3 | low | yes |
 | US 02.07.02 | As a campsite owner, I want to view a list of past reservations. | 2 | low | yes |
 | US 02.07.03 | As a campsite owner, I want to view a list of cancelled reservations. | 2 | low | yes |
 | US 02.08.01 | As a campsite owner, I want to reject a reservation. | 3 | medium | no |
