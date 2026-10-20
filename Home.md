@@ -2,6 +2,8 @@
 
 **Campsite reservation app for CMPUT 301 (Fall 2026), by team CMPUT301F26VECTOR.**
 
+<img width="600" height="334" alt="WhatsApp Image 2026-10-20 at 15 42 41" src="https://github.com/user-attachments/assets/e18898af-f1c0-4038-ae6c-9c31e8d060fa" />
+
 Campsites are vital to Alberta tourism. The province is home to five spectacular national parks, and people love to visit them. But campsites are hard to reserve, and harder still when they have to be booked far in advance. They are also spread out across many different websites and applications.
 
 We are building [WorkInProg] a mobile application where people can reserve campsites that are popular and fill up fast. Our goal is to let people with limitations such as work or disability sign up fairly, without having to sit refreshing a webpage for a chance at a spot.
