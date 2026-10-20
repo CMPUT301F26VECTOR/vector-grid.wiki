@@ -142,25 +142,3 @@ Each storyboard shows how screens connect: the arrows show navigation between sc
 ### Admin Sequence Diagram
 
 <a href="https://github.com/user-attachments/assets/c7546ec1-d365-4c6c-bfdc-7e3abc42a9f1"><img src="https://github.com/user-attachments/assets/c7546ec1-d365-4c6c-bfdc-7e3abc42a9f1" width="100%" alt="Admin Sequence Diagram"></a>
-
->## AI Assistance Acknowledgement
-
-**Design credit:** 
->All UI mockups and storyboards on this page were designed by **humans**.
-
-**Tool:** 
->Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. Used through Claude in Chrome on October 20, 2026, by Samarth Sathya Karthik. https://claude.ai
-
-
-**Role of the AI tool:**
-> Claude was used to move the existing Figma design onto this wiki page. It exported each screen and storyboard from the October 18, 2026, 10:13 PM version of the Figma file, uploaded the images to GitHub and arranged them on this page. Claude did not create or change any of the designs. At user request, it also checked whether a later version of the Figma file was different for accuracy.
-
-**Prompts given:**
-
->1. The *UI Mockups and Storyboards* wiki page shows the entire Figma design as one large image, which wiki readers cannot read. Recommend the best way to copy the design to the GitHub wiki while keeping its image quality, diagrams and accuracy, and making it readable.
->2. Before starting, give a step-by-step plan for review.
->3. Carry out the plan. Do not save any changes to the wiki page, and provide a preview for review before saving.
->4. Is it possible to embed the Figma file or a PDF viewer directly in a GitHub wiki page?
->5. Export a vector PDF of the full design and link it on the page.
->6. Use the October 18, 2026, 10:13 PM version of the Figma file.
->7. A teammate reported that parts of the Entrant sequence diagram were no longer visible after an October 19 change. Compare that version with the October 18 version and report whether the difference is significant.
