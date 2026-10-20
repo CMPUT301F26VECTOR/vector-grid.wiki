@@ -1,19 +1,5 @@
 # CRC Cards
 
-This page holds the CRC (Class-Responsibility-Collaborator) cards for our **Campsite Reservation System** app. Each card describes one class we plan to build, what it is responsible for, and which other classes it works with. The classes are split into two groups:
-
-- **Model classes** hold the app's data and rules, such as users, campsites, lotteries and reservations.
-- **Service / controller classes** handle actions and outside systems, such as search, lottery draws, notifications, images and Firebase storage.
-
-Each card follows the same layout:
-
-- **Class name**, followed by a one-line description in italics.
-- **Responsibilities**: what the class knows or does.
-- **Collaborators**: the classes it works with to carry out each responsibility.
-- **US**: the user stories the card covers. The IDs match the [Product Backlog](Product-Backlog).
-
-**Entrant**, **CampsiteOwner** and **Administrator** are role views of **User**, not separate accounts, so one user can hold more than one role.
-
 ## Model classes
 
 ### User
