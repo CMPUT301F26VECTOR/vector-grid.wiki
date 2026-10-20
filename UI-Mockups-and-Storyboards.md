@@ -16,7 +16,7 @@ The mockups show every screen for each role. The storyboards show how those scre
 
 ## Entrant UI
 
-Screens an entrant sees, in the order they appear in Figma (18 screens).
+Screens an entrant sees.
 
 <details open>
 <summary>Show / hide Entrant screens</summary>
@@ -56,7 +56,7 @@ Screens an entrant sees, in the order they appear in Figma (18 screens).
 
 ## Owner UI
 
-Screens a campsite owner sees, in the order they appear in Figma (24 screens).
+Screens a campsite owner sees.
 
 <details open>
 <summary>Show / hide Owner screens</summary>
@@ -104,7 +104,7 @@ Screens a campsite owner sees, in the order they appear in Figma (24 screens).
 
 ## Admin UI
 
-Screens an administrator sees, in the order they appear in Figma (7 screens).
+Screens an administrator sees.
 
 <details open>
 <summary>Show / hide Admin screens</summary>
