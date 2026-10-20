@@ -142,3 +142,7 @@ Each storyboard shows how screens connect: the arrows show navigation between sc
 ### Admin Sequence Diagram
 
 <a href="https://github.com/user-attachments/assets/c7546ec1-d365-4c6c-bfdc-7e3abc42a9f1"><img src="https://github.com/user-attachments/assets/c7546ec1-d365-4c6c-bfdc-7e3abc42a9f1" width="100%" alt="Admin Sequence Diagram"></a>
+
+---
+
+_Note: The screens and storyboards above are only a mockup. Future versions of the project will align more closely with the [project problem description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)._
