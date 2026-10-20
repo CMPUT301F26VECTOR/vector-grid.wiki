@@ -145,9 +145,11 @@ Each storyboard shows how screens connect: the arrows show navigation between sc
 
 >## AI Assistance Acknowledgement
 
-**Design credit:** All UI mockups and storyboards on this page were designed by humans.
+**Design credit:** 
+>All UI mockups and storyboards on this page were designed by **humans**.
 
-**Tool:** Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. Used through Claude in Chrome on October 20, 2026, by Samarth Sathya Karthik. https://claude.ai
+**Tool:** 
+>Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. Used through Claude in Chrome on October 20, 2026, by Samarth Sathya Karthik. https://claude.ai
 
 
 **Role of the AI tool:**
