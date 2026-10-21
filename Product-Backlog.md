@@ -38,7 +38,7 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 01.07.02 | As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. |2 |High |No |
 | US 01.07.03 | As an entrant, I want to update my personal information, such as name, email, and phone number, on my profile. |3 |Low |Yes |
 | US 01.08.01 | As an entrant, I want to delete my profile. |2 |Medium |No |
-| US 01.09.01 | As an entrant, I want to be identified by my device, so that I do not have to use a username and password. |3 |Medium |Yes |
+| US 01.09.01 | As an entrant, I want to be identified by my device, so that I do not have to use a username and password. |3 |High |Yes |
 | US 01.10.01 | As an entrant, I want to opt out of receiving notifications. |1 |Low |No |
 | US 01.11.01 | As an entrant, I want to see the app policy and guidelines. |1 |Low |No |
 | US 01.12.01 | As an entrant, I want to view campsite details by scanning the promotional QR code. |3 |High |Yes |
