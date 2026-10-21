@@ -61,16 +61,16 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. | 1 | low | yes |
 | US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | 3 | medium | no |
 | US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | 2 | low | yes |
-| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | 8 | High | No |
+| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | 8 | low | yes |
 | US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | 3 | Medium | no |
-| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | 3 | low | yes |
-| US 02.07.02 | As a campsite owner, I want to view a list of past reservations. | 2 | low | yes |
-| US 02.07.03 | As a campsite owner, I want to view a list of cancelled reservations. | 2 | low | yes |
+| US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | 3 | low | no |
+| US 02.07.02 | As a campsite owner, I want to view a list of past reservations. | 2 | low | no |
+| US 02.07.03 | As a campsite owner, I want to view a list of cancelled reservations. | 2 | low | no |
 | US 02.08.01 | As a campsite owner, I want to reject a reservation. | 3 | medium | no |
 | US 02.09.01 | As a campsite owner, I want to view a list of entrants who have joined the waitlist for my campsite lottery. | 2 | low | yes |
 | US 02.10.01 | As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery. | 5 | high | yes |
 | US 02.10.02 | As a campsite owner, I want to view a list of all notifications I have sent. | 3 | medium | no |
-| US 02.11.01 | As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation. | 2 | low | yes |
+| US 02.11.01 | As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation. | 2 | low | no |
 | US 02.12.01 | As a campsite owner, I want to message a user who is reserving my campsite. | 5 | high | no |
 
 ## Admin
