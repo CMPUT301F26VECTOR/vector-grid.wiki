@@ -9,9 +9,9 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | Actor | Stories | Total points | Half-way stories | Half-way points |
 |---|---|---|---|---|
 | Entrant | 26 | 63 | 11 | 27 |
-| Campsite owner | 24 | 73 | 15 | 38 |
+| Campsite owner | 24 | 73 | 12 | 37 |
 | Admin | 10 | 25 | 1 | 3 |
-| **Total** | **60** | **161** | **27** | **68** |
+| **Total** | **60** | **161** | **24** | **67** |
 
 ## Entrant
 
