@@ -82,10 +82,10 @@ Each card follows the same layout:
 | Provide summary info (name, location, max occupancy, rating) | ImageService, LocationService |
 | Maintain campsite images | ImageService |
 | Compute average campsite rating | Rating |
-| Maintain campsite availabilty| Availability |
+| Maintain campsite availability| Availability |
 | Associate a unique promotional QR code with the campsite | QRCodeService |
 | Track associated lotteries| Lottery |
-| Track associated reservations| Reservations|
+| Track associated reservations| Reservation|
 
 **US:** 01.01.04, 01.01.05, 02.01.02, 02.01.03, 02.01.04, 02.02.01, 02.03.01
 
