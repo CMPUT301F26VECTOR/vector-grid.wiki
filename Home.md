@@ -31,7 +31,7 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 
 ### Project Part 3 Deliverables (Half-Way Checkpoint)
 
-- To be added.
+- [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full Dokka site: https://cmput301f26vector.github.io/vector-grid/)
 
 ### Project Part 4 Deliverables (Final Checkpoint)
 
