@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 44 Kotlin source files in the app (142 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 48 Kotlin source files in the app (161 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -14,12 +14,16 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): _No KDoc yet._
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
+  - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
+  - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
+  - [LocationPickerDialog.kt](#locationpickerdialogkt): The map the picker draws: a function given the current pin (or null) and a callback for when the owner picks a new point.
   - [Lottery.kt](#lotterykt): Model for a campsite lottery.
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile info before it is saved.
+  - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
 - [Firebase and data access](#firebase-and-data-access)
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
@@ -29,7 +33,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 - [Screens and UI](#screens-and-ui)
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
-  - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
+  - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite.
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The small campsite summary card: rating, name, location, available dates and a "days left in lottery" badge.
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's user rating as stars, on both the summary and detailed cards.
@@ -45,7 +49,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and buttons for the owner's screens.
-  - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
+  - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
   - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: first name, last name, email and password.
@@ -445,12 +449,89 @@ Builds one available date range in the shape Firestore and CampSearch use.
 
 </details>
 
+### CampsiteMapPreview.kt
+
+Centre of Alberta, where maps start when there is no pin yet. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteMapPreview.kt))
+
+<details>
+<summary>Show details (5 documented declarations)</summary>
+
+#### val ALBERTA_CENTER
+
+```kotlin
+val ALBERTA_CENTER
+```
+
+Centre of Alberta, where maps start when there is no pin yet.
+
+#### val LocalShowRealMaps
+
+```kotlin
+val LocalShowRealMaps
+```
+
+Whether to draw real Google Maps. It is true in the app. UI tests set it to false
+(with CompositionLocalProvider) so they draw MapPlaceholder instead, and don't
+depend on Google Play services or an API key.
+
+#### fun mapPosition
+
+```kotlin
+fun CampsiteModel.mapPosition(): LatLng?
+```
+
+Gives the campsite's map position, or null if the owner hasn't put it on the map.
+
+
+**Returns**
+
+- the campsite's latitude and longitude, or null
+
+#### fun CampsiteMapPreview
+
+```kotlin
+fun CampsiteMapPreview(
+    position: LatLng?,
+    modifier: Modifier = Modifier,
+    zoom: Float = 12f,
+    onClick: () -> Unit = {}
+)
+```
+
+A small map that can't be moved, with one pin. It uses Google's Lite mode, a cheap
+still image of the map. Shows "No location yet" when `position` is null.
+
+
+**Parameters**
+
+- `position`: where the pin goes, or null if there is no location
+- `modifier`: sets the size of the map
+- `zoom`: how close in the map starts (higher is closer)
+- `onClick`: called when the map is tapped
+
+#### fun MapPlaceholder
+
+```kotlin
+fun MapPlaceholder(modifier: Modifier = Modifier, label: String = "Map preview")
+```
+
+Stands in for a map in Android Studio's preview pane and in UI tests, where real
+maps can't be drawn.
+
+
+**Parameters**
+
+- `modifier`: sets the size of the box
+- `label`: the text under the pin icon
+
+</details>
+
 ### CampsiteModel.kt
 
 Model for one campsite listing. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteModel.kt))
 
 <details>
-<summary>Show details (18 documented declarations)</summary>
+<summary>Show details (19 documented declarations)</summary>
 
 #### class CampsiteModel
 
@@ -477,7 +558,8 @@ class CampsiteModel (
 
 Model for one campsite listing.
 Holds the campsite's data, read through the getter functions.
-Latitude and longitude come from the owner's map pin (US 02.01.02).
+Latitude and longitude come from the pin the owner drops on a Google Map
+(US 02.01.02); both are 0.0 when there is no pin (see hasMapLocation).
 Saving and loading is done in CampsiteRepository.
 
 Outstanding issues: image upload is not built yet.
@@ -625,6 +707,21 @@ public fun getAvailableDateRanges() : List<Map<String, String>>
 
 Returns availableDateRanges attribute.
 
+##### fun hasMapLocation
+
+```kotlin
+public fun hasMapLocation() : Boolean
+```
+
+Tells whether the owner has put this campsite on the map. A campsite saved
+without a map pin has latitude and longitude both 0.0, so that counts as no
+location (no real campsite is at 0, 0, which is in the Atlantic Ocean).
+
+
+**Returns**
+
+- true if the campsite has a map location
+
 </details>
 
 ### EntrantProfile.kt
@@ -662,6 +759,170 @@ until the entrant fills in their profile.
 - `PhoneNumber`: the entrant's phone number (optional)
 - `ProfilePicture`: link to their profile picture, or "" if none
 - `uid`: their Firebase Authentication user id
+
+</details>
+
+### GoogleMapsLinks.kt
+
+Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/GoogleMapsLinks.kt))
+
+<details>
+<summary>Show details (6 documented declarations)</summary>
+
+#### object GoogleMapsLinks
+
+```kotlin
+object GoogleMapsLinks
+```
+
+Opens the Google Maps app for things this app doesn't build by itself: directions to a
+campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
+
+Uses Google's documented "Maps URLs" format, so it needs no extra API or billing,
+and it switches to a browser when the Maps app isn't installed.
+Based on GoogleMapsLinks in the team's vector-maps-demo project.
+
+Outstanding issues: directions always use driving mode.
+
+##### fun directionsUrl
+
+```kotlin
+fun directionsUrl(destLat: Double, destLng: Double, travelMode: String = "driving"): String
+```
+
+Builds a link that asks Google Maps for a route from the user's position to a place.
+
+
+**Parameters**
+
+- `destLat`: latitude of the destination
+- `destLng`: longitude of the destination
+- `travelMode`: "driving", "walking", "bicycling" or "transit"
+
+**Returns**
+
+- the Maps URL
+
+##### fun pinUrl
+
+```kotlin
+fun pinUrl(lat: Double, lng: Double): String
+```
+
+Builds a link that shows a pin at a place in Google Maps.
+
+
+**Parameters**
+
+- `lat`: latitude of the place
+- `lng`: longitude of the place
+
+**Returns**
+
+- the Maps URL
+
+##### fun openDirections
+
+```kotlin
+fun openDirections(context: Context, destination: LatLng)
+```
+
+Opens Google Maps with directions to a place.
+
+
+**Parameters**
+
+- `context`: used to start the Maps app or browser
+- `destination`: where to go
+
+##### fun openPin
+
+```kotlin
+fun openPin(context: Context, position: LatLng)
+```
+
+Opens Google Maps with a pin at a place.
+
+
+**Parameters**
+
+- `context`: used to start the Maps app or browser
+- `position`: where to put the pin
+
+#### fun formatLatLng
+
+```kotlin
+fun formatLatLng(lat: Double, lng: Double): String
+```
+
+Writes coordinates as text, for example "51.19130, -115.53670". It always uses a dot
+for decimals, whatever the phone's language is.
+
+
+**Parameters**
+
+- `lat`: the latitude
+- `lng`: the longitude
+
+**Returns**
+
+- the coordinates with 5 decimal places
+
+</details>
+
+### LocationPickerDialog.kt
+
+The map the picker draws: a function given the current pin (or null) and a callback for when the owner picks a new point. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LocationPickerDialog.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### val LocalLocationPickerMap
+
+```kotlin
+val LocalLocationPickerMap
+```
+
+The map the picker draws: a function given the current pin (or null) and a callback
+for when the owner picks a new point. In the app it is a real Google Map. UI tests
+replace it (with CompositionLocalProvider) with a fake map, so they can "pick" a
+point without Google Play services.
+
+#### fun LocationPickerDialog
+
+```kotlin
+fun LocationPickerDialog(
+    initial: LatLng?,
+    title: String = "Select location",
+    onSave: (LatLng, String) -> Unit,
+    onDismiss: () -> Unit
+)
+```
+
+Full-screen pop-up for choosing a campsite's location on a map.
+
+
+**Parameters**
+
+- `initial`: the pin to start with, or null to start with no pin over Alberta
+- `title`: the heading at the top, e.g. "Select location"
+- `onSave`: called with the chosen point and its place name (or its coordinates when no name was found) when the owner presses Save
+- `onDismiss`: called when the owner goes back without saving
+
+#### fun GoogleLocationPickerMap
+
+```kotlin
+fun GoogleLocationPickerMap(picked: LatLng?, onPick: (LatLng) -> Unit)
+```
+
+The real Google Map used by the picker. Tapping or long-pressing moves the pin there,
+and dragging the pin reports where it was let go.
+
+
+**Parameters**
+
+- `picked`: the current pin, or null for no pin
+- `onPick`: called with the new point whenever the owner picks one
 
 </details>
 
@@ -1232,6 +1493,47 @@ so 780-555-1234 and (780) 555 1234 both work.
 
 </details>
 
+### ReverseGeocoder.kt
+
+Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReverseGeocoder.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### object ReverseGeocoder
+
+```kotlin
+object ReverseGeocoder
+```
+
+Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the
+location picker (US 02.01.02). Uses Android's built-in Geocoder, which is free and
+needs no extra Google API.
+Based on ReverseGeocoder in the team's vector-maps-demo project.
+
+Outstanding issues: the Geocoder sometimes finds nothing, especially on emulators,
+so callers show the coordinates instead.
+
+##### fun describe
+
+```kotlin
+suspend fun describe(context: Context, latLng: LatLng): String?
+```
+
+Looks up a place name for a point on the map.
+
+
+**Parameters**
+
+- `context`: any context; only its application context is kept
+- `latLng`: the point to look up
+
+**Returns**
+
+- a name like "Banff, Alberta", or null if none was found
+
+</details>
+
 [Back to contents](#contents)
 
 ---
@@ -1245,7 +1547,7 @@ _Code that signs users in and reads or writes Firestore._
 Saves and loads campsites in the Firestore "campsites" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteRepository.kt))
 
 <details>
-<summary>Show details (7 documented declarations)</summary>
+<summary>Show details (8 documented declarations)</summary>
 
 #### object CampsiteRepository
 
@@ -1259,7 +1561,7 @@ Uses the shared connection in FirebaseSecurity.
 Used for US 02.01.01 (register a campsite), US 02.03.01 (owner's campsites)
 and the entrant browse and search stories.
 
-Outstanding issues: no delete or update yet; only save and getAll report
+Outstanding issues: no delete yet, and the only update is updateLocation; only save and getAll report
 failures, the other loads just print them; getById gives no answer if the
 id doesn't exist; not tested against the real database.
 
@@ -1322,6 +1624,23 @@ Loads one campsite by its id.
 
 - `id`: the campsite's Firestore document id
 - `onResult`: gets the campsite; not called if it doesn't exist or loading fails
+
+##### fun updateLocation
+
+```kotlin
+fun updateLocation(id: String, latitude: Double, longitude: Double, onDone: (Boolean) -> Unit)
+```
+
+Moves a campsite's map pin, changing only its latitude and longitude
+(US 02.01.03). Everything else about the campsite stays the same.
+
+
+**Parameters**
+
+- `id`: the campsite's Firestore document id
+- `latitude`: the new latitude
+- `longitude`: the new longitude
+- `onDone`: gets true once Firestore has saved it, or false if it failed
 
 ##### fun toMap
 
@@ -1753,10 +2072,10 @@ but is not handled on the list itself.
 
 ### CampsiteDetailedView.kt
 
-The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, description, services, price per night, a calendar and a Join lottery / Join waitlist button. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailedView.kt))
+The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), description, services, price per night, a calendar and a Join lottery / Join waitlist button. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailedView.kt))
 
 <details>
-<summary>Show details (2 documented declarations)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
 #### fun CampsiteDetailedCard
 
@@ -1772,8 +2091,9 @@ fun CampsiteDetailedCard(
 
 The full campsite details screen, styled like the mockup: a green "Details"
 header with a back arrow, then a card with the campsite's rating, name,
-location, description, services, price per night, a calendar and a
-Join lottery / Join waitlist button.
+location, a Google Map with the campsite's pin (with Directions and Open in
+Google Maps buttons), description, services, price per night, a calendar
+and a Join lottery / Join waitlist button.
 
 Used for US 01.01.05 (view campsite details) and US 02.01.04 (owner views
 their campsite's details).
@@ -1809,6 +2129,21 @@ Outstanding issues: not built yet; it only prints a message for now.
 **Parameters**
 
 - `modifier`: layout options from the screen that shows it
+
+#### fun CampsiteMapSection
+
+```kotlin
+fun CampsiteMapSection(campsite: CampsiteModel)
+```
+
+The map part of the details card: a small Google Map with the campsite's pin, and
+Directions and Open in Google Maps buttons (US 01.01.05, 02.01.04). A campsite
+with no map location shows "No location yet" and no buttons.
+
+
+**Parameters**
+
+- `campsite`: the campsite whose location to show
 
 </details>
 
@@ -2407,7 +2742,7 @@ the buttons still open the right screens.
 
 ### OwnerScreens.kt
 
-Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerScreens.kt))
+Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerScreens.kt))
 
 <details>
 <summary>Show details (2 documented declarations)</summary>
@@ -2420,7 +2755,8 @@ fun OwnerScreens(ownerId: String, onSignOut: () -> Unit)
 
 Shows whichever campsite owner screen is open and moves between them: the
 owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites
-(US 02.03.01), one campsite's details (US 02.01.04), its lottery's
+(US 02.03.01), one campsite's details (US 02.01.04), changing its map
+location with LocationPickerDialog (US 02.01.03), its lottery's
 waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery
 (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
 
@@ -2477,9 +2813,12 @@ The owner fills in the campsite's details and presses Save. CampsiteForm
 checks what was typed and builds a CampsiteModel, then CampsiteRepository
 stores it in Firestore so entrants can find it.
 
+The campsite's map location is chosen by dropping a pin on a Google Map in
+LocationPickerDialog. It is optional: a campsite saved without a pin shows
+"No location yet" on its details.
+
 Outstanding issues: the Upload button from the mockup is not built yet, so
-no image is saved. The map pin is typed in as latitude and longitude until
-a map picker is built. The ownerId has to be passed in by the screen that
+no image is saved. The ownerId has to be passed in by the screen that
 opens this one (the owner home screen).
 
 
