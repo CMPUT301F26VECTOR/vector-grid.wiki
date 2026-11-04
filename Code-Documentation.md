@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 48 Kotlin source files in the app (161 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 48 Kotlin source files in the app (166 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -35,7 +35,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite.
-  - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The small campsite summary card: rating, name, location, available dates and a "days left in lottery" badge.
+  - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's user rating as stars, on both the summary and detailed cards.
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
@@ -2174,29 +2174,122 @@ started until it is added there.
 
 ### CampsiteSummaryView.kt
 
-The small campsite summary card: rating, name, location, available dates and a "days left in lottery" badge. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteSummaryView.kt))
+The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteSummaryView.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (6 documented declarations)</summary>
 
 #### fun CampsiteDescriptionCard
 
 ```kotlin
-fun CampsiteDescriptionCard(campsite : CampsiteModel, onClick: () -> Unit = {})
+fun CampsiteDescriptionCard(
+    campsite: CampsiteModel,
+    onClick: () -> Unit = {},
+    lotteryText: String? = null
+)
 ```
 
-The small campsite summary card: rating, name, location, available dates and
-a "days left in lottery" badge. Shared by the entrant's browse screen and
-the owner's Registered Campsites list.
+The campsite summary card: name, rating, campground and location, number of
+guests, price, available dates and, when there is one, the open lottery
+(US 01.01.03, US 01.01.04). Shared by the entrant's Browse screen and the
+owner's Registered Campsites list. The card fills the width it is given, so
+the list decides the spacing around it.
 
-Outstanding issues: the available dates line is a placeholder, and the
-days-left badge always shows 6.
+Outstanding issues: the rating is the stored userRating value, because
+entrants can't rate campsites yet (US 01.13.01).
 
 
 **Parameters**
 
 - `campsite`: the campsite to show
 - `onClick`: called when the card is tapped. The screen showing the card decides what opens: Browse opens the entrant's details, My Campsites opens the owner's details.
+- `lotteryText`: text for the lottery tag, e.g. "Lottery closes in 5 days", or null to show no tag (no open lottery, or a screen that doesn't load it)
+
+#### fun ratingText
+
+```kotlin
+fun ratingText(rating: Double): String
+```
+
+Text for the compact rating on the card.
+
+
+**Parameters**
+
+- `rating`: the campsite's rating, 0.0 when it has none
+
+**Returns**
+
+- "New" for no rating, otherwise the rating with one decimal, e.g. "4.0"
+
+#### fun placeText
+
+```kotlin
+fun placeText(campsite: CampsiteModel): String
+```
+
+The campground and location on one line, e.g. "Whistlers Campground · Jasper, AB".
+
+
+**Parameters**
+
+- `campsite`: the campsite to describe
+
+**Returns**
+
+- just the location when there is no campground name
+
+#### fun guestsText
+
+```kotlin
+fun guestsText(occupancy: Int): String
+```
+
+How many guests the campsite holds, e.g. "1 guest" or "6 guests".
+
+
+**Parameters**
+
+- `occupancy`: the campsite's maximum occupancy
+
+**Returns**
+
+- the text for the card
+
+#### fun priceText
+
+```kotlin
+fun priceText(price: Double): String
+```
+
+The price per night, e.g. "$38.50 / night".
+
+
+**Parameters**
+
+- `price`: the price in dollars
+
+**Returns**
+
+- the text for the card
+
+#### fun datesText
+
+```kotlin
+fun datesText(ranges: List<Map<String, String>>): String
+```
+
+The first available date range, plus how many more there are, e.g.
+"2027-07-02 to 2027-07-09 (+1 more)".
+
+
+**Parameters**
+
+- `ranges`: the campsite's available date ranges, as "start" and "end" maps
+
+**Returns**
+
+- "No dates yet" when there are none
 
 </details>
 
