@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 35 Kotlin source files in the app (111 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 44 Kotlin source files in the app (142 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -16,7 +16,9 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [Lottery.kt](#lotterykt): Model for a campsite lottery.
+  - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
+  - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile info before it is saved.
 - [Firebase and data access](#firebase-and-data-access)
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
@@ -24,19 +26,26 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
 - [Screens and UI](#screens-and-ui)
+  - [AppPolicy&GuidelinesUI.kt](#apppolicyguidelinesuikt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite.
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The small campsite summary card: rating, name, location, available dates and a "days left in lottery" badge.
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's user rating as stars, on both the summary and detailed cards.
+  - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
+  - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's profile page (EntrantProfileScreen).
+  - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: email and password, SIGN IN and Create Account.
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads the newest lottery for a campsite, draws its winners if registration has closed, looks up the entrants' names and shows them.
   - [LotteryUI.kt](#lotteryuikt): Loads the active lottery for a campsite and lets the signed in entrant join or leave its waiting list.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
-  - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): _No KDoc yet._
+  - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
+  - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
+  - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and buttons for the owner's screens.
+  - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
   - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: first name, last name, email and password.
@@ -437,7 +446,7 @@ Builds one available date range in the shape Firestore and CampSearch use.
 Model for one campsite listing. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteModel.kt))
 
 <details>
-<summary>Show details (16 documented declarations)</summary>
+<summary>Show details (18 documented declarations)</summary>
 
 #### class CampsiteModel
 
@@ -449,7 +458,7 @@ class CampsiteModel (
     private val longitude: Double,
     private val latitude: Double,
     private val occupancy: Int,
-    private val userRating: Double,
+    private val userRating: Double = 0.0,
     private val description: String,
     private val imageUrl : String,
     private val id: String = "",
@@ -457,7 +466,7 @@ class CampsiteModel (
     private val type: String = "",
     private val services: List<String> = emptyList(),
     private val pricePerNight: Double = 0.0,
-    val availableDateRanges: List<Map<String, String>> = emptyList(),
+    private val availableDateRanges: List<Map<String, String>> = emptyList(),
     private val tags: List<String> = emptyList()
 )
 ```
@@ -593,6 +602,24 @@ public fun getTags() : List<String>
 ```
 
 Returns the owner's tags for this campsite, e.g. "Lakeside". Empty if none.
+
+##### fun getAvailableDateRangesString
+
+```kotlin
+public fun getAvailableDateRangesString() : String
+```
+
+Returns a string that contains all the ranges in which a campsite is available to be
+booked. This depends on the map keys in availableDateRanges being called "start"
+and "end". Returns "No available dates found." if list is empty.
+
+##### fun getAvailableDateRanges
+
+```kotlin
+public fun getAvailableDateRanges() : List<Map<String, String>>
+```
+
+Returns availableDateRanges attribute.
 
 </details>
 
@@ -901,6 +928,174 @@ Does nothing if the draw is not due yet, so it can never run twice.
 
 </details>
 
+### LotterySettingsForm.kt
+
+What the owner has entered in LotterySettingsForm, before it becomes a Lottery. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotterySettingsForm.kt))
+
+<details>
+<summary>Show details (9 documented declarations)</summary>
+
+#### data class LotterySettings
+
+```kotlin
+data class LotterySettings(
+    val registrationStart: Long? = null,
+    val registrationEnd: Long? = null,
+    val bookingStart: Long? = null,
+    val bookingEnd: Long? = null,
+    val numberOfWinners: String = "1",
+    val waitlistCapacity: String = ""
+)
+```
+
+What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
+Has no Android or Firebase code, so it can be unit tested (see LotterySettingsFormTest).
+
+Dates are the values a Material date picker gives: midnight UTC of the
+picked day, in milliseconds, or null if not picked yet. The two numbers are
+kept as the text the owner typed, so the boxes can be empty or half typed.
+
+Used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
+
+Outstanding issues: registration opens at the start of its first day and
+closes at the end of its last day; the owner can't pick a time of day.
+
+
+**Properties**
+
+- `registrationStart`: first day entrants can join the waiting list
+- `registrationEnd`: last day entrants can join the waiting list
+- `bookingStart`: first day winners can stay, or null for no booking period
+- `bookingEnd`: last day winners can stay, or null for no booking period
+- `numberOfWinners`: text in the "Number of winners" box
+- `waitlistCapacity`: text in the "Waiting list limit" box; empty means no limit
+
+##### fun toLottery
+
+```kotlin
+fun toLottery(campsiteId: String, id: String = "", zone: ZoneId = ZoneId.systemDefault()): Lottery
+```
+
+Builds the Lottery these settings describe.
+Registration runs from the start of its first day to the end of its last
+day in the owner's time zone. Text that isn't a whole number becomes a
+value that firstSettingsError() rejects.
+
+
+**Parameters**
+
+- `campsiteId`: id of the campsite the lottery is for
+- `id`: Firestore id; leave empty so LotteryRepository.save makes a new one
+- `zone`: the owner's time zone
+
+**Returns**
+
+- a new Lottery with an empty waiting list
+
+##### fun firstError
+
+```kotlin
+fun firstError(
+    now: Long = System.currentTimeMillis(),
+    zone: ZoneId = ZoneId.systemDefault()
+): String?
+```
+
+Checks the settings, using the same rules as Lottery.firstSettingsError().
+
+
+**Parameters**
+
+- `now`: the current time in milliseconds
+- `zone`: the owner's time zone
+
+**Returns**
+
+- a message to show the owner, or null if the settings can be saved
+
+##### companion object Companion
+
+```kotlin
+companion object
+```
+
+Turns date picker values into times and text; used by the form and by toLottery.
+
+##### fun startOfDay
+
+```kotlin
+fun startOfDay(pickerMillis: Long, zone: ZoneId): Long
+```
+
+The picked day (midnight UTC) as the start of that day in the owner's zone.
+
+##### fun endOfDay
+
+```kotlin
+fun endOfDay(pickerMillis: Long, zone: ZoneId): Long
+```
+
+The picked day (midnight UTC) as the last millisecond of that day in the owner's zone.
+
+##### fun describe
+
+```kotlin
+fun describe(start: Long?, end: Long?): String
+```
+
+A picked range as text, e.g. "Nov 3, 2026 to Nov 10, 2026", or "Not set".
+
+#### fun LotterySettingsForm
+
+```kotlin
+fun LotterySettingsForm(
+    settings: LotterySettings,
+    onSettingsChange: (LotterySettings) -> Unit,
+    modifier: Modifier = Modifier
+)
+```
+
+The lottery settings part of the create-lottery screen: registration period,
+optional booking period, number of winners and optional waiting list limit.
+It only shows and edits the settings; the screen that uses it keeps them
+and decides when to save, for example:
+
+```
+var settings by remember { mutableStateOf(LotterySettings()) }
+LotterySettingsForm(settings, onSettingsChange = { settings = it })
+Button(onClick = {
+```
+    val error = settings.firstError()
+    if (error == null) {
+        LotteryRepository.save(settings.toLottery(campsiteId)) { worked -> ... }
+    }
+```
+}) { Text("Save") }
+```
+
+Used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
+
+Outstanding issues: it is used by CreateLotteryScreen, which was written
+only to test it; the full create-lottery screen (US 02.04.01, US 02.04.02)
+is Mejida's to complete.
+
+
+**Parameters**
+
+- `settings`: what the owner has entered so far
+- `onSettingsChange`: called with the new settings whenever the owner changes something
+- `modifier`: layout options from the screen that uses the form
+
+#### fun LotterySettingsFormPreview
+
+```kotlin
+fun LotterySettingsFormPreview()
+```
+
+Android Studio preview of LotterySettingsForm with a registration period picked.
+
+</details>
+
 ### Owner.kt
 
 A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Owner.kt))
@@ -956,6 +1151,83 @@ Adds a campsite to this owner's list.
 
 </details>
 
+### ProfileValidator.kt
+
+Checks the entrant's profile info before it is saved. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ProfileValidator.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### object ProfileValidator
+
+```kotlin
+object ProfileValidator
+```
+
+Checks the entrant's profile info before it is saved.
+
+Used for US 01.07.03 (update name, email and phone number on the profile).
+Name is needed. Email and phone are optional (a new device sign-in starts
+with them blank), but if they are filled in they have to look right.
+
+Outstanding issues: none known.
+
+##### fun checkInfo
+
+```kotlin
+fun checkInfo(name: String, email: String, phone: String): String?
+```
+
+Checks the name, email and phone number.
+
+
+**Parameters**
+
+- `name`: the entrant's name
+- `email`: the entrant's email, can be blank
+- `phone`: the entrant's phone number, can be blank
+
+**Returns**
+
+- null if everything is ok, or a message saying what's wrong
+
+##### fun isValidEmail
+
+```kotlin
+fun isValidEmail(email: String): Boolean
+```
+
+Simple email check, needs something@something.something with no spaces.
+
+
+**Parameters**
+
+- `email`: the email to check
+
+**Returns**
+
+- true if it looks like an email
+
+##### fun isValidPhone
+
+```kotlin
+fun isValidPhone(phone: String): Boolean
+```
+
+Phone has to be 10 digits. Spaces, dashes and brackets are allowed,
+so 780-555-1234 and (780) 555 1234 both work.
+
+
+**Parameters**
+
+- `phone`: the phone number to check
+
+**Returns**
+
+- true if it is a 10 digit phone number
+
+</details>
+
 [Back to contents](#contents)
 
 ---
@@ -983,9 +1255,9 @@ Uses the shared connection in FirebaseSecurity.
 Used for US 02.01.01 (register a campsite), US 02.03.01 (owner's campsites)
 and the entrant browse and search stories.
 
-Outstanding issues: no delete or update yet; errors are only printed;
-getById gives no answer if the id doesn't exist; not tested against the
-real database.
+Outstanding issues: no delete or update yet; only save and getAll report
+failures, the other loads just print them; getById gives no answer if the
+id doesn't exist; not tested against the real database.
 
 ##### fun save
 
@@ -1004,14 +1276,19 @@ Saves one campsite. A campsite with no id gets a new one from Firestore.
 ##### fun getAll
 
 ```kotlin
-fun getAll(onResult: (List<CampsiteModel>) -> Unit)
+fun getAll(onFailure: (String) -> Unit = {}, onResult: (List<CampsiteModel>) -> Unit)
 ```
 
 Loads every campsite. Firestore answers later, so we pass in what to do with the list.
 
+onFailure comes first on purpose: a block written after the brackets,
+getAll { list -> ... }, always goes to the last parameter, so older calls
+written that way still mean onResult.
+
 
 **Parameters**
 
+- `onFailure`: gets Firestore's error message if loading fails; optional
 - `onResult`: gets every campsite; not called if loading fails
 
 ##### fun getByOwner
@@ -1241,9 +1518,10 @@ Entrant-side functions use FirebaseSecurity.db (the entrant's login).
 The owner-side functions added for US 02.05.01 and 02.09.01
 (getLotteriesForCampsite, drawIfDue, getEntrantNames) use ownerDb.
 
-Outstanding issues: no delete yet, and creating a lottery is only here so the
-owner side can use it later. The draw runs when the owner opens the lottery's
-waitlist screen after registration closes, not on a server timer (see drawIfDue).
+Outstanding issues: no delete yet. Lotteries are created through save from
+CreateLotteryScreen, which is test-only until Mejida's screen replaces it.
+The draw runs when the owner opens the lottery's waitlist screen after
+registration closes, not on a server timer (see drawIfDue).
 
 ##### fun save
 
@@ -1401,6 +1679,10 @@ don't have get safe defaults.
 
 _Jetpack Compose screens, cards and the activities that show them._
 
+### AppPolicy&GuidelinesUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicy&GuidelinesUI.kt))
+
 ### AuthGate.kt
 
 Decides which screen to show, starting with WelcomeScreen ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AuthGate.kt))
@@ -1419,7 +1701,10 @@ Decides which screen to show, starting with WelcomeScreen:
 ```
   entrant home screen, which can open Browse Campsites
 ```
-- Campsite Owner: shows LoginScreenUI, then OwnerHomeScreenUI after login
+- Campsite Owner: shows LoginScreenUI, then the owner's screens
+```
+  (OwnerScreens, starting at the owner home) after login
+```
 
 Used for US 01.09.01 and the owner login.
 
@@ -1447,12 +1732,16 @@ Displays campsite listings with search and filtering.
 US 01.01.01 - Search by name, campground, or location.
 US 01.01.02 - Filter by location, occupancy, and dates.
 US 01.01.03 - Display matching campsite listings.
+US 01.01.05 - Tapping a campsite card opens its details.
+US 01.01.06, 01.02.01, 01.02.02 - The details show LotterySection, so the
+entrant can join or leave that campsite's lottery waitlist.
 
-Campsite data is retrieved from Firestore.
+Campsite data is retrieved from Firestore. If loading fails, a message
+replaces the loading spinner.
 
-Outstanding issues: tapping a campsite card does not open its details yet,
-and if loading from Firestore fails the screen keeps showing the loading
-message (CampsiteRepository.getAll does not report failures).
+Outstanding issues: the tapped campsite is kept in memory only, so turning
+the phone goes back to the list. The phone's back button closes the details
+but is not handled on the list itself.
 
 
 **Parameters**
@@ -1476,7 +1765,8 @@ fun CampsiteDetailedCard(
     campsite: CampsiteModel,
     isLotteryActive: Boolean,
     onBackClick: () -> Unit,
-    onJoinClick: () -> Unit
+    onJoinClick: () -> Unit,
+    actionArea: (@Composable () -> Unit)? = null
 )
 ```
 
@@ -1488,9 +1778,13 @@ Join lottery / Join waitlist button.
 Used for US 01.01.05 (view campsite details) and US 02.01.04 (owner views
 their campsite's details).
 
-Outstanding issues: the calendar is not built yet, and the Join button only
-calls onJoinClick; it is not connected to LotterySection (US 01.01.06), so
-entrants can't join a lottery from this screen yet.
+The bottom of the card is an "action area". A screen can fill it with its
+own content: Browse puts LotterySection there so entrants can join the
+lottery (US 01.01.06), and the owner's screens put a View waitlist button
+there. With no actionArea, the card shows its Join button.
+
+Outstanding issues: the calendar is not built yet, and the Join button on
+its own only calls onJoinClick.
 
 
 **Parameters**
@@ -1499,6 +1793,7 @@ entrants can't join a lottery from this screen yet.
 - `isLotteryActive`: true to show "Join lottery", false to show "Join waitlist"
 - `onBackClick`: called when the back arrow is pressed
 - `onJoinClick`: called when the Join button is pressed
+- `actionArea`: content to show instead of the Join button, or null to show the Join button
 
 #### fun CampsiteCalendar
 
@@ -1552,21 +1847,21 @@ The small campsite summary card: rating, name, location, available dates and a "
 #### fun CampsiteDescriptionCard
 
 ```kotlin
-fun CampsiteDescriptionCard(campsite : CampsiteModel)
+fun CampsiteDescriptionCard(campsite : CampsiteModel, onClick: () -> Unit = {})
 ```
 
 The small campsite summary card: rating, name, location, available dates and
 a "days left in lottery" badge. Shared by the entrant's browse screen and
 the owner's Registered Campsites list.
 
-Outstanding issues: tapping the card does not open the detailed view yet,
-the available dates line is a placeholder, and the days-left badge always
-shows 6.
+Outstanding issues: the available dates line is a placeholder, and the
+days-left badge always shows 6.
 
 
 **Parameters**
 
 - `campsite`: the campsite to show
+- `onClick`: called when the card is tapped. The screen showing the card decides what opens: Browse opens the entrant's details, My Campsites opens the owner's details.
 
 </details>
 
@@ -1583,14 +1878,59 @@ Shows a campsite's user rating as stars, on both the summary and detailed cards.
 fun RatingStars(campsite : CampsiteModel)
 ```
 
-Shows a campsite's user rating as stars, on both the summary and detailed cards.
+Shows a campsite's user rating as stars, on both the summary and detailed cards. Displays 5
+stars in total, and fully fills stars based on the floor of the campsite's rating. Displays
+a half star if the fractional component of the rating is 0.5 or higher, otherwise it stays
+empty.
 
-Outstanding issues: not built yet, so it shows nothing for now.
+Outstanding issues: None known.
+yet.
 
 
 **Parameters**
 
-- `campsite`: the campsite whose rating to show
+- `campsite`: the campsite whose rating is to shown
+
+</details>
+
+### CreateLotteryScreen.kt
+
+Create Lottery screen for one of the owner's campsites (US 02.04.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CreateLotteryScreen.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun CreateLotteryScreen
+
+```kotlin
+fun CreateLotteryScreen(
+    campsiteId: String,
+    campsiteName: String = "",
+    initialSettings: LotterySettings = LotterySettings(),
+    save: (Lottery, (Boolean) -> Unit) -> Unit = { lottery,
+    onDone -> LotteryRepository.save(lottery, onDone) }
+)
+```
+
+Create Lottery screen for one of the owner's campsites (US 02.04.01).
+The owner sets the registration period, the optional booking period, the
+number of winners and the optional waiting list limit with
+LotterySettingsForm, then presses Save. The settings are checked with
+LotterySettings.firstError() and the new lottery is stored with
+LotteryRepository.save. Entrants then see it on the campsite's details.
+
+Also used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
+
+Outstanding issues: Save is turned off after one lottery is created, so the
+owner has to go back and open the screen again to create another.
+
+
+**Parameters**
+
+- `campsiteId`: id of the campsite the lottery is for; saving is refused if blank
+- `campsiteName`: name shown in the title so the owner knows which campsite it is for
+- `initialSettings`: what the form starts with; empty by default
+- `save`: stores the lottery and reports whether it worked; LotteryRepository.save by default, and replaced in tests so they don't need Firestore
 
 </details>
 
@@ -1608,8 +1948,8 @@ class EntrantHomeScreenClass : ComponentActivity()
 ```
 
 Screen opened by "Create Account" on the owner login screen. It shows
-SignUpScreen, and once the owner's account is created it shows
-OwnerHomeScreenUI. Signing out goes back to MainActivity.
+SignUpScreen, and once the owner's account is created it shows the
+owner's screens (OwnerScreens). Signing out goes back to MainActivity.
 
 Outstanding issues: despite its name, this is the campsite owner sign-up
 flow, not the entrant home screen (the entrant home screen is shown by
@@ -1637,13 +1977,101 @@ Calls onBrowseClick when the user selects the card.
 The entrant can also edit their name, email and phone number, or delete
 their profile (US 01.07.03).
 
-Outstanding issues: the profile icon does not open the profile screen yet.
+The profile icon opens the profile page (EntrantProfileActivity).
+
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `onExit`: called when SIGNOUT is pressed
 - `onBrowseClick`: called when the Browse Campsites card is pressed
+
+</details>
+
+### EntrantProfileActivity.kt
+
+Opens the entrant's profile page (EntrantProfileScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantProfileActivity.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### class EntrantProfileActivity
+
+```kotlin
+class EntrantProfileActivity : ComponentActivity()
+```
+
+Opens the entrant's profile page (EntrantProfileScreen). Started by the
+profile icon on the entrant home screen. The back arrow closes it and goes
+back to the home screen.
+
+Used for US 01.07.03.
+
+Outstanding issues: none known.
+
+</details>
+
+### EntrantProfileScreen.kt
+
+The entrant's profile page, opened by the profile icon on the home screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantProfileScreen.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### fun EntrantProfileScreen
+
+```kotlin
+fun EntrantProfileScreen(onBackClick: () -> Unit)
+```
+
+The entrant's profile page, opened by the profile icon on the home screen.
+Shows the entrant's name, email and phone number from the Firestore "Users"
+collection and lets them update it.
+
+Used for US 01.07.03. Uses the same "Users" fields as EntrantAuthManager
+and the home screen ("Name", "EmailAddress", "PhoneNumber").
+
+Outstanding issues: the profile picture can't be changed yet.
+
+
+**Parameters**
+
+- `onBackClick`: called when the back arrow is pressed
+
+#### fun ProfileEditForm
+
+```kotlin
+fun ProfileEditForm(
+    name: String,
+    email: String,
+    phone: String,
+    onSave: (String, String, String) -> Unit,
+    onCancel: () -> Unit
+)
+```
+
+The text boxes for editing the profile. They start filled in with the
+current values. Save checks the input with ProfileValidator first and only
+calls onSave if it's ok. Does not talk to Firestore, so it can be tested
+on its own.
+
+
+**Parameters**
+
+- `name`: current name
+- `email`: current email
+- `phone`: current phone number
+- `onSave`: called with the new name, email and phone when they are valid
+- `onCancel`: called when Back is pressed
+
+#### fun ProfileEditFormPreview
+
+```kotlin
+fun ProfileEditFormPreview()
+```
+
+Android Studio preview of the edit profile boxes.
 
 </details>
 
@@ -1735,10 +2163,11 @@ fun LotterySection(campsiteId: String)
 Loads the active lottery for a campsite and lets the signed in entrant
 join or leave its waiting list.
 
-Used for US 01.01.06, US 01.02.01 and US 01.02.02.
+Used for US 01.01.06, US 01.02.01 and US 01.02.02. Shown on the entrant's
+campsite details: Browse puts it in CampsiteDetailedCard's action area.
 
-Outstanding issues: the campsite details screen (CampsiteDetailedCard) does
-not show this section right now, so entrants can't reach it.
+Outstanding issues: lotteries can only be added in the Firestore console
+until the owner's create-lottery screen exists.
 
 
 **Parameters**
@@ -1805,9 +2234,230 @@ Android Studio preview of CampsiteDetailedCard with a sample campsite.
 
 </details>
 
+### MyEntriesActivity.kt
+
+Opens the "My Reservations & Entries" screen (MyEntriesScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MyEntriesActivity.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### class MyEntriesActivity
+
+```kotlin
+class MyEntriesActivity : ComponentActivity()
+```
+
+Opens the "My Reservations & Entries" screen (MyEntriesScreen). Started by
+the "My Reservations & Entries" card on the entrant home screen. The back
+arrow closes it.
+
+Used for US 01.02.01 and US 01.02.02.
+
+Outstanding issues: none known.
+
+</details>
+
+### MyEntriesScreen.kt
+
+The "My Reservations & Entries" screen from our mockups (entrant screen 9). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MyEntriesScreen.kt))
+
+<details>
+<summary>Show details (7 documented declarations)</summary>
+
+#### fun MyEntriesScreen
+
+```kotlin
+fun MyEntriesScreen(onBackClick: () -> Unit)
+```
+
+The "My Reservations & Entries" screen from our mockups (entrant screen 9).
+It has three tabs: Reservations, Waitlisted and Lottery.
+
+The Waitlisted tab is done: it lists every lottery waiting list the entrant
+is on, how many days are left, and a Leave Waitlist button.
+Used for US 01.02.01 (see the waiting lists I joined) and
+US 01.02.02 (leave a waiting list).
+
+Outstanding issues: the Reservations tab (US 01.06.01, 01.06.02, 01.07.01)
+and the Lottery results tab (US 01.03.01, 01.03.02, 01.04.01) are not done
+yet, they just show a message for now.
+
+
+**Parameters**
+
+- `onBackClick`: called when the back arrow is pressed
+
+#### fun WaitlistedTab
+
+```kotlin
+fun WaitlistedTab()
+```
+
+The Waitlisted tab. Loads the lotteries the signed in entrant has joined
+and shows a WaitlistCard for each one.
+
+#### fun WaitlistCard
+
+```kotlin
+fun WaitlistCard(campsiteName: String, daysText: String, waitingListSize: Int, onLeave: () -> Unit)
+```
+
+One waitlist card: campsite name, days left, how many people joined and
+a Leave Waitlist button. Does not talk to Firestore, so it can be tested
+on its own.
+
+
+**Parameters**
+
+- `campsiteName`: name of the campsite
+- `daysText`: text like "Lottery closes in 3 days"
+- `waitingListSize`: how many people are on the waiting list
+- `onLeave`: called when Leave Waitlist is pressed
+
+#### object WaitlistHelper
+
+```kotlin
+object WaitlistHelper
+```
+
+Small helper functions for the Waitlisted tab. Kept apart from the UI so
+they can be unit tested.
+
+##### fun waitlistsFor
+
+```kotlin
+fun waitlistsFor(entrantId: String, lotteries: List<Lottery>): List<Lottery>
+```
+
+Picks the lotteries the entrant is still waiting on (on the waiting
+list and not drawn yet), closing soonest first.
+
+
+**Parameters**
+
+- `entrantId`: the entrant's id
+- `lotteries`: the lotteries to look through
+
+**Returns**
+
+- the entrant's waitlists, sorted by end date
+
+##### fun daysLeftText
+
+```kotlin
+fun daysLeftText(lottery: Lottery, now: Long): String
+```
+
+Text for how long is left before the lottery closes.
+
+
+**Parameters**
+
+- `lottery`: the lottery
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- e.g. "Lottery closes in 3 days", "Lottery closes today" or "Lottery has closed"
+
+#### fun WaitlistCardPreview
+
+```kotlin
+fun WaitlistCardPreview()
+```
+
+Android Studio preview of a waitlist card.
+
+</details>
+
 ### OwnerHomeScreenUI.kt
 
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
+The campsite owner's home screen: a welcome line and buttons for the owner's screens. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun OwnerHomeScreenUI
+
+```kotlin
+fun OwnerHomeScreenUI(
+    onSignOut: () -> Unit,
+    onRegisterClick: () -> Unit = {},
+    onMyCampsitesClick: () -> Unit = {}
+)
+```
+
+The campsite owner's home screen: a welcome line and buttons for the
+owner's screens. OwnerScreens decides what each button opens.
+
+Used for US 02.01.01 (Register a Campsite) and US 02.03.01 (My Campsites).
+
+Outstanding issues: this is a placeholder layout that Varun is replacing
+with the mockup's owner screen. A replacement should keep these callbacks so
+the buttons still open the right screens.
+
+
+**Parameters**
+
+- `onSignOut`: called when Sign Out is pressed
+- `onRegisterClick`: called when Register a Campsite is pressed
+- `onMyCampsitesClick`: called when My Campsites is pressed
+
+</details>
+
+### OwnerScreens.kt
+
+Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerScreens.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun OwnerScreens
+
+```kotlin
+fun OwnerScreens(ownerId: String, onSignOut: () -> Unit)
+```
+
+Shows whichever campsite owner screen is open and moves between them: the
+owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites
+(US 02.03.01), one campsite's details (US 02.01.04), its lottery's
+waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery
+(US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
+
+It works like AuthGate: one variable holds the name of the open screen, and
+each screen gets callbacks that change it. The back arrows and the phone's
+back button go one step back, as ownerBackTarget says.
+
+Outstanding issues: which screen is open is kept in memory only, so turning
+the phone or restarting the app returns to the owner home. The owner home
+itself is still the placeholder layout in OwnerHomeScreenUI.
+
+
+**Parameters**
+
+- `ownerId`: user id of the signed in owner; saved on new campsites and used to load My Campsites
+- `onSignOut`: called when the owner presses Sign Out on the owner home
+
+#### fun ownerBackTarget
+
+```kotlin
+fun ownerBackTarget(screen: String): String
+```
+
+Says which owner screen the back arrow or the phone's back button leads to.
+Details goes back to My Campsites, the waitlist and Create Lottery go back
+to details, and everything else goes back to the owner home.
+
+
+**Parameters**
+
+- `screen`: the name of the screen that is open now
+
+**Returns**
+
+- the name of the screen to go back to
+
+</details>
 
 ### RegisterCampsiteScreen.kt
 
@@ -1849,7 +2499,7 @@ Registered Campsites screen for the campsite owner (US 02.03.01). ([source](http
 #### fun RegisteredCampsitesScreen
 
 ```kotlin
-fun RegisteredCampsitesScreen(ownerId: String = "")
+fun RegisteredCampsitesScreen(ownerId: String = "", onCampsiteClick: (CampsiteModel) -> Unit = {})
 ```
 
 Registered Campsites screen for the campsite owner (US 02.03.01).
@@ -1864,11 +2514,15 @@ The ownerId has to be passed in by the screen that opens this one.
 **Parameters**
 
 - `ownerId`: user id of the signed in campsite owner
+- `onCampsiteClick`: called with the campsite the owner taps; the screen that shows this list decides what opens (OwnerScreens opens its details)
 
 #### fun RegisteredCampsitesList
 
 ```kotlin
-fun RegisteredCampsitesList(campsites: List<CampsiteModel>)
+fun RegisteredCampsitesList(
+    campsites: List<CampsiteModel>,
+    onCampsiteClick: (CampsiteModel) -> Unit = {}
+)
 ```
 
 Draws the title and one card for each campsite in the list.
@@ -1879,6 +2533,7 @@ It does not talk to Firestore, so it can be tested on its own.
 **Parameters**
 
 - `campsites`: the owner's campsites to show
+- `onCampsiteClick`: called with the campsite whose card is tapped
 
 </details>
 
