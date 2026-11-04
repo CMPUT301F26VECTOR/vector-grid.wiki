@@ -11,6 +11,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
+  - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): _No KDoc yet._
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
@@ -26,7 +27,6 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
 - [Screens and UI](#screens-and-ui)
-  - [AppPolicy&GuidelinesUI.kt](#apppolicyguidelinesuikt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
@@ -49,7 +49,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
   - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: first name, last name, email and password.
-  - [Welcome Screen.kt](#welcome-screenkt): The first screen of the app: choose to continue as an Entrant or as a Campsite Owner.
+  - [WelcomeScreen.kt](#welcomescreenkt): The first screen of the app: choose to continue as an Entrant or as a Campsite Owner.
 - [Theme](#theme)
   - [Color.kt](#colorkt): Main colour for dark mode (Android Studio default).
   - [Theme.kt](#themekt): The app's Material 3 theme, wrapped around every screen in MainActivity.
@@ -226,6 +226,10 @@ Adds a campsite owner to the list.
 - `campsiteOwner`: the owner to add
 
 </details>
+
+### AppPolicyAndGuidelines.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicyAndGuidelines.kt))
 
 ### CampSearch.kt
 
@@ -1679,10 +1683,6 @@ don't have get safe defaults.
 
 _Jetpack Compose screens, cards and the activities that show them._
 
-### AppPolicy&GuidelinesUI.kt
-
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicy&GuidelinesUI.kt))
-
 ### AuthGate.kt
 
 Decides which screen to show, starting with WelcomeScreen ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AuthGate.kt))
@@ -2566,9 +2566,9 @@ The old commented-out version at the top of the file could be removed.
 
 </details>
 
-### Welcome Screen.kt
+### WelcomeScreen.kt
 
-The first screen of the app: choose to continue as an Entrant or as a Campsite Owner. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Welcome Screen.kt))
+The first screen of the app: choose to continue as an Entrant or as a Campsite Owner. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/WelcomeScreen.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
