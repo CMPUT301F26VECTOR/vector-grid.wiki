@@ -8,10 +8,10 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 
 | Actor | Stories | Total points | Half-way stories | Half-way points |
 |---|---|---|---|---|
-| Entrant | 26 | 63 | 11 | 27 |
+| Entrant | 26 | 63 | 12 | 27 |
 | Campsite owner | 24 | 73 | 12 | 37 |
-| Admin | 10 | 25 | 1 | 3 |
-| **Total** | **60** | **161** | **24** | **67** |
+| Admin | 10 | 25 | 0 | 0 |
+| **Total** | **60** | **161** | **24** | **64** |
 
 ## Entrant
 
@@ -37,11 +37,11 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 01.07.01 | As an entrant, I want to cancel my campsite reservation. |3 |Medium |No |
 | US 01.07.02 | As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. |2 |High |No |
 | US 01.07.03 | As an entrant, I want to update my personal information, such as name, email, and phone number, on my profile. |3 |Low |Yes |
-| US 01.08.01 | As an entrant, I want to delete my profile. |2 |Medium |No |
+| US 01.08.01 | As an entrant, I want to delete my profile. |2 |Medium |Yes |
 | US 01.09.01 | As an entrant, I want to be identified by my device, so that I do not have to use a username and password. |3 |High |Yes |
 | US 01.10.01 | As an entrant, I want to opt out of receiving notifications. |1 |Low |No |
-| US 01.11.01 | As an entrant, I want to see the app policy and guidelines. |1 |Low |No |
-| US 01.12.01 | As an entrant, I want to view campsite details by scanning the promotional QR code. |3 |High |Yes |
+| US 01.11.01 | As an entrant, I want to see the app policy and guidelines. |1 |Low |Yes |
+| US 01.12.01 | As an entrant, I want to view campsite details by scanning the promotional QR code. |3 |High |No |
 | US 01.13.01 | As an entrant, I want to give a rating for a campsite. |2 |Medium |No |
 
 ## Campsite Owner
@@ -85,7 +85,7 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary. | 3 | Medium | No |
 | US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy. | 3 | Medium | No |
 | US 03.08.01 | As an admin, I want to review logs of all notifications. | 3 | Medium | No |
-| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | 3 | Medium | Yes |
+| US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | 3 | Medium | No |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | 3 | Medium | No |
 
 ---
