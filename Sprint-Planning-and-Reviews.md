@@ -9,7 +9,7 @@ During this week, team members discussed the application's structure and shared 
 
 The main topics included:
 
-- Responsibilities for shared classes such as `User`and `Campsite``.
+- Responsibilities for shared classes.
 - Firebase integration and how different features would access application data.
 - Coordination between Entrant, Campsite Owner, and Admin functionality.
 - Clarifying dependencies between shared components before implementing individual features.
@@ -38,5 +38,32 @@ After the discussion, we agreed on the following responsibilities:
 | Deepali and Parneet | Entrant functionality |
 | Khadijah, Marisa, and Mirah | Campsite Owner functionality |
 
+
 The team agreed on the overall screen navigation and began implementing features according to the assigned responsibilities.
+
+
+
+## Sprint 3: November 2–8, 2026
+
+**Meeting:** Weekly lab meeting with TA mentor
+
+### Sprint Review
+
+During the previous sprint, team members worked on their assigned user stories. At the end of the week, we reviewed the completed stories and closed their GitHub issues if all acceptance criteria were met.
+
+Some Campsite Owner user stories were still incomplete, so team members continued working on the remaining functionality.
+
+### TA Feedback
+
+During the lab meeting, our TA gave general feedback and emphasized that the features we implement and present should work properly.
+
+### Discussion and Next Steps
+
+The team discussed the remaining work for the halfway checkpoint:
+
+- Samarth took responsibility for most of the code documentation and UML diagrams.
+- Deepali took responsibility for the Sprint Planning and Reviews deliverable.
+- Other members continued implementing and testing the remaining user stories, particularly Campsite Owner functionality.
+
+No strict distribution of the remaining user stories was decided during this meeting. Members continued contributing to unfinished tasks and preparing the application for the halfway checkpoint.
 
