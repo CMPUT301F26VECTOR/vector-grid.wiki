@@ -2125,16 +2125,21 @@ its own only calls onJoinClick.
 #### fun CampsiteCalendar
 
 ```kotlin
-fun CampsiteCalendar(modifier: Modifier = Modifier)
+fun CampsiteCalendar(
+    modifier: Modifier = Modifier,
+    availableDateRanges: List<Map<String, String>> = emptyList()
+)
 ```
 
-Calendar on the campsite details screen showing the campsite's available dates.
+Calendar component for the campsite details screen showing available dates.
 
-Outstanding issues: not built yet; it only prints a message for now.
+Displays date ranges set by the campsite owner (US 01.01.05).
+Highlights the start, end, and intermediate dates of available ranges.
 
 
 **Parameters**
 
+- `availableDateRanges`: list of date range maps containing "start" and "end" date strings (YYYY-MM-DD)
 - `modifier`: layout options from the screen that shows it
 
 #### fun CampsiteMapSection
