@@ -43,7 +43,7 @@ The team agreed on the overall screen navigation and began implementing features
 
 
 
-## Sprint 3: November 2–8, 2026
+## Sprint 3: November 2–6, 2026
 
 **Meeting:** Weekly lab meeting with TA mentor
 
@@ -61,7 +61,7 @@ During the lab meeting, our TA gave general feedback and emphasized that the fea
 
 The team discussed the remaining work for the halfway checkpoint:
 
-- Samarth took responsibility for most of the code documentation and UML diagrams.
+- Samarth took responsibility for the code documentation and UML diagrams.
 - Deepali took responsibility for the Sprint Planning and Reviews deliverable.
 - Other members continued implementing and testing the remaining user stories, particularly Campsite Owner functionality.
 
