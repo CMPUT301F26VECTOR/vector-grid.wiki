@@ -79,6 +79,6 @@ No strict distribution of the remaining user stories was decided during this mee
 | Parneet Kaur | US 01.01.06, US 01.02.01, US 01.02.02, US 01.07.03 |
 | Marissa Jackson | US 01.01.04, US 02.03.01, US 02.04.01, US 02.04.02, US 02.05.01. US 02.10.01 |
 | Samarth Sathya Karthik | US 02.01.04, US 02.04.04, US 02.05.01, US 02.09.01 |
-| Mirah Sayed | US 01.01.05 |
+| Mirah Sayed | US 01.01.05, US 01.01.06, US 01.02.01 |
 | Khadijah Abubakari Mejida | US 02.01.01, US 02.03.01, US 02.04.01, US 02.04.02   |
 
