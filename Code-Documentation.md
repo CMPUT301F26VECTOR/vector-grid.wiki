@@ -1,13 +1,13 @@
 # Code Documentation
 
-Documentation for all 48 Kotlin source files in the app (166 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 47 Kotlin source files in the app (165 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
 ## Contents
 
 - [Models and logic](#models-and-logic)
-  - [Admin.kt](#adminkt): An administrator account, who can look after every entrant, owner and campsite in the app (planned from the CRC cards).
+  - [Admin.kt](#adminkt): An administrator account, who can look after every entrant, owner, campsite and uploaded image in the app (planned from the CRC cards).
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
@@ -27,7 +27,6 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 - [Firebase and data access](#firebase-and-data-access)
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
-  - [FirebaseConnectionTesting.kt](#firebaseconnectiontestingkt): Checks that the app can reach Firestore by writing a small test document to "connectionTest/testDocument", then prints whether it worked.
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
 - [Screens and UI](#screens-and-ui)
@@ -67,7 +66,7 @@ _Classes that hold the app's data and rules. They have no screens._
 
 ### Admin.kt
 
-An administrator account, who can look after every entrant, owner and campsite in the app (planned from the CRC cards). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Admin.kt))
+An administrator account, who can look after every entrant, owner, campsite and uploaded image in the app (planned from the CRC cards). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Admin.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -86,8 +85,8 @@ class Admin (
 )
 ```
 
-An administrator account, who can look after every entrant, owner and
-campsite in the app (planned from the CRC cards).
+An administrator account, who can look after every entrant, owner,
+campsite and uploaded image in the app (planned from the CRC cards).
 
 Outstanding issues: not used by any screen yet and not saved to Firestore.
 The password is stored as plain text; real sign-in should go through
@@ -1698,7 +1697,19 @@ Signs entrants in with their device, with no username or password
 (Firebase anonymous sign-in), and makes sure each entrant has a profile
 in the Firestore "Users" collection with role "entrant".
 
+It has three steps: signIn starts sign-in, createAnonymousAccount signs a new
+device in without a password or email, and ensureProfile reuses the entrant's
+existing profile (the same Firebase uid) instead of making a second one.
+
 Used for US 01.09.01 (entrants are identified by their device).
+
+**AI assistance (Varun Talwar):** made with OpenAI ChatGPT and the resources the
+TA provided by email, on 2026-10-22. The create anonymous account and ensure
+profile steps were Varun's ideas and were implemented with that help; ChatGPT
+also helped add the listeners, which were a great help for debugging. ChatGPT
+was shown his code and helped him modify it. Prompt: "help me with my sigIn,
+create anonymous account and ensure profile functions with the code I have
+already written for them"
 
 Outstanding issues: if the signed-in account's profile exists but its role
 is not "entrant", neither onSuccess nor onFailure is called, so the screen
@@ -1712,35 +1723,14 @@ fun signIn(onSuccess: (FirebaseUser) -> Unit, onFailure: (String) -> Unit)
 
 Signs the entrant in with this device. Reuses the device's existing
 anonymous account if there is one, otherwise creates a new one, then
-checks or creates the entrant's profile.
+checks or creates the entrant's profile. See the AI assistance note on
+EntrantAuthManager.
 
 
 **Parameters**
 
 - `onSuccess`: called with the signed-in user once their profile is ready
 - `onFailure`: called with an error message if sign-in fails, or if a different (non-anonymous) account is already signed in
-
-</details>
-
-### FirebaseConnectionTesting.kt
-
-Checks that the app can reach Firestore by writing a small test document to "connectionTest/testDocument", then prints whether it worked. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/FirebaseConnectionTesting.kt))
-
-<details>
-<summary>Show details (1 documented declaration)</summary>
-
-##### fun testFirebaseConnection
-
-```kotlin
-fun testFirebaseConnection()
-```
-
-Checks that the app can reach Firestore by writing a small test document
-to "connectionTest/testDocument", then prints whether it worked.
-For development only.
-
-Outstanding issues: should be removed (or kept out of release builds)
-once the team no longer needs it.
 
 </details>
 
@@ -1761,11 +1751,21 @@ The app's Firebase connections, shared by every screen.
 
 There are two separate logins so an entrant and a campsite owner can be
 signed in at the same time on one phone:
-- auth / db: the entrant's login (device sign-in) and Firestore connection
+- auth / db: the entrant's login (anonymous device sign-in) and Firestore connection
 - ownerAuth / ownerDb: the campsite owner's login (email and password) and
 ```
   Firestore connection, using a second Firebase app named "OwnerApp"
 ```
+
+The admin will get a separate session in the same way in a later part.
+
+**AI assistance (Varun Talwar):** made with the help of OpenAI ChatGPT on
+2026-10-21, for the syntax and the setup around it. Creating two instances of
+the same database, so that the entrant and the campsite owner have different
+sessions (and the admin can be added next), was Varun's idea; ChatGPT was shown
+his code and helped him modify it. Prompt: "can you provide me syntax and of how
+to have two differnt sessions with what i have implemented so far for this
+project and how implement this context"
 
 Outstanding issues: none known.
 
@@ -2026,6 +2026,13 @@ Decides which screen to show, starting with WelcomeScreen:
 ```
 
 Used for US 01.09.01 and the owner login.
+
+**AI assistance (Varun Talwar):** made in collaboration with OpenAI ChatGPT on
+2026-10-18. Having one file that navigates to the entrant or the campsite owner
+screens was Varun's idea, and ChatGPT helped with the implementation: it was shown
+his code and helped him modify it. Prompt: "How can I design an Authentication
+page where we can navigate using two buttons with entrant and campsite owners give
+me a roadmap"
 
 Outstanding issues: which screen is open is kept in memory only, so the app
 goes back to the welcome screen when it is restarted. currentUser is tracked
@@ -2379,9 +2386,13 @@ Screen opened by "Create Account" on the owner login screen. It shows
 SignUpScreen, and once the owner's account is created it shows the
 owner's screens (OwnerScreens). Signing out goes back to MainActivity.
 
+**AI assistance (Varun Talwar):** connecting the sign-up screen to the next
+home screen was implemented with OpenAI ChatGPT's help on 2026-10-25.
+Prompt: "can help me to connect my code to next home screen"
+
 Outstanding issues: despite its name, this is the campsite owner sign-up
 flow, not the entrant home screen (the entrant home screen is shown by
-AuthGate). The old commented-out versions above could be removed.
+AuthGate).
 
 </details>
 
@@ -2519,9 +2530,19 @@ fun LoginScreenUI (onLoginSuccess: () -> Unit = {}, onBackClick: () -> Unit = {}
 The campsite owner login screen: email and password, SIGN IN and
 Create Account. Signs in through FirebaseSecurity.ownerAuth.
 
+**AI assistance (Varun Talwar):**
+- The title text style was made with OpenAI ChatGPT on 2026-10-21.
+```
+  Prompt: "how can i improve this font style"
+```
+- The sign-in call and its listeners were made with OpenAI ChatGPT and the
+```
+  resources the TA provided, on 2026-10-25. Prompt: "help me with syntax and
+  listeners for signin firebase"
+```
+
 Outstanding issues: Create Account opens EntrantHomeScreenClass (the owner
 sign-up screen) as a separate activity instead of going through AuthGate.
-The old commented-out version at the top of the file could be removed.
 
 
 **Parameters**
@@ -2987,9 +3008,16 @@ password. Creates the owner's account through FirebaseSecurity.ownerAuth
 and saves an Owner profile (role "owner") in the Firestore "Users"
 collection.
 
+**AI assistance (Varun Talwar):**
+- OpenAI ChatGPT was used for the title text style.
+- Creating the owner's Firebase account and its listeners was implemented with
+```
+  OpenAI ChatGPT on 2026-10-24. Prompt: "Provide the firebase syntax for
+  creating a user and aslo how to add listeners"
+```
+
 Outstanding issues: the boxes are not checked before sending (e.g. blank
 names), and if saving the profile to Firestore fails no message is shown.
-The old commented-out version at the top of the file could be removed.
 
 
 **Parameters**
@@ -3013,6 +3041,9 @@ fun WelcomeScreen(onEntrantClick: () -> Unit, onOwnerClick: () -> Unit)
 
 The first screen of the app: choose to continue as an Entrant or as a
 Campsite Owner. AuthGate decides what each button does.
+
+**AI assistance (Varun Talwar):** OpenAI ChatGPT was used for the button click
+handling on 2026-10-24. Prompt: "how can improve my code to have click"
 
 Outstanding issues: none known.
 
