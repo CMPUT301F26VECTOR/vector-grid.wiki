@@ -6,7 +6,7 @@ Project Part 3 deliverable: the object-oriented design of vector-grid as a UML c
 
 ![UML class diagram of the vector-grid model classes](https://github.com/user-attachments/assets/d0b33157-3749-4e8b-a490-57fc9a5bf6d8)
 
-*Click the diagram to open it at full size.*
+**[⬇ Download the full-size diagram (PNG, 4696 × 2782 px)](https://github.com/user-attachments/assets/d0b33157-3749-4e8b-a490-57fc9a5bf6d8)**
 
 ### Legend
 
