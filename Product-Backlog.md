@@ -70,7 +70,7 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 02.07.03 | As a campsite owner, I want to view a list of cancelled reservations. | No | 2 | low | no |
 | US 02.08.01 | As a campsite owner, I want to reject a reservation. | No | 3 | medium | no |
 | US 02.09.01 | As a campsite owner, I want to view a list of entrants who have joined the waitlist for my campsite lottery. | No | 2 | low | yes |
-| US 02.10.01 | As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery. | No | 5 | high | yes |
+| US 02.10.01 | As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery. | No | 5 | high | no |
 | US 02.10.02 | As a campsite owner, I want to view a list of all notifications I have sent. | No | 3 | medium | no |
 | US 02.11.01 | As a campsite owner, I want entrants to confirm that they have read the campsite rules and policies before confirming their reservation. | No | 2 | low | no |
 | US 02.12.01 | As a campsite owner, I want to message a user who is reserving my campsite. | No | 5 | high | no |
