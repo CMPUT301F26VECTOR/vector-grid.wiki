@@ -42,7 +42,7 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 - [[Product Backlog]] ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues))
 - [[UI Mockups and Storyboards]]
 - [[Sprint Planning and Reviews]]
-- Demonstration
+- Demonstration (Due after software due date)
 - Tool Use ([Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues), [Pull requests](https://github.com/CMPUT301F26VECTOR/vector-grid/pulls), [Commit history](https://github.com/CMPUT301F26VECTOR/vector-grid/commits/main), [Contributors](https://github.com/CMPUT301F26VECTOR/vector-grid/graphs/contributors))
 
 ### Project Part 4 Deliverables (Final Checkpoint)
