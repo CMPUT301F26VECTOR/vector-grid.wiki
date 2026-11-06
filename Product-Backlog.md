@@ -9,9 +9,9 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | Actor | Stories | Total points | Half-way stories | Half-way points |
 |---|---|---|---|---|
 | Entrant | 26 | 63 | 12 | 27 |
-| Campsite owner | 24 | 73 | 12 | 37 |
+| Campsite owner | 24 | 73 | 11 | 32 |
 | Admin | 10 | 25 | 0 | 0 |
-| **Total** | **60** | **161** | **24** | **64** |
+| **Total** | **60** | **161** | **23** | **59** |
 
 A story is marked **Done** when its GitHub issue is closed, which means every acceptance criterion in the issue is met in the code on `main`. At the half-way checkpoint, 14 of the 24 half-way stories are done.
 
