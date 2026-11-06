@@ -99,6 +99,21 @@ This page records which team members worked on each project deliverable.
 
 >1. Explain why app users do not need to provide their own Google Maps API key, and how SHA-1 certificate fingerprints work for API key restriction.
 
+
+### AI Assistance – Deepali Ladhar
+
+**Tool:** OpenAI ChatGPT (GPT-6), November 2026.
+
+**Human credit:** Unit tests were reviewed, executed and verified manually.
+
+**Role of AI tool:** ChatGPT assisted in generating unit tests for `CampSearch.kt`, provided debugging suggestions.
+
+**Prompts given (summarized):**
+1. Generate unit tests for campsite searching and filtering, including edge cases.
+2. Help troubleshoot errors encountered during testing.
+
+
+
 ## Part 4
 
 To be added.
