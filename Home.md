@@ -31,7 +31,16 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 
 ### Project Part 3 Deliverables (Half-Way Checkpoint)
 
+- Addressing Feedback
+- [Code Base of Prototype](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway)
 - [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full Dokka site: https://cmput301f26vector.github.io/vector-grid/)
+- Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway))
+- [Object-Oriented Design](UML-Class-Diagrams) (UML class diagram)
+- [[Product Backlog]] ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues))
+- [[UI Mockups and Storyboards]]
+- [[Sprint Planning and Reviews]]
+- Demonstration
+- Tool Use ([Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues), [Pull requests](https://github.com/CMPUT301F26VECTOR/vector-grid/pulls), [Commit history](https://github.com/CMPUT301F26VECTOR/vector-grid/commits/main), [Contributors](https://github.com/CMPUT301F26VECTOR/vector-grid/graphs/contributors))
 
 ### Project Part 4 Deliverables (Final Checkpoint)
 
