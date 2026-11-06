@@ -47,11 +47,11 @@ This page records which team members worked on each project deliverable.
 | Addressing Feedback (changes since Part 2) | Samarth Sathya Karthik |
 | [Code Base of Prototype](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway) | Samarth Sathya Karthik, Varun Talwar, Mirah Sayed, Parneet Kaur, Deepali Ladhar, Khadijah Abubakari Mejida, Marissa Jackson |
 | [Code Documentation](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/Code-Documentation) | Samarth Sathya Karthik, Khadijah Abubakari Mejida, Deepali Ladhar, Parneet Kaur, Varun Talwar, Marissa Jackson, Mirah Sayed |
-| Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway)) | Samarth Sathya Karthik, Varun Talwar, Parneet Kaur |
+| Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway)) | Samarth Sathya Karthik, Varun Talwar, Parneet Kaur, Deepali Ladhar |
 | [Object-Oriented Design (UML Class Diagram)](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/UML-Class-Diagrams) | Samarth Sathya Karthik, Varun Talwar|
 | [Product Backlog](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/Product-Backlog) ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues)) | Samarth Sathya Karthik, Mirah Sayed, Parneet Kaur, Deepali Ladhar |
 | [UI Mockups and Storyboards](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/UI-Mockups-and-Storyboards) | Varun Talwar, Marissa Jackson, Samarth Sathya Karthik |
-| [Sprint Planning and Reviews](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/Sprint-Planning-and-Reviews) | Deepali Ladhar, Mirah Sayed |
+| [Sprint Planning and Reviews](https://github.com/CMPUT301F26VECTOR/vector-grid/wiki/Sprint-Planning-and-Reviews) | Deepali Ladhar |
 | Demonstration | Samarth Sathya Karthik, Varun Talwar, Marissa Jackson, Mirah Sayed, Parneet Kaur, Deepali Ladhar, Khadijah Abubakari Mejida |
 | Tool Use ([Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues), [PRs](https://github.com/CMPUT301F26VECTOR/vector-grid/pulls), [Commits](https://github.com/CMPUT301F26VECTOR/vector-grid/commits/main), [Contributors](https://github.com/CMPUT301F26VECTOR/vector-grid/graphs/contributors)) | Samarth Sathya Karthik, Varun Talwar, Mirah Sayed, Parneet Kaur, Deepali Ladhar, Khadijah Abubakari Mejida, Marissa Jackson |
 
