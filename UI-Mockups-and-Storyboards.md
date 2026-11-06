@@ -9,7 +9,7 @@ The mockups show every screen for each role, labelled with the screen ID used in
 > **Source:** [CMPUT 301 Vector UI Mockup (Figma)](https://www.figma.com/design/lyzfpRiT4IlCxn89kdX9dt/CMPUT-301-Vector-UI-Mockup) (team access required, contact vtalwar@ualberta.ca)<br>
 > **Figma page:** Vector UI – Half-way (Nov 2026)<br>
 > **Vector PDF (Oct 2026):** [Previous design (Oct 2026) as a PDF](https://github.com/user-attachments/files/33733692/CMPUT301-Vector-UI-Mockups-and-Storyboards.pdf) (16 MB)<br>
-> **Vector PDF (Nov 2026):** [Download the full-resolution design as a PDF](https://github.com/user-attachments/files/34498167/CMPUT301-Vector-UI-Mockups-and-Storyboards-Nov-2026.pdf) (20 MB, one page per section)
+> **Vector PDF (Nov 2026):** [Download the full-resolution design as a PDF](https://github.com/user-attachments/files/34498525/CMPUT301-Vector-UI-Mockups-and-Storyboards-Nov-2026.pdf) (20 MB, one page per section)
 
 **Implementation status** (also shown in the top corner of each screen): 🟢 Implemented · 🟠 Partly implemented · ⚪ Not implemented yet
 
