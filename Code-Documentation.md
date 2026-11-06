@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 59 Kotlin source files in the app (226 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 54 Kotlin source files in the app (213 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -24,13 +24,11 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultNotification.kt](#lotteryresultnotificationkt): A message telling an entrant how a lottery draw went for them: they won, or they weren't selected (US 02.05.01, and the start of US 01.03.01 and US 01.03.02).
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
-  - [NotificationSendingServices.kt](#notificationsendingserviceskt): Created with the assistance of Google, Gemini Prompt: "How do I send a topic notification with FCM API V1 in Kotlin?"
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile info before it is saved.
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
 - [Firebase and data access](#firebase-and-data-access)
-  - [CampsiteFirebaseMessagingService.kt](#campsitefirebasemessagingservicekt): Firebase notification service.
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
@@ -47,7 +45,6 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
-  - [EntrantNotificationsScreen.kt](#entrantnotificationsscreenkt): Displays to entrants a list of their past notifications.
   - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's profile page (EntrantProfileScreen).
   - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
@@ -57,9 +54,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
-  - [NotificationPermissionsUI.kt](#notificationpermissionsuikt): Prompts a dialogue box asking the user to enable push notifications if not already enabled on the device.
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
-  - [OwnerNotifyEntrantsUI.kt](#ownernotifyentrantsuikt): _No KDoc yet._
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details and editing them (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
@@ -912,11 +907,10 @@ An entrant's profile, saved in the Firestore "Users" collection under their user
 ```kotlin
 data class EntrantProfile (
     val Name: String,
-    val EmailAddress: String,
+    val EmailAddress:String,
     val PhoneNumber: String,
-    val ProfilePicture: String,
-    val uid: String,
-    val fcmToken: String
+    val ProfilePicture:String,
+    val uid:String
 )
 ```
 
@@ -936,7 +930,6 @@ until the entrant fills in their profile.
 - `PhoneNumber`: the entrant's phone number (optional)
 - `ProfilePicture`: link to their profile picture, or "" if none
 - `uid`: their Firebase Authentication user id
-- `fcmToken`: The user's FCM token. Corresponds uniquely to a user's device. For notification services.
 
 </details>
 
@@ -1109,7 +1102,7 @@ and dragging the pin reports where it was let go.
 Model for a campsite lottery. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Lottery.kt))
 
 <details>
-<summary>Show details (21 documented declarations)</summary>
+<summary>Show details (15 documented declarations)</summary>
 
 #### class Lottery
 
@@ -1133,68 +1126,37 @@ class Lottery(
 
 Model for a campsite lottery.
 
-An owner opens a lottery for one or more campsites for a period of time (startDate to endDate).
-While it is open, entrants can join or leave its waiting list.
-After it ends, winners are drawn at random from the waiting list.
+How it works:
+- An owner opens a lottery for one or more campsites, with a registration period.
+- While registration is open, entrants can join or leave the waiting list.
+- After registration closes, the winners are drawn at random from the waiting list.
+- Winners then reserve their stay inside the booking period, if the owner set one.
 
-Used for US 01.01.06, US 01.02.01, US 01.02.02, US 02.04.03, US 02.04.04,
-US 02.04.05, US 02.04.07, US 02.04.02 and US 02.05.01.
+Used for US 01.01.06, 01.02.01, 01.02.02 (entrant side) and
+US 02.04.02, 02.04.03, 02.04.04, 02.04.05, 02.04.07, 02.05.01 (owner side).
 
-Outstanding issues: Winners can only reserve inside the booking period
-(isWithinBookingPeriod, US 02.04.04).
+Outstanding issues: the owner can't change a lottery after it is saved, and
+winners and non-winners are not told the result of the draw yet.
 
 
 **Properties**
 
 - `id`: the Firestore document id of this lottery
-- `campsiteId`: id of the first campsite this lottery is for
-- `campsiteIds`: ids of every campsite in this lottery; the first one is also campsiteId (US 02.04.02)
+- `campsiteId`: id of the first campsite in this lottery
+- `campsiteIds`: ids of every campsite in this lottery, starting with campsiteId (US 02.04.02)
 - `startDate`: when registration opens, in milliseconds (US 02.04.03)
 - `endDate`: when registration closes, in milliseconds (US 02.04.03)
 - `numberOfWinners`: how many entrants the draw picks (US 02.04.05)
-- `bookingStartDate`: first day the winners can stay, in milliseconds, or 0 if the owner has not set a booking period (US 02.04.04)
-- `bookingEndDate`: last day the winners can stay, in milliseconds, or 0 if not set (US 02.04.04)
+- `bookingStartDate`: first day winners can stay, in milliseconds, or 0 if not set (US 02.04.04)
+- `bookingEndDate`: last day winners can stay, in milliseconds, or 0 if not set (US 02.04.04)
 - `waitlistCapacity`: most entrants allowed on the waiting list, or null for no limit (US 02.04.07)
 
-##### var isDrawn
+**Parameters**
 
-```kotlin
-var isDrawn: Boolean
-```
-
-True once the winners have been drawn. Only drawWinners can change it.
-
-##### val winners
-
-```kotlin
-val winners: List<String>
-```
-
-Entrant ids picked by the draw. Read only.
-
-##### val notSelected
-
-```kotlin
-val notSelected: List<String>
-```
-
-Entrant ids that joined but were not picked. Read only.
-
-##### val waitingList
-
-```kotlin
-val waitingList: List<String>
-```
-
-The entrant ids on the waiting list. Read only, use join/leave to change it.
-
-##### val campsiteIds
-
-```kotlin
-val campsiteIds: List<String>
-```
-
-Ids of every campsite offered in this lottery. Read only, use removeCampsite to change it.
+- `waitingList`: ids of the entrants already on the waiting list (empty for a new lottery)
+- `winners`: ids picked by the draw (empty until the draw happens)
+- `notSelected`: ids that joined but were not picked (empty until the draw happens)
+- `isDrawn`: true if the winners were already drawn
 
 ##### fun isActive
 
@@ -1202,7 +1164,7 @@ Ids of every campsite offered in this lottery. Read only, use removeCampsite to 
 fun isActive(now: Long): Boolean
 ```
 
-Checks if the lottery is open right now.
+Checks if registration is open right now.
 
 
 **Parameters**
@@ -1211,7 +1173,7 @@ Checks if the lottery is open right now.
 
 **Returns**
 
-- true if now is between the start and end date
+- true if now is between startDate and endDate
 
 ##### fun isOnWaitingList
 
@@ -1236,9 +1198,10 @@ Checks if an entrant is already on the waiting list.
 fun joinWaitingList(entrantId: String, now: Long): Boolean
 ```
 
-Adds an entrant to the waiting list.
-You can't join if the lottery is not active, if you already joined,
-or if the waiting list is full (US 02.04.07).
+Adds an entrant to the waiting list (US 01.02.01).
+
+Nothing is added if the id is blank, registration is not open, the
+entrant already joined, or the waiting list is full (US 02.04.07).
 
 
 **Parameters**
@@ -1248,7 +1211,7 @@ or if the waiting list is full (US 02.04.07).
 
 **Returns**
 
-- true if they got added, false if not
+- true if they were added, false if not
 
 ##### fun isWaitlistFull
 
@@ -1261,7 +1224,7 @@ Checks if the waiting list has reached the owner's limit (US 02.04.07).
 
 **Returns**
 
-- true if there is a limit and the list is at it; always false with no limit
+- true if there is a limit and the list is at it, false if there is no limit
 
 ##### fun firstSettingsError
 
@@ -1272,16 +1235,18 @@ fun firstSettingsError(
 ): String?
 ```
 
-Checks the owner's lottery settings, so the create-lottery screen can show
-what is wrong before saving (US 02.04.03, 02.04.04, 02.04.05, 02.04.07).
+Checks the owner's lottery settings, so the create-lottery screen can say
+what is wrong before saving.
 
-Booking dates come from the calendar as midnight UTC, while registration
-closes at an exact time, so the booking check compares calendar days
-(registration's closing day in the owner's time zone) instead of
-milliseconds. Booking may start on the day registration closes.
+Checked in this order:
+- registration period is set, ends after it starts, and closes in the future
+- booking period has both dates or neither, ends on or after it starts, and starts no earlier than the day registration closes
+- at least 1 winner
+- waiting list limit is at least 1, or empty
 
-If the waiting list limit is smaller than the number of winners, that is
-allowed: everyone on the list simply wins.
+Booking dates come from the calendar as midnight UTC, so they are compared
+as calendar days. A waiting list limit smaller than the number of winners
+is allowed: everyone on the list simply wins.
 
 
 **Parameters**
@@ -1316,9 +1281,9 @@ Checks if an entrant won this lottery's draw.
 fun isWithinBookingPeriod(stayStart: Long, stayEnd: Long): Boolean
 ```
 
-Checks that a winner's chosen stay is inside the booking period
-(US 02.04.04). Dates come from the calendar as midnight UTC, so whole
-days are compared. With no booking period set, any stay is allowed.
+Checks that a winner's chosen stay is inside the booking period (US 02.04.04).
+
+Whole calendar days are compared. With no booking period set, any stay is allowed.
 
 
 **Parameters**
@@ -1328,7 +1293,7 @@ days are compared. With no booking period set, any stay is allowed.
 
 **Returns**
 
-- true if the stay starts and ends inside the booking period and doesn't end before it starts
+- true if the stay doesn't end before it starts and fits inside the booking period
 
 ##### fun isBookableDay
 
@@ -1336,8 +1301,8 @@ days are compared. With no booking period set, any stay is allowed.
 fun isBookableDay(day: Long): Boolean
 ```
 
-Checks if one calendar day can be picked when reserving (US 02.04.04),
-so the calendar can grey out days outside the booking period.
+Checks if one calendar day can be picked when reserving (US 02.04.04).
+The calendar uses it to grey out days outside the booking period.
 
 
 **Parameters**
@@ -1354,7 +1319,7 @@ so the calendar can grey out days outside the booking period.
 fun leaveWaitingList(entrantId: String): Boolean
 ```
 
-Removes an entrant from the waiting list.
+Removes an entrant from the waiting list (US 01.02.02).
 
 
 **Parameters**
@@ -1363,7 +1328,7 @@ Removes an entrant from the waiting list.
 
 **Returns**
 
-- true if they got removed, false if they weren't on the list
+- true if they were removed, false if they weren't on the list
 
 ##### fun removeCampsite
 
@@ -1371,8 +1336,10 @@ Removes an entrant from the waiting list.
 fun removeCampsite(idToRemove: String, now: Long): Boolean
 ```
 
-Takes a campsite out of the lottery (US 02.04.02). Only allowed before
-registration opens, and a lottery must keep at least one campsite.
+Takes a campsite out of the lottery (US 02.04.02).
+
+Only allowed before registration opens, and the lottery must keep at
+least one campsite.
 
 
 **Parameters**
@@ -1382,7 +1349,7 @@ registration opens, and a lottery must keep at least one campsite.
 
 **Returns**
 
-- true if it got removed, false if not
+- true if it was removed, false if not
 
 ##### fun getWaitingListSize
 
@@ -1390,19 +1357,12 @@ registration opens, and a lottery must keep at least one campsite.
 fun getWaitingListSize(): Int
 ```
 
+Counts the entrants on the waiting list.
+
+
 **Returns**
 
 - how many entrants are on the waiting list
-
-##### fun getLotteryId
-
-```kotlin
-fun getLotteryId(): String
-```
-
-**Returns**
-
-- lotteryId
 
 ##### fun getDaysLeft
 
@@ -1410,8 +1370,10 @@ fun getLotteryId(): String
 fun getDaysLeft(now: Long): Int
 ```
 
-Works out how many full days are left before the lottery closes.
-Could be used for the "Days left in lottery" label on the summary card.
+Works out how many full days are left before registration closes.
+
+Shown on the details screen (LotteryButton) and on the Waitlisted tab
+(WaitlistHelper.daysLeftText).
 
 
 **Parameters**
@@ -1420,7 +1382,7 @@ Could be used for the "Days left in lottery" label on the summary card.
 
 **Returns**
 
-- days left, or 0 if it's already closed
+- full days left, or 0 if registration has closed
 
 ##### fun isDrawDue
 
@@ -1447,14 +1409,16 @@ fun drawWinners(now: Long, random: Random = Random.Default): Boolean
 ```
 
 Randomly picks numberOfWinners entrants from the waiting list (US 02.05.01).
-If fewer people joined than there are winner spots, everyone wins.
-Does nothing if the draw is not due yet, so it can never run twice.
+
+Everyone else goes to notSelected. If fewer people joined than there are
+winner spots, everyone wins. Does nothing if the draw is not due, so it
+can never run twice.
 
 
 **Parameters**
 
 - `now`: the current time in milliseconds
-- `random`: where the randomness comes from; tests pass Random(seed) so they always get the same winners
+- `random`: where the randomness comes from; tests pass Random(seed) to get the same winners
 
 **Returns**
 
@@ -1838,28 +1802,6 @@ Android Studio preview of LotterySettingsForm with a registration period picked.
 
 </details>
 
-### NotificationSendingServices.kt
-
-Created with the assistance of Google, Gemini Prompt: "How do I send a topic notification with FCM API V1 in Kotlin?" ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationSendingServices.kt))
-
-<details>
-<summary>Show details (1 documented declaration)</summary>
-
-#### fun notifyWaitlist
-
-```kotlin
-fun notifyWaitlist(context: Context, lotteryId: String, title: String, message: String)
-```
-
-Created with the assistance of Google, Gemini
-Prompt: "How do I send a topic notification with FCM API V1 in Kotlin?"
-
-**Parameters**
-
-- `lotteryId`: 
-
-</details>
-
 ### Owner.kt
 
 A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Owner.kt))
@@ -2107,63 +2049,6 @@ Looks up a place name for a point on the map.
 ## Firebase and data access
 
 _Code that signs users in and reads or writes Firestore._
-
-### CampsiteFirebaseMessagingService.kt
-
-Firebase notification service. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteFirebaseMessagingService.kt))
-
-<details>
-<summary>Show details (3 documented declarations)</summary>
-
-#### class CampsiteFirebaseMessagingService
-
-```kotlin
-class CampsiteFirebaseMessagingService : FirebaseMessagingService()
-```
-
-Firebase notification service.
-Class structure adapted from:
-https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/
-
-Outstanding issues: None known.
-
-##### fun createNotificationChannel
-
-```kotlin
-fun createNotificationChannel(context: Context)
-```
-
-Creates a notification channel that allows users to manage their notification preferences
-on their device. Required on API 26+.
-Adapted from
-https://github.com/android/snippets/blob/b160bad98c32bcd4caad9a887add19fc28979284/compose/snippets/src/main/java/com/example/compose/snippets/notifications/NotificationsSnippets.kt#L549-L559
-
-Outstanding issues: I believe we will have to adapt this function in the future to create
-multiple notification channels for messaging and other notification types. Right now
-we have only one default notification channel.
-
-
-**Parameters**
-
-- `context`: - Object required for accessing Android notification manager
-
-##### fun onMessageReceived
-
-```kotlin
-override fun onMessageReceived(remoteMessage: RemoteMessage)
-```
-
-Adapted from
-https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/
-
-Outstanding issues: N/A
-
-
-**Parameters**
-
-- `remoteMessage`: 
-
-</details>
 
 ### CampsiteRepository.kt
 
@@ -3241,28 +3126,6 @@ Outstanding issues: none known.
 
 </details>
 
-### EntrantNotificationsScreen.kt
-
-Displays to entrants a list of their past notifications. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantNotificationsScreen.kt))
-
-<details>
-<summary>Show details (1 documented declaration)</summary>
-
-#### fun EntrantNotificationsScreen
-
-```kotlin
-public fun EntrantNotificationsScreen(onBack: () -> Unit)
-```
-
-Displays to entrants a list of their past notifications.
-
-
-**Parameters**
-
-- `onBack`: called when back button is pressed
-
-</details>
-
 ### EntrantProfileActivity.kt
 
 Opens the entrant's profile page (EntrantProfileScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantProfileActivity.kt))
@@ -3519,12 +3382,7 @@ A short name for a lottery: its registration period, e.g.
 #### fun LotteryEntrantsList
 
 ```kotlin
-fun LotteryEntrantsList(
-    lottery: Lottery,
-    waitlistNames: List<String>,
-    winnerNames: List<String>,
-    isDrawn: Boolean
-)
+fun LotteryEntrantsList(waitlistNames: List<String>, winnerNames: List<String>, isDrawn: Boolean)
 ```
 
 Shows the WAITLIST and WINNERS tabs from the mockup.
@@ -3535,7 +3393,7 @@ Does not talk to Firestore, so it can be tested on its own.
 
 - `waitlistNames`: names of everyone who joined the waitlist
 - `winnerNames`: names of the entrants the draw picked
-- `isDrawn`: true once the draw has happened Users on Waitlist" button on waitlist tab
+- `isDrawn`: true once the draw has happened
 
 </details>
 
@@ -3666,8 +3524,7 @@ The "My Reservations & Entries" screen from our mockups (entrant screen 9).
 It has three tabs: Reservations, Waitlisted and Lottery.
 
 The Waitlisted tab is done: it lists every lottery waiting list the entrant
-is on, how many days are left, and a Leave Waitlist button. Unsubscribes user from FCM
-topic when a waitlist is left.
+is on, how many days are left, and a Leave Waitlist button.
 Used for US 01.02.01 (see the waiting lists I joined) and
 US 01.02.02 (leave a waiting list).
 
@@ -3801,47 +3658,6 @@ Android Studio preview of a waitlist card.
 
 </details>
 
-### NotificationPermissionsUI.kt
-
-Prompts a dialogue box asking the user to enable push notifications if not already enabled on the device. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationPermissionsUI.kt))
-
-<details>
-<summary>Show details (2 documented declarations)</summary>
-
-#### fun RequestNotificationPermissionDialog
-
-```kotlin
-fun RequestNotificationPermissionDialog()
-```
-
-Prompts a dialogue box asking the user to enable push notifications if not already enabled
-on the device. Displays the Android "Allow <App> to send you notifications?" box on confirm.
-
-Adapted from
-https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/
-
-Outstanding issues: N/A
-
-#### fun PermissionDialogueCard
-
-```kotlin
-fun PermissionDialogueCard(
-    onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit,
-    dialogTitle: String,
-    dialogText: String,
-    confirmText: String
-)
-```
-
-Displays a dialogue card that can be confirmed or dismissed.
-Adapted from
-https://developer.android.com/develop/ui/compose/components/dialog
-
-Outstanding issues: N/A
-
-</details>
-
 ### OwnerHomeScreenUI.kt
 
 The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
@@ -3877,10 +3693,6 @@ cards still open the right screens.
 - `onMyCampsitesClick`: called when My Campsites is pressed
 
 </details>
-
-### OwnerNotifyEntrantsUI.kt
-
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotifyEntrantsUI.kt))
 
 ### OwnerScreens.kt
 
