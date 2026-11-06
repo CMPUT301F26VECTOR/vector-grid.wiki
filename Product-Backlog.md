@@ -63,7 +63,7 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 02.04.05 | As a campsite owner, I want to set the number of lottery winners. | Yes | 1 | low | yes |
 | US 02.04.06 | As a campsite owner, I want to update my campsite lottery listing. | No | 3 | medium | no |
 | US 02.04.07 | As a campsite owner, I want to optionally set a capacity for my lottery waitlist. | Yes | 2 | low | yes |
-| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | No | 8 | low | yes |
+| US 02.05.01 | As a campsite owner, I want the system to automatically draw winners after the registration period ends. | No | 8 | low | no |
 | US 02.06.01 | As a campsite owner, I want to view the currently booked dates for my campsite. | No | 3 | Medium | no |
 | US 02.07.01 | As a campsite owner, I want to view a list of active reservations. | No | 3 | low | no |
 | US 02.07.02 | As a campsite owner, I want to view a list of past reservations. | No | 2 | low | no |
