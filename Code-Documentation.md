@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 54 Kotlin source files in the app (212 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 54 Kotlin source files in the app (213 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -39,7 +39,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
-  - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite.
+  - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite in its own activity.
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's rating as stars on the details card: the average of the entrants' ratings (US 01.01.04), the same number the summary card shows.
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
@@ -2818,10 +2818,10 @@ with no map location shows "No location yet" and no buttons.
 
 ### CampsiteDetailsActivity.kt
 
-Opens the campsite details screen for one campsite. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailsActivity.kt))
+Opens the campsite details screen for one campsite in its own activity. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailsActivity.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (2 documented declarations)</summary>
 
 #### class CampsiteDetailsActivity
 
@@ -2829,15 +2829,33 @@ Opens the campsite details screen for one campsite. ([source](https://github.com
 class CampsiteDetailsActivity : ComponentActivity()
 ```
 
-Opens the campsite details screen for one campsite.
-Start it with an Intent and put "campsiteId" and "campsiteName" as extras.
+Opens the campsite details screen for one campsite in its own activity.
+
+How to start it: use an Intent and put "campsiteId" and "campsiteName" as extras.
+
+Not used yet: the Browse screen shows the details screen itself. This is kept
+so a campsite can be opened from somewhere else later, like scanning its QR code.
 
 Used for US 01.01.05 and US 01.01.06.
 
-Outstanding issues: only the id and name are passed in for now. Once
-CampsiteRepository is on main we can load the whole campsite with getById.
-This activity is not listed in AndroidManifest.xml yet, so it can't be
-started until it is added there.
+Outstanding issues:
+- It is not listed in AndroidManifest.xml yet, so it has to be added there before it is used.
+- Only the id and name are filled in. It should load the whole campsite with CampsiteRepository.getById.
+- The Join button does nothing here; it should show LotterySection like Browse does.
+
+##### fun onCreate
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?)
+```
+
+Reads the campsite's id and name from the Intent and shows its details screen.
+The back arrow closes the activity.
+
+
+**Parameters**
+
+- `savedInstanceState`: Android's saved state, not used here
 
 </details>
 
