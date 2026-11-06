@@ -423,4 +423,141 @@ Reservation, Availability, Rating, Notification, Message, PolicyAgreement, Notif
 
 **US:** 01.05.02, 01.07.02
 
+## Screen classes
+
+### LotterySection
+*The lottery part of the campsite details screen.*
+
+**Status:** In the code (`LotteryUI.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the campsite's open lottery | LotteryRepository, CampsiteModel |
+| Show days left and how many people are on the waiting list | Lottery |
+| Let the entrant join the waiting list | Lottery, LotteryRepository, FirebaseSecurity |
+| Let the entrant leave the waiting list | Lottery, LotteryRepository |
+| Show a message after joining or leaving | LotteryButton |
+| Be shown at the bottom of the campsite details screen | CampsiteDetailedCard |
+
+**US:** 01.01.06, 01.02.01, 01.02.02
+
+### LotteryButton
+*Shows the lottery info and the Join or Leave button.*
+
+**Status:** In the code (`LotteryUI.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show the lottery info | |
+| Show a Join or Leave button | |
+| Tell LotterySection when a button is pressed | LotterySection |
+
+**US:** 01.02.01, 01.02.02
+
+### MyEntriesScreen
+*The entrant's My Reservations & Entries screen.*
+
+**Status:** In the code (`MyEntriesScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show the title and back arrow | MyEntriesActivity |
+| Show the Reservations, Waitlisted and Lottery tabs | WaitlistedTab, LotteryResultsTab |
+| Open on the Waitlisted tab | WaitlistedTab |
+| Show the entrant's reservations *(planned)* | Reservation |
+
+**US:** 01.02.01, 01.02.02
+
+### WaitlistedTab
+*Lists the waitlists the entrant has joined.*
+
+**Status:** In the code (`MyEntriesScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the lotteries the entrant joined | FirebaseSecurity, LotteryRepository |
+| Get each campsite's name | CampsiteRepository |
+| Show one card for each waitlist | WaitlistCard, WaitlistHelper |
+| Remove the entrant when Leave is pressed | LotteryRepository |
+| Say so when there are no waitlists | |
+
+**US:** 01.02.01, 01.02.02
+
+### WaitlistCard
+*One waitlist on the Waitlisted tab.*
+
+**Status:** In the code (`MyEntriesScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show the campsite name, days left and people on the list | WaitlistedTab |
+| Have a Leave Waitlist button | WaitlistedTab |
+
+**US:** 01.02.02
+
+### EntrantProfileScreen
+*The entrant's My Profile page.*
+
+**Status:** In the code (`EntrantProfileScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Load the name, email and phone from Firestore | EntrantProfile, FirebaseSecurity |
+| Show the profile details | EntrantProfile |
+| Open the edit form | ProfileEditForm |
+| Save the new details | EntrantProfile, FirebaseSecurity |
+| Show "Profile updated!" | |
+| Change the profile picture *(planned)* | ImageService |
+
+**US:** 01.07.03
+
+### ProfileEditForm
+*The text boxes for editing the profile.*
+
+**Status:** In the code (`EntrantProfileScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show text boxes filled with the current details | EntrantProfileScreen |
+| Check the input before saving | ProfileValidator |
+| Show an error message if something is wrong | ProfileValidator |
+| Send the new details back to the screen | EntrantProfileScreen |
+
+**US:** 01.07.03
+
+### EntrantProfileActivity
+*Opens the My Profile screen.*
+
+**Status:** In the code (`EntrantProfileActivity.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Open My Profile when the profile icon is tapped | EntrantHomeScreenUI, EntrantProfileScreen |
+| Close when back is pressed | |
+
+**US:** 01.07.03
+
+### MyEntriesActivity
+*Opens the My Reservations & Entries screen.*
+
+**Status:** In the code (`MyEntriesActivity.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Open My Reservations & Entries when its home card is tapped | EntrantHomeScreenUI, MyEntriesScreen |
+| Close when back is pressed | |
+
+**US:** 01.02.01, 01.02.02
+
+### CampsiteDetailsActivity
+*Opens one campsite's details screen. Not used yet.*
+
+**Status:** In the code (`CampsiteDetailsActivity.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Open a campsite's details from its id and name | CampsiteDetailedCard, CampsiteModel |
+
+**US:** 01.01.06
+
 ---
