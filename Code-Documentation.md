@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 47 Kotlin source files in the app (165 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 49 Kotlin source files in the app (175 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -11,7 +11,8 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
-  - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): _No KDoc yet._
+  - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): The entrant's App Policy and Guidelines screen (US 01.11.01): the account, lottery and reservation rules, opened from the entrant home.
+  - [CampermaxLogo.kt](#campermaxlogokt): Dark navy background.
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
@@ -30,6 +31,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
 - [Screens and UI](#screens-and-ui)
+  - [AppScreenStyle.kt](#appscreenstylekt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), description, services, price per night, a calendar and a Join lottery / Join waitlist button.
@@ -41,18 +43,18 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
   - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's profile page (EntrantProfileScreen).
   - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
-  - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: email and password, SIGN IN and Create Account.
+  - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads the newest lottery for a campsite, draws its winners if registration has closed, looks up the entrants' names and shows them.
   - [LotteryUI.kt](#lotteryuikt): Loads the active lottery for a campsite and lets the signed in entrant join or leave its waiting list.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
-  - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and buttons for the owner's screens.
+  - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
-  - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: first name, last name, email and password.
-  - [WelcomeScreen.kt](#welcomescreenkt): The first screen of the app: choose to continue as an Entrant or as a Campsite Owner.
+  - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: the CamperMax logo, then a white panel with first name, last name, email and password, on the app's green (the same look as Browse Campsites).
+  - [WelcomeScreen.kt](#welcomescreenkt): The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant or as a Campsite Owner.
 - [Theme](#theme)
   - [Color.kt](#colorkt): Main colour for dark mode (Android Studio default).
   - [Theme.kt](#themekt): The app's Material 3 theme, wrapped around every screen in MainActivity.
@@ -232,7 +234,139 @@ Adds a campsite owner to the list.
 
 ### AppPolicyAndGuidelines.kt
 
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicyAndGuidelines.kt))
+The entrant's App Policy and Guidelines screen (US 01.11.01): the account, lottery and reservation rules, opened from the entrant home. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicyAndGuidelines.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun AppPolicyAndGuidelines
+
+```kotlin
+fun AppPolicyAndGuidelines(onBack: () -> Unit)
+```
+
+The entrant's App Policy and Guidelines screen (US 01.11.01): the account,
+lottery and reservation rules, opened from the entrant home. Uses the app's
+green look (the same as Browse Campsites).
+
+Outstanding issues: the rules are short placeholders, not the final policy.
+
+
+**Parameters**
+
+- `onBack`: called when the back arrow, Go back or the phone's back button is pressed, to return to the entrant home
+
+</details>
+
+### CampermaxLogo.kt
+
+Dark navy background. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampermaxLogo.kt))
+
+<details>
+<summary>Show details (9 documented declarations)</summary>
+
+##### val DarkBg
+
+```kotlin
+val DarkBg
+```
+
+Dark navy background.
+
+##### val GridGreen
+
+```kotlin
+val GridGreen
+```
+
+Emerald for the grid, the tent opening and the corner nodes.
+
+##### val TentOrange
+
+```kotlin
+val TentOrange
+```
+
+Orange tent outline.
+
+##### val FireYellow
+
+```kotlin
+val FireYellow
+```
+
+Yellow campfire.
+
+##### val OffWhite
+
+```kotlin
+val OffWhite
+```
+
+Off-white app name.
+
+##### val MutedText
+
+```kotlin
+val MutedText
+```
+
+Muted grey for the "BY VECTOR-GRID" line.
+
+#### fun CampermaxLogoMark
+
+```kotlin
+fun CampermaxLogoMark(modifier: Modifier = Modifier, size: Dp = 160.dp)
+```
+
+The logo mark on its own: grid, tent, campfire and corner nodes. It has a
+transparent background, so it can sit on any dark surface.
+
+
+**Parameters**
+
+- `modifier`: modifier for the drawing area
+- `size`: width and height of the mark
+
+#### fun CampermaxLogoTile
+
+```kotlin
+fun CampermaxLogoTile(modifier: Modifier = Modifier, size: Dp = 140.dp)
+```
+
+The mark on a dark navy rounded tile, the same as the launcher icon, so it
+stands out on the green screens.
+
+
+**Parameters**
+
+- `modifier`: modifier for the tile
+- `size`: width and height of the tile
+
+#### fun CampermaxLogo
+
+```kotlin
+fun CampermaxLogo(
+    modifier: Modifier = Modifier,
+    tileSize: Dp = 140.dp,
+    nameSize: Int = 32,
+    nameColor: Color = LogoColors.OffWhite,
+    taglineColor: Color = LogoColors.MutedText
+)
+```
+
+The full logo: the tile, then "CAMPERMAX" and "BY VECTOR-GRID" under it.
+
+
+**Parameters**
+
+- `modifier`: modifier for the column holding the logo
+- `tileSize`: size of the navy tile holding the mark
+- `nameSize`: font size of "CAMPERMAX"; the tagline scales with it
+- `nameColor`: colour of "CAMPERMAX"
+- `taglineColor`: colour of "BY VECTOR-GRID"
+
+</details>
 
 ### CampSearch.kt
 
@@ -2002,6 +2136,10 @@ don't have get safe defaults.
 
 _Jetpack Compose screens, cards and the activities that show them._
 
+### AppScreenStyle.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppScreenStyle.kt))
+
 ### AuthGate.kt
 
 Decides which screen to show, starting with WelcomeScreen ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AuthGate.kt))
@@ -2416,7 +2554,9 @@ fun EntrantHomeScreenUI(onExit: () -> Unit, onBrowseClick: () -> Unit = {})
 
 Displays the entrant home screen.
 
-Shows a welcome message, profile icon and Browse Campsites card.
+Shows a welcome message, profile icon, the entrant's details and cards for
+Browse Campsites, My Reservations & Entries and App Policy and Guidelines,
+in the app's green look (the same as Browse Campsites).
 Calls onBrowseClick when the user selects the card.
 The entrant can also edit their name, email and phone number, or delete
 their profile (US 01.07.03).
@@ -2471,7 +2611,8 @@ fun EntrantProfileScreen(onBackClick: () -> Unit)
 
 The entrant's profile page, opened by the profile icon on the home screen.
 Shows the entrant's name, email and phone number from the Firestore "Users"
-collection and lets them update it.
+collection and lets them update it. Uses the app's green look (the same as
+Browse Campsites): a white title with a back arrow and a white panel.
 
 Used for US 01.07.03. Uses the same "Users" fields as EntrantAuthManager
 and the home screen ("Name", "EmailAddress", "PhoneNumber").
@@ -2521,7 +2662,7 @@ Android Studio preview of the edit profile boxes.
 
 ### LoginScreenUI.kt
 
-The campsite owner login screen: email and password, SIGN IN and Create Account. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LoginScreenUI.kt))
+The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LoginScreenUI.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -2532,13 +2673,15 @@ The campsite owner login screen: email and password, SIGN IN and Create Account.
 fun LoginScreenUI (onLoginSuccess: () -> Unit = {}, onBackClick: () -> Unit = {})
 ```
 
-The campsite owner login screen: email and password, SIGN IN and
-Create Account. Signs in through FirebaseSecurity.ownerAuth.
+The campsite owner login screen: the CamperMax logo, then a white panel with
+email and password, SIGN IN and Create Account, on the app's green (the same
+look as Browse Campsites). Signs in through FirebaseSecurity.ownerAuth.
 
 **AI assistance (Varun Talwar):**
 - The title text style was made with OpenAI ChatGPT on 2026-10-21.
 ```
-  Prompt: "how can i improve this font style"
+  Prompt: "how can i improve this font style". (On 2026-11-05 that title
+  was replaced by the CamperMax logo.)
 ```
 - The sign-in call and its listeners were made with OpenAI ChatGPT and the
 ```
@@ -2826,7 +2969,7 @@ Android Studio preview of a waitlist card.
 
 ### OwnerHomeScreenUI.kt
 
-The campsite owner's home screen: a welcome line and buttons for the owner's screens. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
+The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -2841,14 +2984,15 @@ fun OwnerHomeScreenUI(
 )
 ```
 
-The campsite owner's home screen: a welcome line and buttons for the
-owner's screens. OwnerScreens decides what each button opens.
+The campsite owner's home screen: a welcome line and cards for the owner's
+screens, in the app's green look (the same as Browse Campsites and the
+entrant home). OwnerScreens decides what each card opens.
 
 Used for US 02.01.01 (Register a Campsite) and US 02.03.01 (My Campsites).
 
-Outstanding issues: this is a placeholder layout that Varun is replacing
-with the mockup's owner screen. A replacement should keep these callbacks so
-the buttons still open the right screens.
+Outstanding issues: the mockup's owner home also lists the owner's lotteries;
+that part is not built yet. A replacement should keep these callbacks so the
+cards still open the right screens.
 
 
 **Parameters**
@@ -2884,8 +3028,7 @@ each screen gets callbacks that change it. The back arrows and the phone's
 back button go one step back, as ownerBackTarget says.
 
 Outstanding issues: which screen is open is kept in memory only, so turning
-the phone or restarting the app returns to the owner home. The owner home
-itself is still the placeholder layout in OwnerHomeScreenUI.
+the phone or restarting the app returns to the owner home.
 
 
 **Parameters**
@@ -2924,7 +3067,7 @@ Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02). ([so
 #### fun RegisterCampsiteScreen
 
 ```kotlin
-fun RegisterCampsiteScreen(ownerId: String = "")
+fun RegisterCampsiteScreen(ownerId: String = "", onBackClick: (() -> Unit)? = null)
 ```
 
 Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
@@ -2940,10 +3083,14 @@ Outstanding issues: the Upload button from the mockup is not built yet, so
 no image is saved. The ownerId has to be passed in by the screen that
 opens this one (the owner home screen).
 
+The screen uses the app's green look from Browse Campsites: a white title
+with a back arrow, the boxes in a white panel, and a white Save button.
+
 
 **Parameters**
 
 - `ownerId`: user id of the signed in campsite owner; saving is refused if blank
+- `onBackClick`: called when the back arrow is pressed; null shows no arrow
 
 </details>
 
@@ -2997,7 +3144,7 @@ It does not talk to Firestore, so it can be tested on its own.
 
 ### SignUpScreenUI.kt
 
-The campsite owner sign-up screen: first name, last name, email and password. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/SignUpScreenUI.kt))
+The campsite owner sign-up screen: the CamperMax logo, then a white panel with first name, last name, email and password, on the app's green (the same look as Browse Campsites). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/SignUpScreenUI.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -3005,16 +3152,20 @@ The campsite owner sign-up screen: first name, last name, email and password. ([
 #### fun SignUpScreen
 
 ```kotlin
-fun SignUpScreen (onSignUpSuccess: () -> Unit = {})
+fun SignUpScreen (onSignUpSuccess: () -> Unit = {}, onBackClick: (() -> Unit)? = null)
 ```
 
-The campsite owner sign-up screen: first name, last name, email and
-password. Creates the owner's account through FirebaseSecurity.ownerAuth
+The campsite owner sign-up screen: the CamperMax logo, then a white panel
+with first name, last name, email and password, on the app's green (the
+same look as Browse Campsites). Creates the owner's account through FirebaseSecurity.ownerAuth
 and saves an Owner profile (role "owner") in the Firestore "Users"
 collection.
 
 **AI assistance (Varun Talwar):**
-- OpenAI ChatGPT was used for the title text style.
+- OpenAI ChatGPT was used for the title text style. (On 2026-11-05 that
+```
+  title was replaced by the CamperMax logo.)
+```
 - Creating the owner's Firebase account and its listeners was implemented with
 ```
   OpenAI ChatGPT on 2026-10-24. Prompt: "Provide the firebase syntax for
@@ -3028,12 +3179,13 @@ names), and if saving the profile to Firestore fails no message is shown.
 **Parameters**
 
 - `onSignUpSuccess`: called once the account and profile are saved
+- `onBackClick`: called when the back arrow is pressed; null shows no arrow
 
 </details>
 
 ### WelcomeScreen.kt
 
-The first screen of the app: choose to continue as an Entrant or as a Campsite Owner. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/WelcomeScreen.kt))
+The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant or as a Campsite Owner. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/WelcomeScreen.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -3044,8 +3196,8 @@ The first screen of the app: choose to continue as an Entrant or as a Campsite O
 fun WelcomeScreen(onEntrantClick: () -> Unit, onOwnerClick: () -> Unit)
 ```
 
-The first screen of the app: choose to continue as an Entrant or as a
-Campsite Owner. AuthGate decides what each button does.
+The first screen of the app: the CamperMax logo, then a choice to continue
+as an Entrant or as a Campsite Owner. AuthGate decides what each button does.
 
 **AI assistance (Varun Talwar):** OpenAI ChatGPT was used for the button click
 handling on 2026-10-24. Prompt: "how can improve my code to have click"
