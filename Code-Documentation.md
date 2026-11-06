@@ -25,7 +25,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
-  - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile info before it is saved.
+  - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
 - [Firebase and data access](#firebase-and-data-access)
@@ -1859,7 +1859,7 @@ Adds a campsite to this owner's list.
 
 ### ProfileValidator.kt
 
-Checks the entrant's profile info before it is saved. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ProfileValidator.kt))
+Checks the entrant's profile details before they are saved. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ProfileValidator.kt))
 
 <details>
 <summary>Show details (4 documented declarations)</summary>
@@ -1870,11 +1870,17 @@ Checks the entrant's profile info before it is saved. ([source](https://github.c
 object ProfileValidator
 ```
 
-Checks the entrant's profile info before it is saved.
+Checks the entrant's profile details before they are saved.
 
-Used for US 01.07.03 (update name, email and phone number on the profile).
-Name is needed. Email and phone are optional (a new device sign-in starts
-with them blank), but if they are filled in they have to look right.
+What it checks:
+- The name is not empty.
+- The email looks like something@something.something, if it is filled in.
+- The phone number has 10 digits, if it is filled in.
+
+Email and phone are optional because a new device sign-in starts with them blank.
+ProfileEditForm calls checkInfo when Save is pressed.
+
+Used for US 01.07.03 (update name, email and phone number).
 
 Outstanding issues: none known.
 
@@ -1884,7 +1890,7 @@ Outstanding issues: none known.
 fun checkInfo(name: String, email: String, phone: String): String?
 ```
 
-Checks the name, email and phone number.
+Checks the name, email and phone number, in that order.
 
 
 **Parameters**
@@ -1903,7 +1909,10 @@ Checks the name, email and phone number.
 fun isValidEmail(email: String): Boolean
 ```
 
-Simple email check, needs something@something.something with no spaces.
+Checks that an email looks right.
+
+It needs something before the @, and a dot with something on both sides
+after it, with no spaces. For example a@b.com works but a@b doesn't.
 
 
 **Parameters**
@@ -1920,8 +1929,10 @@ Simple email check, needs something@something.something with no spaces.
 fun isValidPhone(phone: String): Boolean
 ```
 
-Phone has to be 10 digits. Spaces, dashes and brackets are allowed,
-so 780-555-1234 and (780) 555 1234 both work.
+Checks that a phone number has exactly 10 digits.
+
+Spaces, dashes and brackets are allowed, so 780-555-1234 and
+(780) 555 1234 both work. Any other character makes it invalid.
 
 
 **Parameters**
