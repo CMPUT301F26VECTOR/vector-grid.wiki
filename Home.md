@@ -33,7 +33,8 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 
 ### Project Part 3 Deliverables (Half-Way Checkpoint)
 
-- Addressing Feedback
+- Addressing Feedback (changes since Part 2)
+  - TA feedback (Part 2): the Login and Sign Up mockups asked entrants for an email and password, which conflicts with US 01.09.01. The old Login and Sign Up are now the campsite owner's screens, the new Welcome screen sends entrants straight to their home (the device is their identity), and the storyboards follow that flow.
 - [Code Base of Prototype](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway)
 - [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full site: [Dokka](https://cmput301f26vector.github.io/vector-grid/))
 - Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway))
