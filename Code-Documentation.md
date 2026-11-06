@@ -2326,41 +2326,40 @@ object LotteryRepository
 ```
 
 Saves and loads lotteries in the Firestore "lotteries" collection.
-Each lottery document looks like this:
+
+What a lottery document looks like:
+
 ```
-  campsiteId : "abc123"
-```
- campsiteIds: ["abc123", "def456"]  (every campsite in the lottery, US 02.04.02)
-```
-  startDate  : timestamp (or a number in milliseconds)
-  endDate    : timestamp (or a number in milliseconds)
-  waitingList: ["entrantUid1", "entrantUid2", ...]
-  numberOfWinners: 2               (missing means 1)
-  winners    : ["entrantUid2"]     (filled in by the draw)
-  notSelected: ["entrantUid1"]     (filled in by the draw)
-  drawn      : true                (missing means false)
-  bookingStartDate: timestamp or ms (missing means not set, US 02.04.04)
-  bookingEndDate  : timestamp or ms (missing means not set, US 02.04.04)
-  waitlistCapacity: 50              (missing means no limit, US 02.04.07)
+    campsiteId       : "abc123"                 first campsite
+    campsiteIds      : ["abc123", "def456"]     every campsite (US 02.04.02)
+    startDate        : timestamp or ms          registration opens
+    endDate          : timestamp or ms          registration closes
+    waitingList      : ["uid1", "uid2", ...]
+    numberOfWinners  : 2                        missing means 1
+    winners          : ["uid2"]                 filled in by the draw
+    notSelected      : ["uid1"]                 filled in by the draw
+    drawn            : true                     missing means false
+    bookingStartDate : timestamp or ms          missing means not set (US 02.04.04)
+    bookingEndDate   : timestamp or ms          missing means not set (US 02.04.04)
+    waitlistCapacity : 50                       missing means no limit (US 02.04.07)
 ```
 
-For joining and leaving we use arrayUnion / arrayRemove so two people at the
-same time don't overwrite each other. Joining a lottery with a waiting list
-limit uses a transaction instead, so the limit holds. The draw also uses a
-transaction so two phones can't both draw the same lottery.
+How two people at once are handled:
+- Join and leave use arrayUnion / arrayRemove, so nobody overwrites anyone else.
+- Joining a lottery with a waiting list limit uses a transaction, so the limit holds.
+- The draw uses a transaction too, so two phones can't both draw the same lottery.
+- The draw also writes a "won" or "notSelected" notification for every entrant (LotteryResultNotification).
 
-Entrant-side functions use FirebaseSecurity.db (the entrant's login).
-The owner-side functions added for US 02.05.01 and 02.09.01
-(getLotteriesForCampsite, drawIfDue, getEntrantNames) and for US 02.04.02
-(updateCampsites) use ownerDb.
+Which login is used:
+- Entrant side (save, join, leave, getById, removeFromAllWaitingLists) uses FirebaseSecurity.db.
+- Owner side (getLotteriesForCampsite, updateCampsites, drawIfDue, getEntrantNames) uses ownerDb.
 
-When the draw happens it also writes a "won" or "notSelected" notification
-for every entrant (LotteryResultNotification, US 02.05.01).
+Used for US 01.01.06, 01.02.01, 01.02.02, 01.08.01 (entrant side) and
+US 02.04.01, 02.04.02, 02.04.04, 02.04.07, 02.05.01, 02.09.01 (owner side).
 
-Outstanding issues: no delete yet. Lotteries are created through save from
-CreateLotteryScreen (US 02.04.01, US 02.04.02).
-The draw runs when the owner opens the lottery's waitlist screen after
-registration closes, not on a server timer (see drawIfDue).
+Outstanding issues: lotteries can't be deleted yet, and the draw only runs
+when the owner opens the lottery's waitlist screen after registration
+closes, not on a server timer (see drawIfDue).
 
 ##### fun save
 
@@ -2368,13 +2367,13 @@ registration closes, not on a server timer (see drawIfDue).
 fun save(lottery: Lottery, onDone: (Boolean) -> Unit = {})
 ```
 
-Saves a lottery. If it has no id, Firestore makes a new one.
+Saves a lottery (US 02.04.01). If it has no id, Firestore makes a new one.
 
 
 **Parameters**
 
 - `lottery`: the lottery to save
-- `onDone`: gets true once Firestore has saved it, or false if it failed. It is optional, so older calls like save(lottery) still work.
+- `onDone`: gets true once it is saved, false if it failed (optional, so save(lottery) still works)
 
 ##### fun getActiveLottery
 
@@ -2382,8 +2381,15 @@ Saves a lottery. If it has no id, Firestore makes a new one.
 fun getActiveLottery(campsiteId: String, onResult: (Lottery?) -> Unit)
 ```
 
-Finds the lottery that is open right now for a campsite.
-Gives back null if there is none (or if loading failed).
+Finds the lottery that is open right now for a campsite (US 01.01.06).
+
+Looks at lotteries whose campsiteId or campsiteIds has this campsite.
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `onResult`: gets the open lottery, or null if there is none or loading failed
 
 ##### fun joinWaitingList
 
@@ -2391,21 +2397,20 @@ Gives back null if there is none (or if loading failed).
 fun joinWaitingList(lotteryId: String, entrantId: String, onDone: (Boolean) -> Unit)
 ```
 
-Adds the entrant to the waiting list in Firestore.
-onDone gets true if it worked, or false if it failed or the entrant
-can't join (closed, already joined, or the waiting list is full).
+Adds the entrant to the waiting list in Firestore (US 01.02.01).
 
-Lotteries with no waiting list limit use a plain arrayUnion, which also
-works offline (Firestore sends it when the phone reconnects).
+- No waiting list limit: a plain arrayUnion. This also works offline (sent when the phone reconnects).
+- With a limit (US 02.04.07): a transaction, so the limit holds even if two people press Join at once. This needs a connection.
 
-Lotteries with a limit (US 02.04.07) use a transaction instead, so the
-limit holds even if two people press Join at the same moment: Firestore
-re-reads the list and starts over if someone else changed it first.
-Transactions need a connection, so joining a limited lottery offline fails.
+The phone's saved copy of the lottery tells which kind it is. With no saved
+copy, the transaction is used to be safe.
 
-The phone's saved copy of the lottery (loaded when the screen opened) is
-used to tell which kind it is. If there is no saved copy, the transaction
-is used to be safe.
+
+**Parameters**
+
+- `lotteryId`: the lottery's id
+- `entrantId`: the entrant's id
+- `onDone`: gets true if they joined, false if it failed or they can't join (closed, already joined, or the list is full)
 
 ##### fun leaveWaitingList
 
@@ -2413,8 +2418,14 @@ is used to be safe.
 fun leaveWaitingList(lotteryId: String, entrantId: String, onDone: (Boolean) -> Unit)
 ```
 
-Removes the entrant from the waiting list in Firestore.
-onDone gets true if it worked.
+Removes the entrant from the waiting list in Firestore (US 01.02.02).
+
+
+**Parameters**
+
+- `lotteryId`: the lottery's id
+- `entrantId`: the entrant's id
+- `onDone`: gets true if it worked, false if it failed
 
 ##### fun getById
 
@@ -2422,8 +2433,7 @@ onDone gets true if it worked.
 fun getById(lotteryId: String, onResult: (Lottery?) -> Unit)
 ```
 
-Loads one lottery through the entrant's login, for example so a winner
-can see its booking period (US 02.04.04).
+Loads one lottery, for example so a winner can see its booking period (US 02.04.04).
 
 
 **Parameters**
@@ -2437,15 +2447,16 @@ can see its booking period (US 02.04.04).
 fun removeFromAllWaitingLists(entrantId: String, onDone: (Boolean) -> Unit)
 ```
 
-Takes an entrant off every lottery waiting list they are on, used when
-they delete their profile (US 01.08.01). All the changes are sent
-together in one batch.
+Takes an entrant off every waiting list they are on, when they delete
+their profile (US 01.08.01).
+
+All the changes are sent together in one batch.
 
 
 **Parameters**
 
 - `entrantId`: the entrant's id
-- `onDone`: gets true once every list is updated (or there were none), false if loading or saving failed
+- `onDone`: gets true once every list is updated (or there were none), false if it failed
 
 ##### fun getLotteriesForCampsite
 
@@ -2453,8 +2464,13 @@ together in one batch.
 fun getLotteriesForCampsite(campsiteId: String, onResult: (List<Lottery>) -> Unit)
 ```
 
-Loads every lottery for a campsite, open or closed (for the owner's screens).
-Gives back an empty list if there are none (or if loading failed).
+Loads every lottery for a campsite, open or closed, for the owner's screens (US 02.09.01).
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `onResult`: gets the lotteries, or an empty list if there are none or loading failed
 
 ##### fun updateCampsites
 
@@ -2462,16 +2478,16 @@ Gives back an empty list if there are none (or if loading failed).
 fun updateCampsites(lotteryId: String, campsiteIds: List<String>, onDone: (Boolean) -> Unit)
 ```
 
-Saves the list of campsites a lottery is for (US 02.04.02), for example after
-the owner removes one. Only the campsite fields are written, so the waiting
-list and the draw are left as they are.
+Saves which campsites a lottery is for, for example after the owner removes one (US 02.04.02).
+
+Only the campsite fields are written, so the waiting list and the draw stay the same.
 
 
 **Parameters**
 
-- `lotteryId`: the Firestore id of the lottery
-- `campsiteIds`: the campsites the lottery has now; the first is the main one
-- `onDone`: gets true once Firestore has saved it, or false if it failed
+- `lotteryId`: the lottery's id
+- `campsiteIds`: the campsites the lottery has now; the first one is the main one
+- `onDone`: gets true once it is saved, false if it failed
 
 ##### fun drawIfDue
 
@@ -2479,15 +2495,18 @@ list and the draw are left as they are.
 fun drawIfDue(lotteryId: String, onDone: (Lottery?) -> Unit)
 ```
 
-Draws the winners if registration has closed and nobody has drawn yet
-(US 02.05.01). Safe to call every time a lottery screen opens.
+Draws the winners if registration has closed and nobody has drawn yet (US 02.05.01).
 
-Runs inside a Firestore transaction: Firestore re-reads the lottery,
-and if another phone changed it at the same moment, it starts over.
-So the second phone sees drawn = true and does nothing.
+Safe to call every time a lottery screen opens. It runs in a transaction,
+so if two phones try at the same moment, the second one sees drawn = true
+and does nothing. The "won" / "notSelected" notifications are written in
+the same transaction.
 
-onDone gets the lottery as it is after this (drawn or not),
-or null if it could not be loaded.
+
+**Parameters**
+
+- `lotteryId`: the lottery's id
+- `onDone`: gets the lottery after this (drawn or not), or null if it couldn't be loaded
 
 ##### fun getEntrantNames
 
@@ -2495,11 +2514,15 @@ or null if it could not be loaded.
 fun getEntrantNames(entrantIds: List<String>, onResult: (Map<String, String>) -> Unit)
 ```
 
-Looks up the names of entrants from the "Users" collection (US 02.09.01).
-Anyone without a name yet (device sign-in starts with a blank name)
-is shown as "Entrant" plus the start of their id.
+Looks up entrants' names in the "Users" collection, for the owner's waitlist screen (US 02.09.01).
 
-onResult gets a map of entrant id -> name to show, once every lookup is back.
+Anyone without a name yet is shown as "Entrant" plus the start of their id.
+
+
+**Parameters**
+
+- `entrantIds`: the entrants to look up
+- `onResult`: gets a map of entrant id to the name to show, once every lookup is back
 
 ##### fun nameToShow
 
@@ -2507,13 +2530,13 @@ onResult gets a map of entrant id -> name to show, once every lookup is back.
 fun nameToShow(entrantId: String, name: String?): String
 ```
 
-The name to show for an entrant on the owner's lists.
+Picks the name to show for an entrant on the owner's lists.
 
 
 **Parameters**
 
-- `entrantId`: the entrant's uid
-- `name`: the name saved in their profile, or null if there was none
+- `entrantId`: the entrant's id
+- `name`: the name saved in their profile, or null if there is none
 
 **Returns**
 
@@ -2525,8 +2548,10 @@ The name to show for an entrant on the owner's lists.
 fun toMap(lottery: Lottery): Map<String, Any>
 ```
 
-Lottery -> map so Firestore can store it. Dates are saved as milliseconds.
-A booking date of 0 and a capacity of null mean "not set", so they are left out.
+Turns a lottery into a map that Firestore can store.
+
+Dates are saved as milliseconds. Booking dates of 0 and a capacity of null
+mean "not set", so they are left out.
 
 
 **Parameters**
@@ -2535,7 +2560,7 @@ A booking date of 0 and a capacity of null mean "not set", so they are left out.
 
 **Returns**
 
-- the lottery's fields as a map (the id is the document's name, not a field)
+- the lottery's fields (the id is the document's name, not a field)
 
 ##### fun fromMap
 
@@ -2543,13 +2568,14 @@ A booking date of 0 and a capacity of null mean "not set", so they are left out.
 fun fromMap(id: String, m: Map<String, Any>): Lottery
 ```
 
-map -> Lottery. The id is the document name. Fields that older lotteries
-don't have get safe defaults.
+Turns a Firestore document back into a lottery.
+
+Fields that older lotteries don't have get safe defaults.
 
 
 **Parameters**
 
-- `id`: the Firestore document's name, used as the lottery id
+- `id`: the document's name, used as the lottery id
 - `m`: the document's data
 
 **Returns**
