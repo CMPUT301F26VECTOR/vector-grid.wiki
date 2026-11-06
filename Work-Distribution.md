@@ -106,7 +106,7 @@ This page records which team members worked on each project deliverable.
 
 **Human credit:** Unit tests were reviewed, executed and verified manually.
 
-**Role of AI tool:** ChatGPT assisted in generating unit tests for `CampSearch.kt`, provided debugging suggestions.
+**Role of AI tool:** ChatGPT assisted in generating unit tests for CampSearch.kt, provided debugging suggestions.
 
 **Prompts given (summarized):**
 1. Generate unit tests for campsite searching and filtering, including edge cases.
