@@ -1156,7 +1156,7 @@ winners and non-winners are not told the result of the draw yet.
 - `waitingList`: ids of the entrants already on the waiting list (empty for a new lottery)
 - `winners`: ids picked by the draw (empty until the draw happens)
 - `notSelected`: ids that joined but were not picked (empty until the draw happens)
-- `isDrawn`: true if the winners were already drawn
+- `isDrawn`: true if the winners were already drawn **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 ##### fun isActive
 
@@ -1884,6 +1884,10 @@ Used for US 01.07.03 (update name, email and phone number).
 
 Outstanding issues: none known.
 
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 ##### fun checkInfo
 
 ```kotlin
@@ -2372,6 +2376,11 @@ Outstanding issues: lotteries can't be deleted yet, and the draw only runs
 when the owner opens the lottery's waitlist screen after registration
 closes, not on a server timer (see drawIfDue).
 
+
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 ##### fun save
 
 ```kotlin
@@ -2854,6 +2863,10 @@ Outstanding issues:
 - Only the id and name are filled in. It should load the whole campsite with CampsiteRepository.getById.
 - The Join button does nothing here; it should show LotterySection like Browse does.
 
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 ##### fun onCreate
 
 ```kotlin
@@ -3231,7 +3244,7 @@ Outstanding issues: the profile picture can't be changed yet.
 
 **Parameters**
 
-- `onBackClick`: called when the back arrow is pressed
+- `onBackClick`: called when the back arrow is pressed **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 #### fun ProfileEditForm
 
@@ -3486,7 +3499,7 @@ leaves while the screen is open.
 
 **Parameters**
 
-- `campsiteId`: id of the campsite being looked at
+- `campsiteId`: id of the campsite being looked at **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 #### fun LotteryButton
 
@@ -3563,6 +3576,11 @@ Used for US 01.02.01 and US 01.02.02.
 
 Outstanding issues: none known.
 
+
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 </details>
 
 ### MyEntriesScreen.kt
@@ -3596,7 +3614,7 @@ is not done yet, it just shows a message for now.
 
 **Parameters**
 
-- `onBackClick`: called when the back arrow is pressed
+- `onBackClick`: called when the back arrow is pressed **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 #### fun WaitlistedTab
 
