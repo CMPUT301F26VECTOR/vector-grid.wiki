@@ -3073,7 +3073,9 @@ The entrant can also edit their name, email and phone number, checked with
 ProfileValidator (US 01.07.03), or delete their profile, which also takes
 them off every lottery waiting list (US 01.08.01).
 
-The profile icon opens the profile page (EntrantProfileActivity).
+The profile icon opens the profile page (EntrantProfileActivity). The
+details reload whenever the home comes back into view, so edits made on
+that page show here straight away.
 
 Outstanding issues: none known.
 
