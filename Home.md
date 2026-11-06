@@ -14,13 +14,15 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 
 ### Team Members:
 
-- Parneet Kaur - parneet5
-- Mirah Sayed - na862
-- Khadijah Abubakari Mejida - meji41
-- Varun Talwar - VarunTalwar431
-- Deepali Ladhar - dladh
-- Marissa Jackson - mjaxin
-- Samarth Sathya Karthik - samarthsathyakarthik
+| Name | GitHub Username | CCID |
+| --- | --- | --- |
+| Deepali Ladhar | dladh | dladhar |
+| Khadijah Abubakari Mejida | meji41 | mejidaab |
+| Marissa Jackson | mjaxin | mpjackso |
+| Mirah Sayed | na862 | mirah |
+| Parneet Kaur | parneet5 | parneet5 |
+| Samarth Sathya Karthik | samarthsathyakarthik | sathyaka |
+| Varun Talwar | VarunTalwar431 | vtalwar |
 
 ### Project Part 2 Deliverables
 
@@ -33,7 +35,7 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 
 - Addressing Feedback
 - [Code Base of Prototype](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway)
-- [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full Dokka site: https://cmput301f26vector.github.io/vector-grid/)
+- [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full site: [Dokka](https://cmput301f26vector.github.io/vector-grid/))
 - Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway))
 - [Object-Oriented Design](UML-Class-Diagrams) (UML class diagram)
 - [[Product Backlog]] ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues))
