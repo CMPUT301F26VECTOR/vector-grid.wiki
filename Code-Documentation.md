@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 53 Kotlin source files in the app (213 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 54 Kotlin source files in the app (218 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -48,6 +48,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's profile page (EntrantProfileScreen).
   - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
+  - [LotteryCampsitesScreen.kt](#lotterycampsitesscreenkt): Loads the newest lottery for a campsite and the names of its campsites, and lets the owner remove one before registration opens (US 02.04.02).
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads every lottery for a campsite and shows the newest one first; when the campsite has more than one, the owner can pick which to see (US 02.09.01).
   - [LotteryUI.kt](#lotteryuikt): Loads the active lottery for a campsite and lets the signed in entrant join or leave its waiting list.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
@@ -1101,7 +1102,7 @@ and dragging the pin reports where it was let go.
 Model for a campsite lottery. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Lottery.kt))
 
 <details>
-<summary>Show details (18 documented declarations)</summary>
+<summary>Show details (20 documented declarations)</summary>
 
 #### class Lottery
 
@@ -1118,30 +1119,29 @@ class Lottery(
     isDrawn: Boolean = false,
     val bookingStartDate: Long = 0L,
     val bookingEndDate: Long = 0L,
-    val waitlistCapacity: Int? = null
+    val waitlistCapacity: Int? = null,
+    campsiteIds: List<String> = listOf(campsiteId)
 )
 ```
 
 Model for a campsite lottery.
 
-An owner opens a lottery for one campsite for a period of time (startDate to endDate).
+An owner opens a lottery for one or more campsites for a period of time (startDate to endDate).
 While it is open, entrants can join or leave its waiting list.
 After it ends, winners are drawn at random from the waiting list.
 
 Used for US 01.01.06, US 01.02.01, US 01.02.02, US 02.04.03, US 02.04.04,
-US 02.04.05, US 02.04.07 and US 02.05.01.
+US 02.04.05, US 02.04.07, US 02.04.02 and US 02.05.01.
 
-Outstanding issues: the owner screen for creating a lottery is not done yet
-(US 02.04.01, 02.04.02), so for now test lotteries are added by hand in the
-Firestore console. That screen can check the owner's choices with
-firstSettingsError(). Winners can only reserve inside the booking period
+Outstanding issues: Winners can only reserve inside the booking period
 (isWithinBookingPeriod, US 02.04.04).
 
 
 **Properties**
 
 - `id`: the Firestore document id of this lottery
-- `campsiteId`: id of the campsite this lottery is for
+- `campsiteId`: id of the first campsite this lottery is for
+- `campsiteIds`: ids of every campsite in this lottery; the first one is also campsiteId (US 02.04.02)
 - `startDate`: when registration opens, in milliseconds (US 02.04.03)
 - `endDate`: when registration closes, in milliseconds (US 02.04.03)
 - `numberOfWinners`: how many entrants the draw picks (US 02.04.05)
@@ -1180,6 +1180,14 @@ val waitingList: List<String>
 ```
 
 The entrant ids on the waiting list. Read only, use join/leave to change it.
+
+##### val campsiteIds
+
+```kotlin
+val campsiteIds: List<String>
+```
+
+Ids of every campsite offered in this lottery. Read only, use removeCampsite to change it.
 
 ##### fun isActive
 
@@ -1349,6 +1357,25 @@ Removes an entrant from the waiting list.
 **Returns**
 
 - true if they got removed, false if they weren't on the list
+
+##### fun removeCampsite
+
+```kotlin
+fun removeCampsite(idToRemove: String, now: Long): Boolean
+```
+
+Takes a campsite out of the lottery (US 02.04.02). Only allowed before
+registration opens, and a lottery must keep at least one campsite.
+
+
+**Parameters**
+
+- `idToRemove`: the id of the campsite to remove
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- true if it got removed, false if not
 
 ##### fun getWaitingListSize
 
@@ -1665,7 +1692,12 @@ closes at the end of its last day; the owner can't pick a time of day.
 ##### fun toLottery
 
 ```kotlin
-fun toLottery(campsiteId: String, id: String = "", zone: ZoneId = ZoneId.systemDefault()): Lottery
+fun toLottery(
+    campsiteId: String,
+    id: String = "",
+    zone: ZoneId = ZoneId.systemDefault(),
+    campsiteIds: List<String> = listOf(campsiteId)
+): Lottery
 ```
 
 Builds the Lottery these settings describe.
@@ -1679,6 +1711,7 @@ value that firstSettingsError() rejects.
 - `campsiteId`: id of the campsite the lottery is for
 - `id`: Firestore id; leave empty so LotteryRepository.save makes a new one
 - `zone`: the owner's time zone
+- `campsiteIds`: ids of every campsite in the lottery; the first is the main one
 
 **Returns**
 
@@ -2303,7 +2336,7 @@ Firestore, signed in as the campsite owner.
 Saves and loads lotteries in the Firestore "lotteries" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryRepository.kt))
 
 <details>
-<summary>Show details (13 documented declarations)</summary>
+<summary>Show details (14 documented declarations)</summary>
 
 #### object LotteryRepository
 
@@ -2315,6 +2348,9 @@ Saves and loads lotteries in the Firestore "lotteries" collection.
 Each lottery document looks like this:
 ```
   campsiteId : "abc123"
+```
+ campsiteIds: ["abc123", "def456"]  (every campsite in the lottery, US 02.04.02)
+```
   startDate  : timestamp (or a number in milliseconds)
   endDate    : timestamp (or a number in milliseconds)
   waitingList: ["entrantUid1", "entrantUid2", ...]
@@ -2334,13 +2370,14 @@ transaction so two phones can't both draw the same lottery.
 
 Entrant-side functions use FirebaseSecurity.db (the entrant's login).
 The owner-side functions added for US 02.05.01 and 02.09.01
-(getLotteriesForCampsite, drawIfDue, getEntrantNames) use ownerDb.
+(getLotteriesForCampsite, drawIfDue, getEntrantNames) and for US 02.04.02
+(updateCampsites) use ownerDb.
 
 When the draw happens it also writes a "won" or "notSelected" notification
 for every entrant (LotteryResultNotification, US 02.05.01).
 
 Outstanding issues: no delete yet. Lotteries are created through save from
-CreateLotteryScreen, which is test-only until Mejida's screen replaces it.
+CreateLotteryScreen (US 02.04.01, US 02.04.02).
 The draw runs when the owner opens the lottery's waitlist screen after
 registration closes, not on a server timer (see drawIfDue).
 
@@ -2437,6 +2474,23 @@ fun getLotteriesForCampsite(campsiteId: String, onResult: (List<Lottery>) -> Uni
 
 Loads every lottery for a campsite, open or closed (for the owner's screens).
 Gives back an empty list if there are none (or if loading failed).
+
+##### fun updateCampsites
+
+```kotlin
+fun updateCampsites(lotteryId: String, campsiteIds: List<String>, onDone: (Boolean) -> Unit)
+```
+
+Saves the list of campsites a lottery is for (US 02.04.02), for example after
+the owner removes one. Only the campsite fields are written, so the waiting
+list and the draw are left as they are.
+
+
+**Parameters**
+
+- `lotteryId`: the Firestore id of the lottery
+- `campsiteIds`: the campsites the lottery has now; the first is the main one
+- `onDone`: gets true once Firestore has saved it, or false if it failed
 
 ##### fun drawIfDue
 
@@ -2995,6 +3049,8 @@ Create Lottery screen for one of the owner's campsites (US 02.04.01). ([source](
 fun CreateLotteryScreen(
     campsiteId: String,
     campsiteName: String = "",
+    ownerId: String = "",
+    initialCampsites: List<CampsiteModel> = emptyList(),
     initialSettings: LotterySettings = LotterySettings(),
     save: (Lottery, (Boolean) -> Unit) -> Unit = { lottery,
     onDone -> LotteryRepository.save(lottery, onDone) }
@@ -3018,6 +3074,8 @@ owner has to go back and open the screen again to create another.
 
 - `campsiteId`: id of the campsite the lottery is for; saving is refused if blank
 - `campsiteName`: name shown in the title so the owner knows which campsite it is for
+- `ownerId`: id of the signed-in owner, used to load their campsites; blank means no list
+- `initialCampsites`: campsites to show right away (tests use this instead of Firestore)
 - `initialSettings`: what the form starts with; empty by default
 - `save`: stores the lottery and reports whether it worked; LotteryRepository.save by default, and replaced in tests so they don't need Firestore
 
@@ -3211,6 +3269,54 @@ sign-up screen) as a separate activity instead of going through AuthGate.
 
 - `onLoginSuccess`: called after the owner signs in successfully
 - `onBackClick`: called when the back arrow (or the phone's back button) is pressed, to return to the welcome screen
+
+</details>
+
+### LotteryCampsitesScreen.kt
+
+Loads the newest lottery for a campsite and the names of its campsites, and lets the owner remove one before registration opens (US 02.04.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryCampsitesScreen.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun LotteryCampsitesScreen
+
+```kotlin
+fun LotteryCampsitesScreen(campsiteId: String)
+```
+
+Loads the newest lottery for a campsite and the names of its campsites, and
+lets the owner remove one before registration opens (US 02.04.02).
+
+The rule (not after registration opens, never the last campsite) is in
+Lottery.removeCampsite. The change is saved with LotteryRepository.updateCampsites.
+
+
+**Parameters**
+
+- `campsiteId`: id of the owner's campsite whose lottery is shown
+
+#### fun LotteryCampsitesList
+
+```kotlin
+fun LotteryCampsitesList(
+    campsites: List<Pair<String, String>>,
+    registrationStarted: Boolean,
+    message: String,
+    onRemove: (String) -> Unit
+)
+```
+
+Shows the campsites of a lottery, each with a Remove button.
+Does not talk to Firestore, so it can be tested on its own.
+
+
+**Parameters**
+
+- `campsites`: every campsite in the lottery as (id, name)
+- `registrationStarted`: true once registration has opened; Remove is turned off then
+- `message`: what to show under the list ("Saving...", errors)
+- `onRemove`: called with the campsite's id when the owner presses Remove
 
 </details>
 
@@ -3647,8 +3753,9 @@ fun ownerBackTarget(screen: String): String
 ```
 
 Says which owner screen the back arrow or the phone's back button leads to.
-Details goes back to My Campsites, the waitlist, Create Lottery and Edit go
-back to details, and everything else goes back to the owner home.
+Details goes back to My Campsites, the waitlist, Create Lottery, the
+lottery's campsites and Edit go back to details, and everything else goes
+back to the owner home.
 
 
 **Parameters**
