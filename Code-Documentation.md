@@ -45,7 +45,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
-  - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's profile page (EntrantProfileScreen).
+  - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's My Profile page (EntrantProfileScreen).
   - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
   - [LotteryCampsitesScreen.kt](#lotterycampsitesscreenkt): Loads the newest lottery for a campsite and the names of its campsites, and lets the owner remove one before registration opens (US 02.04.02).
@@ -3172,7 +3172,7 @@ Outstanding issues: none known.
 
 ### EntrantProfileActivity.kt
 
-Opens the entrant's profile page (EntrantProfileScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantProfileActivity.kt))
+Opens the entrant's My Profile page (EntrantProfileScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantProfileActivity.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -3183,9 +3183,10 @@ Opens the entrant's profile page (EntrantProfileScreen). ([source](https://githu
 class EntrantProfileActivity : ComponentActivity()
 ```
 
-Opens the entrant's profile page (EntrantProfileScreen). Started by the
-profile icon on the entrant home screen. The back arrow closes it and goes
-back to the home screen.
+Opens the entrant's My Profile page (EntrantProfileScreen).
+
+It is started by the profile icon on the entrant home screen. The back arrow
+closes it and goes back to the home screen.
 
 Used for US 01.07.03.
 
