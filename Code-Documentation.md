@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 54 Kotlin source files in the app (213 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 54 Kotlin source files in the app (212 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -50,7 +50,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
   - [LotteryCampsitesScreen.kt](#lotterycampsitesscreenkt): Loads the newest lottery for a campsite and the names of its campsites, and lets the owner remove one before registration opens (US 02.04.02).
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads every lottery for a campsite and shows the newest one first; when the campsite has more than one, the owner can pick which to see (US 02.09.01).
-  - [LotteryUI.kt](#lotteryuikt): Loads the active lottery for a campsite and lets the signed in entrant join or leave its waiting list.
+  - [LotteryUI.kt](#lotteryuikt): The lottery part of the entrant's campsite details screen.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
@@ -3425,10 +3425,10 @@ Does not talk to Firestore, so it can be tested on its own.
 
 ### LotteryUI.kt
 
-Loads the active lottery for a campsite and lets the signed in entrant join or leave its waiting list. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryUI.kt))
+The lottery part of the entrant's campsite details screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryUI.kt))
 
 <details>
-<summary>Show details (3 documented declarations)</summary>
+<summary>Show details (2 documented declarations)</summary>
 
 #### fun LotterySection
 
@@ -3436,14 +3436,22 @@ Loads the active lottery for a campsite and lets the signed in entrant join or l
 fun LotterySection(campsiteId: String)
 ```
 
-Loads the active lottery for a campsite and lets the signed in entrant
-join or leave its waiting list.
+The lottery part of the entrant's campsite details screen.
 
-Used for US 01.01.06, US 01.02.01 and US 01.02.02. Shown on the entrant's
-campsite details: Browse puts it in CampsiteDetailedCard's action area.
+What it does:
+- Loads the campsite's open lottery, or says there isn't one.
+- Shows the days left and how many people are on the waiting list.
+- Lets the signed-in entrant join or leave the waiting list.
+- Shows a message after each join or leave.
 
-Outstanding issues: lotteries can only be added in the Firestore console
-until the owner's create-lottery screen exists.
+Browse puts it in CampsiteDetailedCard's action area. It talks to Firestore;
+LotteryButton below only draws the info and buttons, so it can be tested on its own.
+
+Used for US 01.01.06 (join from the details screen), US 01.02.01 (join the
+waiting list) and US 01.02.02 (leave the waiting list).
+
+Outstanding issues: the count doesn't update if someone else joins or
+leaves while the screen is open.
 
 
 **Parameters**
@@ -3463,26 +3471,20 @@ fun LotteryButton(
 )
 ```
 
-Shows the lottery info and the join / leave button.
-Does not talk to Firestore, so it can be tested on its own.
+Shows the lottery info and the Join or Leave button (US 01.02.01, 01.02.02).
+
+Shows "Join Waiting List" if the entrant hasn't joined, and "Leave Waiting List"
+if they have. It has no Firestore code, so it is tested on its own (LotteryButtonTest).
 
 
 **Parameters**
 
 - `isOnWaitingList`: true if the entrant already joined
-- `waitingListSize`: how many people joined
-- `daysLeft`: days until the lottery closes
-- `message`: feedback text shown under the button
+- `waitingListSize`: how many people are on the waiting list
+- `daysLeft`: full days until registration closes
+- `message`: text shown under the button, or "" for none
 - `onJoin`: called when Join is pressed
 - `onLeave`: called when Leave is pressed
-
-#### fun LotteryButtonPreview
-
-```kotlin
-fun LotteryButtonPreview()
-```
-
-Android Studio preview of LotteryButton for an entrant who hasn't joined yet.
 
 </details>
 
