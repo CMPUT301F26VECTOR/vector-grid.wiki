@@ -23,7 +23,7 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 01.01.02 | As an entrant, I want to filter campsites by location, date, and number of guests. | Yes |4 |Low |Yes |
 | US 01.01.03 | As an entrant, I want to see a list of campsites based on my filters. | Yes |2 |Low |Yes |
 | US 01.01.04 | As an entrant, I want to see campsite summary information including name, location, maximum occupancy, and rating. | No |1 |Low |Yes |
-| US 01.01.05 | As an entrant, I want to see details of a campsite. | No | 2 |Low |Yes |
+| US 01.01.05 | As an entrant, I want to see details of a campsite. | Yes | 2 |Low |Yes |
 | US 01.01.06 | As an entrant, I want to join an active lottery from the campsite details screen. | Yes |1 |Low |Yes |
 | US 01.02.01 | As an entrant, I want to join the waiting list for a campsite lottery. | Yes |3 |Medium |Yes |
 | US 01.02.02 | As an entrant, I want to leave the waiting list for a campsite lottery. | Yes |2 |Low |Yes |
