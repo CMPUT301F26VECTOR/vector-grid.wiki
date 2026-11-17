@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 54 Kotlin source files in the app (213 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 58 Kotlin source files in the app (242 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -15,6 +15,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampermaxLogo.kt](#campermaxlogokt): Dark navy background.
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
+  - [CampsiteImageUploader.kt](#campsiteimageuploaderkt): Uploads a campsite's optional image to Firebase Storage (US 02.01.02).
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
@@ -37,12 +38,14 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 - [Screens and UI](#screens-and-ui)
   - [AppScreenStyle.kt](#appscreenstylekt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
+  - [BookedDatesScreen.kt](#bookeddatesscreenkt): Booked dates screen for one of the owner's campsites (US 02.06.01).
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite in its own activity.
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's rating as stars on the details card: the average of the entrants' ratings (US 01.01.04), the same number the summary card shows.
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
+  - [EditLotteryScreen.kt](#editlotteryscreenkt): Edit Lottery screen for one of the owner's campsites (US 02.04.06).
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
   - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's My Profile page (EntrantProfileScreen).
@@ -55,6 +58,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
+  - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details and editing them (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
@@ -471,7 +475,7 @@ US 01.01.02
 Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteForm.kt))
 
 <details>
-<summary>Show details (8 documented declarations)</summary>
+<summary>Show details (9 documented declarations)</summary>
 
 #### data class CampsiteForm
 
@@ -488,7 +492,8 @@ data class CampsiteForm(
     val pricePerNight: String = "",
     val latitude: String = "",
     val longitude: String = "",
-    val availableDates: List<Map<String, String>> = emptyList()
+    val availableDates: List<Map<String, String>> = emptyList(),
+    val imageUrl: String? = null
 )
 ```
 
@@ -502,8 +507,16 @@ Firebase code in it, so it can be unit tested on the computer.
 It is also used to edit a saved campsite (US 02.01.04): fromCampsite fills
 the form in, and toCampsite keeps the campsite's id, photo and ratings.
 
-Outstanding issues: image upload is not built yet, so a new campsite's
-imageUrl is saved as "".
+The optional campsite image (US 02.01.02) is uploaded by
+CampsiteImageUploader; the form only keeps the link it gives back.
+canEdit makes sure an owner only edits their own campsites (US 02.01.03).
+
+Outstanding issues: none known.
+
+**AI assistance (Samarth Sathya Karthik):** the imageUrl field and canEdit
+were implemented using Claude AI; Samarth tested them and checked that they work.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 
 **Properties**
@@ -520,6 +533,7 @@ imageUrl is saved as "".
 - `latitude`: map pin latitude, typed as text (optional, -90 to 90)
 - `longitude`: map pin longitude, typed as text (optional, -180 to 180)
 - `availableDates`: date ranges as maps with "start" and "end" in YYYY-MM-DD form, the same shape CampSearch.filterByDates reads
+- `imageUrl`: link to the uploaded campsite image (US 02.01.02), "" for no image, or null to keep whatever image the campsite already has
 
 ##### fun firstError
 
@@ -560,6 +574,25 @@ companion object
 
 Helpers for turning the screen's input (comma separated text, calendar
 dates) into the values a CampsiteModel stores.
+
+##### fun canEdit
+
+```kotlin
+fun canEdit(campsite: CampsiteModel, ownerId: String): Boolean
+```
+
+Tells whether an owner may edit a campsite (US 02.01.03): only the
+owner who registered it can.
+
+
+**Parameters**
+
+- `campsite`: the campsite to edit
+- `ownerId`: user id of the signed in owner
+
+**Returns**
+
+- true if ownerId is not blank and is the campsite's owner
 
 ##### fun fromCampsite
 
@@ -606,6 +639,71 @@ fun dateRange(startMillis: Long, endMillis: Long): Map<String, String>
 ```
 
 Builds one available date range in the shape Firestore and CampSearch use.
+
+</details>
+
+### CampsiteImageUploader.kt
+
+Uploads a campsite's optional image to Firebase Storage (US 02.01.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteImageUploader.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### object CampsiteImageUploader
+
+```kotlin
+object CampsiteImageUploader
+```
+
+Uploads a campsite's optional image to Firebase Storage (US 02.01.02).
+
+The owner picks a picture on the Register / Edit Campsite screen. This puts
+it in Storage at campsite_images/<ownerId>/<time>.jpg, signed in as the
+owner, and gives back a download link. The link is saved in the campsite's
+imageUrl, and CampsiteImage shows it to entrants on the details screen.
+
+Outstanding issues: the Firebase project must be on the Blaze plan for
+Storage to work. Replacing or removing an image leaves the old file in
+Storage. The picture is uploaded at full size, not shrunk first.
+
+**AI assistance (Samarth Sathya Karthik):** this code was implemented using
+Claude AI; Samarth tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+##### fun pathFor
+
+```kotlin
+fun pathFor(ownerId: String, time: Long): String
+```
+
+Where in Storage an owner's picture goes. The time in the name keeps
+every upload separate, so a new picture never overwrites an old one.
+
+
+**Parameters**
+
+- `ownerId`: user id of the signed in owner
+- `time`: the current time in milliseconds
+
+**Returns**
+
+- e.g. "campsite_images/owner1/1767225600000.jpg"
+
+##### fun upload
+
+```kotlin
+fun upload(picture: Uri, ownerId: String, onDone: (String?) -> Unit)
+```
+
+Uploads one picture and gets its download link.
+
+
+**Parameters**
+
+- `picture`: the picture the owner picked on the phone
+- `ownerId`: user id of the signed in owner
+- `onDone`: gets the download link, or null if the upload failed
 
 </details>
 
@@ -1954,7 +2052,7 @@ Spaces, dashes and brackets are allowed, so 780-555-1234 and
 A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Reservation.kt))
 
 <details>
-<summary>Show details (4 documented declarations)</summary>
+<summary>Show details (10 documented declarations)</summary>
 
 #### data class Reservation
 
@@ -1966,7 +2064,10 @@ data class Reservation(
     val campsiteId: String,
     val startDate: String,
     val endDate: String,
-    val createdAt: Long
+    val createdAt: Long,
+    val status: String = STATUS_ACTIVE,
+    val cancelledAt: Long = 0L,
+    val guests: Int = 0
 )
 ```
 
@@ -1976,8 +2077,23 @@ lottery's booking period; Lottery.isWithinBookingPeriod checks that.
 
 Stored in the Firestore "reservations" collection by ReservationRepository.
 
-Outstanding issues: reservations can't be cancelled or listed on the
-Reservations tab yet (US 01.06.01, 01.07.01).
+The owner sorts reservations into three lists (US 02.07.01, 02.07.02,
+02.07.03) with isActive, isPast and isCancelled, and the booked dates
+calendar (US 02.06.01) leaves cancelled ones out.
+
+How status works: every reservation starts as "active". When an entrant
+cancels (US 01.07.01) the code that does it should set status to "cancelled",
+and when the owner rejects it (US 02.08.01) status should be "rejected".
+Both should also set cancelledAt to the time it happened.
+
+Outstanding issues: the cancel (US 01.07.01) and reject (US 02.08.01) buttons
+are other stories, so until they are built no reservation is ever cancelled.
+
+**AI assistance (Samarth Sathya Karthik):** the status, cancelledAt and guests
+fields and the isActive, isPast and isCancelled helpers were implemented using
+Claude AI; Samarth tested them and checked that they work.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 
 **Properties**
@@ -1989,6 +2105,62 @@ Reservations tab yet (US 01.06.01, 01.07.01).
 - `startDate`: first night, as YYYY-MM-DD
 - `endDate`: last day, as YYYY-MM-DD
 - `createdAt`: when it was made, in milliseconds
+- `status`: "active", "cancelled" (the entrant cancelled) or "rejected" (the owner rejected it)
+- `cancelledAt`: when it was cancelled or rejected, in milliseconds, or 0 if it wasn't
+- `guests`: how many people are coming, or 0 if the entrant didn't say
+
+##### fun isCancelled
+
+```kotlin
+fun isCancelled(): Boolean
+```
+
+Tells whether the reservation was called off, either by the entrant
+cancelling it or by the owner rejecting it (US 02.07.03).
+
+
+**Returns**
+
+- true if the status is "cancelled" or "rejected"
+
+##### fun isPast
+
+```kotlin
+fun isPast(today: String): Boolean
+```
+
+Tells whether the stay is over (US 02.07.02): it was not cancelled and
+its last day is before today.
+
+Dates are YYYY-MM-DD text, so comparing the text is the same as
+comparing the dates ("2026-06-03" < "2026-06-10").
+
+
+**Parameters**
+
+- `today`: today's date as YYYY-MM-DD
+
+**Returns**
+
+- true if it is a past stay
+
+##### fun isActive
+
+```kotlin
+fun isActive(today: String): Boolean
+```
+
+Tells whether the stay is still coming up or happening now
+(US 02.07.01): it was not cancelled and its last day is today or later.
+
+
+**Parameters**
+
+- `today`: today's date as YYYY-MM-DD
+
+**Returns**
+
+- true if it is an active reservation
 
 ##### companion object Companion
 
@@ -1997,6 +2169,30 @@ companion object
 ```
 
 Helpers for storing reservations in Firestore.
+
+##### val STATUS_ACTIVE
+
+```kotlin
+const val STATUS_ACTIVE
+```
+
+A reservation that is still on. Missing status in Firestore means this.
+
+##### val STATUS_CANCELLED
+
+```kotlin
+const val STATUS_CANCELLED
+```
+
+The entrant cancelled the reservation (US 01.07.01).
+
+##### val STATUS_REJECTED
+
+```kotlin
+const val STATUS_REJECTED
+```
+
+The owner rejected the reservation (US 02.08.01).
 
 ##### fun toMap
 
@@ -2013,6 +2209,8 @@ fun fromMap(id: String, m: Map<String, Any>): Reservation
 ```
 
 Builds a reservation back from a Firestore document's data.
+Older reservations have no status, cancelledAt or guests, so those
+become "active", 0 and 0.
 
 </details>
 
@@ -2609,7 +2807,7 @@ Fields that older lotteries don't have get safe defaults.
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (4 documented declarations)</summary>
+<summary>Show details (5 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -2621,6 +2819,9 @@ Saves and loads lottery winners' reservations in the Firestore
 "reservations" collection (US 02.04.04), and loads the draw notifications
 for an entrant from the "notifications" collection (US 02.05.01).
 Uses the entrant's login (FirebaseSecurity.db).
+
+The owner loads the reservations for their campsites with getForCampsites
+(US 02.06.01, 02.07.01, 02.07.02, 02.07.03).
 
 Outstanding issues: no cancel or delete yet (US 01.07.01).
 
@@ -2665,6 +2866,30 @@ Loads an entrant's lottery result notifications, newest first.
 
 - `entrantId`: the entrant's id
 - `onResult`: gets the notifications; empty if there are none or loading failed
+
+##### fun getForCampsites
+
+```kotlin
+fun getForCampsites(campsiteIds: List<String>, onResult: (List<Reservation>) -> Unit)
+```
+
+Loads every reservation for a list of campsites, as the campsite owner
+(US 02.06.01, 02.07.01, 02.07.02, 02.07.03).
+
+How it works: Firestore is asked once per campsite. Each answer is added
+to one big list, and when the last campsite has answered, onResult gets
+the whole list. A campsite that fails to load just adds nothing.
+
+**AI assistance (Samarth Sathya Karthik):** this function was implemented
+using Claude AI; Samarth tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+
+**Parameters**
+
+- `campsiteIds`: ids of the owner's campsites
+- `onResult`: gets every reservation for those campsites; empty if there are none
 
 </details>
 
@@ -2715,6 +2940,110 @@ me a roadmap"
 Outstanding issues: which screen is open is kept in memory only, so the app
 goes back to the welcome screen when it is restarted. currentUser is tracked
 but not used to skip the welcome screen yet.
+
+</details>
+
+### BookedDatesScreen.kt
+
+Booked dates screen for one of the owner's campsites (US 02.06.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/BookedDatesScreen.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### fun BookedDatesScreen
+
+```kotlin
+fun BookedDatesScreen(
+    campsite: CampsiteModel,
+    onBackClick: () -> Unit = {},
+    loadReservations: (CampsiteModel, (List<OwnerReservationRow>) -> Unit) -> Unit = { site,
+    onResult -> ReservationRepository.getForCampsites(listOf(site.getId())) { reservations -> addNames(reservations, mapOf(site.getId() to site.getCampsiteName()), onResult) } }
+)
+```
+
+Booked dates screen for one of the owner's campsites (US 02.06.01).
+
+Shows a month calendar where every booked night has a green circle, with
+arrows to move between months, and under it a list of the stays
+("2026-06-03 to 2026-06-05 · Alex"). Cancelled and rejected reservations
+are left out, so their dates show as free again. The reservations are loaded
+again every time the screen opens, so new bookings and cancellations show up.
+
+Outstanding issues: the calendar starts on the current month; the owner has
+to press the arrows to reach far-off bookings.
+
+**AI assistance (Samarth Sathya Karthik):** this code was implemented using
+Claude AI; Samarth tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+
+**Parameters**
+
+- `campsite`: the campsite whose bookings to show
+- `onBackClick`: called when the back arrow is pressed
+- `loadReservations`: loads the campsite's reservations with names; Firestore by default, and replaced in tests
+
+#### fun bookedDays
+
+```kotlin
+fun bookedDays(reservations: List<Reservation>): Set<String>
+```
+
+Works out every booked night from a list of reservations.
+Each reservation books every day from its startDate to its endDate.
+Cancelled and rejected reservations are skipped, so those days are free.
+
+It has no Android code, so it is unit tested in BookedDatesTest.
+
+
+**Parameters**
+
+- `reservations`: the campsite's reservations
+
+**Returns**
+
+- the booked days as YYYY-MM-DD text
+
+#### fun monthWeeks
+
+```kotlin
+fun monthWeeks(month: YearMonth): List<List<LocalDate?>>
+```
+
+Lays out one month as calendar rows of 7 days, Sunday first.
+Empty spots before the 1st and after the last day are null.
+
+
+**Parameters**
+
+- `month`: the month to lay out
+
+**Returns**
+
+- a list of weeks; each week is 7 days or nulls
+
+#### fun BookedDatesCalendar
+
+```kotlin
+fun BookedDatesCalendar(
+    campsiteName: String,
+    rows: List<OwnerReservationRow>,
+    onBackClick: () -> Unit = {},
+    startMonth: YearMonth = YearMonth.now()
+)
+```
+
+Draws the booked dates screen. It does not talk to Firestore, so it can be
+tested on its own (BookedDatesScreenTest).
+
+
+**Parameters**
+
+- `campsiteName`: shown in the title
+- `rows`: the campsite's reservations with names
+- `onBackClick`: called when the back arrow is pressed
+- `startMonth`: the month shown first; the current month by default
 
 </details>
 
@@ -3127,6 +3456,158 @@ owner has to go back and open the screen again to create another.
 - `initialCampsites`: campsites to show right away (tests use this instead of Firestore)
 - `initialSettings`: what the form starts with; empty by default
 - `save`: stores the lottery and reports whether it worked; LotteryRepository.save by default, and replaced in tests so they don't need Firestore
+
+</details>
+
+### EditLotteryScreen.kt
+
+Edit Lottery screen for one of the owner's campsites (US 02.04.06). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EditLotteryScreen.kt))
+
+<details>
+<summary>Show details (6 documented declarations)</summary>
+
+#### fun EditLotteryScreen
+
+```kotlin
+fun EditLotteryScreen(
+    campsiteId: String,
+    ownerId: String = "",
+    initialLotteries: List<Lottery> = emptyList(),
+    initialCampsites: List<CampsiteModel> = emptyList(),
+    save: (String, Map<String, Any?>, (Boolean) -> Unit) -> Unit = { id,
+    fields,
+    onDone -> updateLottery(id, fields, onDone) }
+)
+```
+
+Edit Lottery screen for one of the owner's campsites (US 02.04.06).
+
+First it lists the lotteries this campsite is in. The owner taps one, and
+the same LotterySettingsForm used by Create Lottery opens, filled in with
+that lottery's registration period, booking period, number of winners and
+waiting list limit, plus checkboxes for which campsites are in it.
+Save checks the changes and writes only those fields to Firestore, so the
+waiting list and any winners stay as they are. Entrants see the new values
+the next time they open the campsite.
+
+Once the winners have been drawn the lottery can't be changed: the screen
+says so and Save is turned off.
+
+Outstanding issues: lotteries have no name in the model yet, so there is no
+name to edit. Two owners editing the same lottery at once: the last save wins.
+
+**AI assistance (Samarth Sathya Karthik):** this code was implemented using
+Claude AI; Samarth tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+
+**Parameters**
+
+- `campsiteId`: id of the campsite whose lotteries to list
+- `ownerId`: id of the signed-in owner, used to list their campsites for the checkboxes
+- `initialLotteries`: lotteries to show right away (tests use this instead of Firestore)
+- `initialCampsites`: campsites to show right away (tests use this instead of Firestore)
+- `save`: writes the changed fields; updateLottery by default, and replaced in tests
+
+#### val DRAWN_MESSAGE
+
+```kotlin
+const val DRAWN_MESSAGE
+```
+
+Shown when the owner opens a lottery whose winners were already drawn.
+
+#### fun lotterySettingsFrom
+
+```kotlin
+fun lotterySettingsFrom(lottery: Lottery, zone: ZoneId = ZoneId.systemDefault()): LotterySettings
+```
+
+Fills LotterySettings in from a saved lottery, so the form shows its values.
+
+The date picker works with midnight UTC of the picked day, but the lottery
+stores registration as times in the owner's zone. So the registration times
+are turned back into "which day" and then into midnight UTC. Booking dates
+are already stored as picker values, and 0 means not set.
+
+
+**Parameters**
+
+- `lottery`: the saved lottery
+- `zone`: the owner's time zone
+
+**Returns**
+
+- the settings to show in LotterySettingsForm
+
+#### fun editLotteryError
+
+```kotlin
+fun editLotteryError(
+    lottery: Lottery,
+    settings: LotterySettings,
+    campsiteIds: List<String>,
+    now: Long = System.currentTimeMillis(),
+    zone: ZoneId = ZoneId.systemDefault()
+): String?
+```
+
+Checks an edit before saving, top to bottom (US 02.04.06).
+
+
+**Parameters**
+
+- `lottery`: the lottery as it is saved now
+- `settings`: what the owner changed it to
+- `campsiteIds`: the campsites ticked in the form
+- `now`: the current time in milliseconds
+- `zone`: the owner's time zone
+
+**Returns**
+
+- a message to show the owner, or null if it can be saved
+
+#### fun lotteryChanges
+
+```kotlin
+fun lotteryChanges(
+    settings: LotterySettings,
+    campsiteIds: List<String>,
+    zone: ZoneId = ZoneId.systemDefault()
+): Map<String, Any?>
+```
+
+Turns the edited settings into the Firestore fields to change.
+The waiting list, winners and drawn flag are not in it, so they stay as they are.
+A value of null means "remove this field" (the booking period or limit was cleared).
+
+
+**Parameters**
+
+- `settings`: the edited settings
+- `campsiteIds`: the campsites ticked in the form; the first is the main one
+- `zone`: the owner's time zone
+
+**Returns**
+
+- field name -> new value
+
+#### fun updateLottery
+
+```kotlin
+fun updateLottery(lotteryId: String, fields: Map<String, Any?>, onDone: (Boolean) -> Unit)
+```
+
+Writes the changed fields to one lottery in Firestore, as the owner.
+Fields whose value is null are deleted from the document.
+
+
+**Parameters**
+
+- `lotteryId`: the lottery's Firestore id
+- `fields`: field name -> new value, from lotteryChanges
+- `onDone`: gets true once it is saved, false if it failed
 
 </details>
 
@@ -3747,7 +4228,8 @@ The campsite owner's home screen: a welcome line and cards for the owner's scree
 fun OwnerHomeScreenUI(
     onSignOut: () -> Unit,
     onRegisterClick: () -> Unit = {},
-    onMyCampsitesClick: () -> Unit = {}
+    onMyCampsitesClick: () -> Unit = {},
+    onReservationsClick: () -> Unit = {}
 )
 ```
 
@@ -3755,7 +4237,8 @@ The campsite owner's home screen: a welcome line and cards for the owner's
 screens, in the app's green look (the same as Browse Campsites and the
 entrant home). OwnerScreens decides what each card opens.
 
-Used for US 02.01.01 (Register a Campsite) and US 02.03.01 (My Campsites).
+Used for US 02.01.01 (Register a Campsite), US 02.03.01 (My Campsites) and
+US 02.07.01, 02.07.02, 02.07.03 (Reservations).
 
 Outstanding issues: the mockup's owner home also lists the owner's lotteries;
 that part is not built yet. A replacement should keep these callbacks so the
@@ -3767,6 +4250,187 @@ cards still open the right screens.
 - `onSignOut`: called when Sign Out is pressed
 - `onRegisterClick`: called when Register a Campsite is pressed
 - `onMyCampsitesClick`: called when My Campsites is pressed
+- `onReservationsClick`: called when Reservations is pressed **AI assistance (Samarth Sathya Karthik):** the Reservations card was implemented using Claude AI; Samarth tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+</details>
+
+### OwnerReservationsScreen.kt
+
+Reservations screen for the campsite owner, with three tabs ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerReservationsScreen.kt))
+
+<details>
+<summary>Show details (8 documented declarations)</summary>
+
+#### fun OwnerReservationsScreen
+
+```kotlin
+fun OwnerReservationsScreen(
+    ownerId: String,
+    onBackClick: () -> Unit = {},
+    loadReservations: (String, (List<OwnerReservationRow>) -> Unit) -> Unit = { id,
+    onResult -> loadOwnerReservations(id, onResult) }
+)
+```
+
+Reservations screen for the campsite owner, with three tabs:
+- Active: stays that are coming up or happening now (US 02.07.01)
+- Past: stays that are over (US 02.07.02)
+- Cancelled: stays the entrant cancelled or the owner rejected (US 02.07.03)
+
+It loads the owner's campsites, then every reservation for them, then the
+entrants' names (see loadOwnerReservations). Each tab is a filter on the
+same list, using Reservation.isActive, isPast and isCancelled. The list is
+loaded again every time the screen opens, so it shows new reservations and
+cancellations.
+
+Outstanding issues: the Cancelled tab stays empty until entrants can cancel
+(US 01.07.01) and owners can reject (US 02.08.01). Guests only show when the
+reservation has a guest count.
+
+**AI assistance (Samarth Sathya Karthik):** this code was implemented using
+Claude AI; Samarth tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+
+**Parameters**
+
+- `ownerId`: user id of the signed in campsite owner
+- `onBackClick`: called when the back arrow is pressed
+- `loadReservations`: loads the rows to show; loadOwnerReservations by default, and replaced in tests so they don't need Firestore
+
+#### data class OwnerReservationRow
+
+```kotlin
+data class OwnerReservationRow(
+    val reservation: Reservation,
+    val entrantName: String,
+    val campsiteName: String
+)
+```
+
+One reservation as the owner sees it: the reservation plus the names to
+show for the entrant and the campsite.
+
+
+**Properties**
+
+- `reservation`: the reservation from Firestore
+- `entrantName`: the entrant's name from their profile
+- `campsiteName`: the name of the reserved campsite
+
+#### enum class ReservationTab
+
+```kotlin
+enum class ReservationTab(val label: String)
+```
+
+The three tabs on the Reservations screen.
+
+#### fun reservationsForTab
+
+```kotlin
+fun reservationsForTab(
+    rows: List<OwnerReservationRow>,
+    tab: ReservationTab,
+    today: String
+): List<OwnerReservationRow>
+```
+
+Picks the rows that belong on one tab, in the order to show them.
+- Active: soonest first
+- Past: most recent first
+- Cancelled: most recently cancelled first
+
+It has no Android code, so it is unit tested in OwnerReservationsTest.
+
+
+**Parameters**
+
+- `rows`: every reservation for the owner's campsites
+- `tab`: which tab is open
+- `today`: today's date as YYYY-MM-DD
+
+**Returns**
+
+- the rows to show on that tab
+
+#### fun cancelledByText
+
+```kotlin
+fun cancelledByText(reservation: Reservation): String
+```
+
+Says who called off a cancelled reservation (US 02.07.03).
+
+
+**Parameters**
+
+- `reservation`: a cancelled or rejected reservation
+
+**Returns**
+
+- "Rejected by owner" or "Cancelled by entrant"
+
+#### fun OwnerReservationsList
+
+```kotlin
+fun OwnerReservationsList(
+    rows: List<OwnerReservationRow>,
+    loading: Boolean = false,
+    onBackClick: () -> Unit = {},
+    today: String = LocalDate.now().toString()
+)
+```
+
+Draws the Reservations screen: the green header, the three tab buttons and
+the cards for the open tab. It does not talk to Firestore, so it can be
+tested on its own (OwnerReservationsScreenTest).
+
+
+**Parameters**
+
+- `rows`: every reservation for the owner's campsites
+- `loading`: true until Firestore has answered
+- `onBackClick`: called when the back arrow is pressed
+- `today`: today's date as YYYY-MM-DD; tests pass a fixed date
+
+#### fun loadOwnerReservations
+
+```kotlin
+fun loadOwnerReservations(ownerId: String, onResult: (List<OwnerReservationRow>) -> Unit)
+```
+
+Loads everything the Reservations screen shows, in three steps:
+1. the owner's campsites (for their ids and names)
+2. every reservation for those campsites
+3. the names of the entrants who made them
+
+
+**Parameters**
+
+- `ownerId`: user id of the signed in campsite owner
+- `onResult`: gets one row per reservation; empty if there are none
+
+#### fun addNames
+
+```kotlin
+fun addNames(
+    reservations: List<Reservation>,
+    campsiteNames: Map<String, String>,
+    onResult: (List<OwnerReservationRow>) -> Unit
+)
+```
+
+Looks up the entrants' names and pairs each reservation with its names.
+Shared by the Reservations screen and the booked dates screen.
+
+
+**Parameters**
+
+- `reservations`: the reservations to name
+- `campsiteNames`: campsite id -> campsite name
+- `onResult`: gets one row per reservation
 
 </details>
 
@@ -3790,12 +4454,22 @@ location with LocationPickerDialog (US 02.01.03), its lottery's
 waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery
 (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
 
+Part 4 screens: Reservations with Active, Past and Cancelled tabs
+(US 02.07.01, 02.07.02, 02.07.03), a campsite's booked dates (US 02.06.01)
+and Edit Lottery (US 02.04.06). Only the campsite's own owner sees the Edit
+details button (US 02.01.03).
+
 It works like AuthGate: one variable holds the name of the open screen, and
 each screen gets callbacks that change it. The back arrows and the phone's
 back button go one step back, as ownerBackTarget says.
 
 Outstanding issues: which screen is open is kept in memory only, so turning
 the phone or restarting the app returns to the owner home.
+
+**AI assistance (Samarth Sathya Karthik):** the Part 4 routes and buttons
+were implemented using Claude AI; Samarth tested them and checked that they work.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 
 **Parameters**
@@ -3810,9 +4484,9 @@ fun ownerBackTarget(screen: String): String
 ```
 
 Says which owner screen the back arrow or the phone's back button leads to.
-Details goes back to My Campsites, the waitlist, Create Lottery, the
-lottery's campsites and Edit go back to details, and everything else goes
-back to the owner home.
+Details goes back to My Campsites; the waitlist, Create Lottery, the
+lottery's campsites, Edit, booked dates and Edit Lottery go back to details; and everything else (including Reservations) goes back to
+the owner home.
 
 
 **Parameters**
@@ -3839,7 +4513,10 @@ fun RegisterCampsiteScreen(
     ownerId: String = "",
     onBackClick: (() -> Unit)? = null,
     existing: CampsiteModel? = null,
-    onSaved: (CampsiteModel) -> Unit = {}
+    onSaved: (CampsiteModel) -> Unit = {},
+    uploadImage: (Uri, String, (String?) -> Unit) -> Unit = { picture,
+    owner,
+    onDone -> CampsiteImageUploader.upload(picture, owner, onDone) }
 )
 ```
 
@@ -3852,9 +4529,20 @@ The campsite's map location is chosen by dropping a pin on a Google Map in
 LocationPickerDialog. It is optional: a campsite saved without a pin shows
 "No location yet" on its details.
 
-Outstanding issues: the Upload button from the mockup is not built yet, so
-no image is saved. The ownerId has to be passed in by the screen that
+The optional image (US 02.01.02): Upload image opens the phone's photo
+picker, the picture is uploaded with CampsiteImageUploader, and its link is
+saved on the campsite. Remove takes the image off the campsite.
+
+Only the owner who registered a campsite can save changes to it
+(US 02.01.03, checked with CampsiteForm.canEdit).
+
+Outstanding issues: the ownerId has to be passed in by the screen that
 opens this one (the owner home screen).
+
+**AI assistance (Samarth Sathya Karthik):** the image section and the owner
+check were implemented using Claude AI; Samarth tested them and checked that they work.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 The screen uses the app's green look from Browse Campsites: a white title
 with a back arrow, the boxes in a white panel, and a white Save button.
@@ -3870,6 +4558,7 @@ and the boxes start filled in with its details, the title says
 - `onBackClick`: called when the back arrow is pressed; null shows no arrow
 - `existing`: the campsite to edit, or null to register a new one
 - `onSaved`: called with the saved campsite after an edit is saved
+- `uploadImage`: uploads a picked picture and gives back its link (or null); CampsiteImageUploader.upload by default, and replaced in tests
 
 </details>
 
