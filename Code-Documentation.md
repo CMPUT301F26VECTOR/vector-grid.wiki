@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 58 Kotlin source files in the app (242 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 58 Kotlin source files in the app (245 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -11,7 +11,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
-  - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): The entrant's App Policy and Guidelines screen (US 01.11.01): the account, lottery and reservation rules, opened from the entrant home.
+  - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): Default rules and policies for campsites when an owner has not specified custom rules.
   - [CampermaxLogo.kt](#campermaxlogokt): Dark navy background.
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
@@ -243,10 +243,18 @@ Adds a campsite owner to the list.
 
 ### AppPolicyAndGuidelines.kt
 
-The entrant's App Policy and Guidelines screen (US 01.11.01): the account, lottery and reservation rules, opened from the entrant home. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicyAndGuidelines.kt))
+Default rules and policies for campsites when an owner has not specified custom rules. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppPolicyAndGuidelines.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (2 documented declarations)</summary>
+
+#### val DEFAULT_CAMPSITE_RULES
+
+```kotlin
+val DEFAULT_CAMPSITE_RULES
+```
+
+Default rules and policies for campsites when an owner has not specified custom rules.
 
 #### fun AppPolicyAndGuidelines
 
@@ -493,7 +501,8 @@ data class CampsiteForm(
     val latitude: String = "",
     val longitude: String = "",
     val availableDates: List<Map<String, String>> = emptyList(),
-    val imageUrl: String? = null
+    val imageUrl: String? = null,
+    val rules: String = ""
 )
 ```
 
@@ -534,6 +543,7 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 - `longitude`: map pin longitude, typed as text (optional, -180 to 180)
 - `availableDates`: date ranges as maps with "start" and "end" in YYYY-MM-DD form, the same shape CampSearch.filterByDates reads
 - `imageUrl`: link to the uploaded campsite image (US 02.01.02), "" for no image, or null to keep whatever image the campsite already has
+- `rules`: the campsite's rules and policies
 
 ##### fun firstError
 
@@ -789,7 +799,7 @@ maps can't be drawn.
 Model for one campsite listing. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteModel.kt))
 
 <details>
-<summary>Show details (22 documented declarations)</summary>
+<summary>Show details (23 documented declarations)</summary>
 
 #### class CampsiteModel
 
@@ -975,6 +985,15 @@ public fun getAvailableDateRanges() : List<Map<String, String>>
 ```
 
 Returns availableDateRanges attribute.
+
+##### fun getRules
+
+```kotlin
+fun getRules(): String
+```
+
+Returns the campsite's custom rules if set by the owner,
+otherwise returns the app's default campsite rules.
 
 ##### fun hasMapLocation
 
@@ -2067,7 +2086,8 @@ data class Reservation(
     val createdAt: Long,
     val status: String = STATUS_ACTIVE,
     val cancelledAt: Long = 0L,
-    val guests: Int = 0
+    val guests: Int = 0,
+    val rulesAgreed: Boolean = false
 )
 ```
 
@@ -2108,6 +2128,7 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 - `status`: "active", "cancelled" (the entrant cancelled) or "rejected" (the owner rejected it)
 - `cancelledAt`: when it was cancelled or rejected, in milliseconds, or 0 if it wasn't
 - `guests`: how many people are coming, or 0 if the entrant didn't say
+- `rulesAgreed`: true if entrant agrees to the campsite rules, false if they do not agree
 
 ##### fun isCancelled
 
@@ -2807,7 +2828,7 @@ Fields that older lotteries don't have get safe defaults.
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (5 documented declarations)</summary>
+<summary>Show details (6 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -2890,6 +2911,29 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 
 - `campsiteIds`: ids of the owner's campsites
 - `onResult`: gets every reservation for those campsites; empty if there are none
+
+##### fun rejectReservation
+
+```kotlin
+fun rejectReservation(
+    reservationId: String,
+    entrantId: String,
+    campsiteId: String,
+    onDone: (Boolean) -> Unit
+)
+```
+
+Rejects an active reservation by the campsite owner (US 02.08.01).
+Updates the reservation status to "rejected", sets cancelledAt,
+and sends a notification to the entrant.
+
+
+**Parameters**
+
+- `reservationId`: the reservation document id
+- `entrantId`: the entrant who made the reservation
+- `campsiteId`: the campsite id
+- `onDone`: called with true if successful, false otherwise
 
 </details>
 
@@ -4379,7 +4423,10 @@ fun OwnerReservationsList(
     rows: List<OwnerReservationRow>,
     loading: Boolean = false,
     onBackClick: () -> Unit = {},
-    today: String = LocalDate.now().toString()
+    today: String = LocalDate.now().toString(),
+    onReject: (String, String,String) -> Unit = {_,
+    _,
+    _ ->}
 )
 ```
 
