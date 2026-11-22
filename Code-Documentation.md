@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 58 Kotlin source files in the app (245 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 58 Kotlin source files in the app (250 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -1548,7 +1548,7 @@ can never run twice.
 A message telling an entrant how a lottery draw went for them: they won, or they weren't selected (US 02.05.01, and the start of US 01.03.01 and US 01.03.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryResultNotification.kt))
 
 <details>
-<summary>Show details (10 documented declarations)</summary>
+<summary>Show details (13 documented declarations)</summary>
 
 #### data class LotteryResultNotification
 
@@ -1560,7 +1560,8 @@ data class LotteryResultNotification(
     val campsiteId: String,
     val type: String,
     val message: String,
-    val sentAt: Long
+    val sentAt: Long,
+    val offerStatus: String = "pending"
 )
 ```
 
@@ -1586,6 +1587,7 @@ phone (push) notifications yet.
 - `type`: "won" or "notSelected"
 - `message`: the text the entrant reads
 - `sentAt`: when it was made, in milliseconds
+- `offerStatus`: whether the winner's reservation offer is pending, accepted, or declined (US 01.04.03)
 
 ##### fun isWin
 
@@ -1618,6 +1620,30 @@ const val TYPE_NOT_SELECTED
 ```
 
 Type of a notification for an entrant who wasn't picked.
+
+##### val OFFER_PENDING
+
+```kotlin
+const val OFFER_PENDING
+```
+
+The winner has not responded to their reservation offer yet.
+
+##### val OFFER_ACCEPTED
+
+```kotlin
+const val OFFER_ACCEPTED
+```
+
+The winner has accepted their reservation offer.
+
+##### val OFFER_DECLINED
+
+```kotlin
+const val OFFER_DECLINED
+```
+
+The winner has declined their reservation offer (US 01.04.03).
 
 ##### val WON_MESSAGE
 
@@ -1703,7 +1729,9 @@ fun LotteryResultCard(
     message: String,
     isWin: Boolean,
     reservedText: String?,
-    onReserve: () -> Unit
+    offerStatus: String = LotteryResultNotification.OFFER_PENDING,
+    onReserve: () -> Unit = {},
+    onDecline: () -> Unit = {}
 )
 ```
 
@@ -1718,7 +1746,9 @@ Firestore, so it can be tested on its own.
 - `message`: the notification text
 - `isWin`: true if the entrant won
 - `reservedText`: e.g. "Reserved: 2026-11-10 to 2026-11-12", or null if not reserved yet
+- `offerStatus`: the winner's reservation offer status (US 01.04.03)
 - `onReserve`: called when Reserve dates is pressed
+- `onDecline`: called when Decline offer is pressed (US 01.04.03)
 
 #### fun ReserveDatesDialog
 
@@ -2828,7 +2858,7 @@ Fields that older lotteries don't have get safe defaults.
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (6 documented declarations)</summary>
+<summary>Show details (8 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -2845,6 +2875,24 @@ The owner loads the reservations for their campsites with getForCampsites
 (US 02.06.01, 02.07.01, 02.07.02, 02.07.03).
 
 Outstanding issues: no cancel or delete yet (US 01.07.01).
+
+##### fun declineOffer
+
+```kotlin
+fun declineOffer(notificationId: String, entrantId: String, onDone: (Boolean) -> Unit)
+```
+
+Declines a winner's reservation offer (US 01.04.03).
+
+Updates the offer status in Firestore without changing the lottery result.
+Only the signed-in winner can decline their own pending offer.
+
+
+**Parameters**
+
+- `notificationId`: the Firestore document id of the winning notification
+- `entrantId`: the entrant declining the offer
+- `onDone`: true if the offer was declined, false otherwise
 
 ##### fun save
 
@@ -2887,6 +2935,22 @@ Loads an entrant's lottery result notifications, newest first.
 
 - `entrantId`: the entrant's id
 - `onResult`: gets the notifications; empty if there are none or loading failed
+
+##### fun getOfferStatusesForLottery
+
+```kotlin
+fun getOfferStatusesForLottery(lotteryId: String, onResult: (Map<String, String>) -> Unit)
+```
+
+Loads the winning offer statuses for one lottery (US 01.04.03).
+
+The campsite owner uses these statuses to see which winners declined their offers. The lottery's winners are not changed.
+
+
+**Parameters**
+
+- `lotteryId`: the selected lottery's Firestore id
+- `onResult`: maps entrant ids to their offer statuses
 
 ##### fun getForCampsites
 
@@ -3976,7 +4040,12 @@ A short name for a lottery: its registration period, e.g.
 #### fun LotteryEntrantsList
 
 ```kotlin
-fun LotteryEntrantsList(waitlistNames: List<String>, winnerNames: List<String>, isDrawn: Boolean)
+fun LotteryEntrantsList(
+    waitlistNames: List<String>,
+    winnerNames: List<String>,
+    isDrawn: Boolean,
+    winnerStatuses: List<String> = emptyList()
+)
 ```
 
 Shows the WAITLIST and WINNERS tabs from the mockup.
