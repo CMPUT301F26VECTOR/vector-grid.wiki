@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 58 Kotlin source files in the app (250 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 58 Kotlin source files in the app (251 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -1705,7 +1705,7 @@ Missing values become blanks or zero.
 The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryResultsTab.kt))
 
 <details>
-<summary>Show details (3 documented declarations)</summary>
+<summary>Show details (4 documented declarations)</summary>
 
 #### fun LotteryResultsTab
 
@@ -1721,6 +1721,26 @@ period (US 02.04.04); the reservation is then shown on the card.
 Outstanding issues: a reservation can't be changed or cancelled yet
 (US 01.07.01), and multi-campsite lotteries aren't supported (US 01.04.02).
 
+#### fun DeclineOfferConfirmationDialog
+
+```kotlin
+fun DeclineOfferConfirmationDialog(
+    decliningInProgress: Boolean,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+)
+```
+
+Confirmation dialog for declining a winning lottery offer.
+US 01.04.03 - Acceptance Criterion 2.
+
+
+**Parameters**
+
+- `decliningInProgress`: true while saving the decline
+- `onDismiss`: called when the entrant keeps the offer
+- `onConfirm`: called when the entrant confirms declining
+
 #### fun LotteryResultCard
 
 ```kotlin
@@ -1730,8 +1750,8 @@ fun LotteryResultCard(
     isWin: Boolean,
     reservedText: String?,
     offerStatus: String = LotteryResultNotification.OFFER_PENDING,
-    onReserve: () -> Unit = {},
-    onDecline: () -> Unit = {}
+    onDecline: () -> Unit = {},
+    onReserve: () -> Unit = {}
 )
 ```
 
