@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 58 Kotlin source files in the app (251 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 69 Kotlin source files in the app (251 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -20,6 +20,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
+  - [ImageAdmin.kt](#imageadminkt): _No KDoc yet._
   - [LocationPickerDialog.kt](#locationpickerdialogkt): The map the picker draws: a function given the current pin (or null) and a callback for when the owner picks a new point.
   - [Lottery.kt](#lotterykt): Model for a campsite lottery.
   - [LotteryResultNotification.kt](#lotteryresultnotificationkt): A message telling an entrant how a lottery draw went for them: they won, or they weren't selected (US 02.05.01, and the start of US 01.03.01 and US 01.03.02).
@@ -30,26 +31,33 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
 - [Firebase and data access](#firebase-and-data-access)
+  - [AdminRepository.kt](#adminrepositorykt): _No KDoc yet._
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
 - [Screens and UI](#screens-and-ui)
+  - [AdminHomeScreen.kt](#adminhomescreenkt): _No KDoc yet._
+  - [AdminLoginUI.kt](#adminloginuikt): _No KDoc yet._
   - [AppScreenStyle.kt](#appscreenstylekt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BookedDatesScreen.kt](#bookeddatesscreenkt): Booked dates screen for one of the owner's campsites (US 02.06.01).
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
+  - [Campsite CardforListUI.kt](#campsite-cardforlistuikt): _No KDoc yet._
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite in its own activity.
+  - [CampsiteListUI.kt](#campsitelistuikt): _No KDoc yet._
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's rating as stars on the details card: the average of the entrants' ratings (US 01.01.04), the same number the summary card shows.
   - [CreateLotteryScreen.kt](#createlotteryscreenkt): Create Lottery screen for one of the owner's campsites (US 02.04.01).
   - [EditLotteryScreen.kt](#editlotteryscreenkt): Edit Lottery screen for one of the owner's campsites (US 02.04.06).
+  - [EntrantCardForListUI.kt](#entrantcardforlistuikt): _No KDoc yet._
   - [EntrantHomeScreenClass.kt](#entranthomescreenclasskt): Screen opened by "Create Account" on the owner login screen.
   - [EntrantHomeScreenUI.kt](#entranthomescreenuikt): Displays the entrant home screen.
   - [EntrantProfileActivity.kt](#entrantprofileactivitykt): Opens the entrant's My Profile page (EntrantProfileScreen).
   - [EntrantProfileScreen.kt](#entrantprofilescreenkt): The entrant's profile page, opened by the profile icon on the home screen.
+  - [ImagesListUI.kt](#imageslistuikt): _No KDoc yet._
   - [LoginScreenUI.kt](#loginscreenuikt): The campsite owner login screen: the CamperMax logo, then a white panel with email and password, SIGN IN and Create Account, on the app's green (the same look as Browse Campsites).
   - [LotteryCampsitesScreen.kt](#lotterycampsitesscreenkt): Loads the newest lottery for a campsite and the names of its campsites, and lets the owner remove one before registration opens (US 02.04.02).
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads every lottery for a campsite and shows the newest one first; when the campsite has more than one, the owner can pick which to see (US 02.09.01).
@@ -57,9 +65,12 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
+  - [OwnerCardUIforList.kt](#ownercarduiforlistkt): _No KDoc yet._
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
+  - [OwnerProfileListUI.kt](#ownerprofilelistuikt): _No KDoc yet._
   - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details and editing them (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
+  - [profilesListUI.kt](#profileslistuikt): _No KDoc yet._
   - [RegisterCampsiteScreen.kt](#registercampsitescreenkt): Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02).
   - [RegisteredCampsitesScreen.kt](#registeredcampsitesscreenkt): Registered Campsites screen for the campsite owner (US 02.03.01).
   - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: the CamperMax logo, then a white panel with first name, last name, email and password, on the app's green (the same look as Browse Campsites).
@@ -561,7 +572,11 @@ Checks the form, top to bottom.
 ##### fun toCampsite
 
 ```kotlin
-fun toCampsite(ownerId: String, existing: CampsiteModel? = null): CampsiteModel
+fun toCampsite(
+    ownerId: String,
+    existing: CampsiteModel? = null,
+    imageUrl:String=existing?.getImageUrl() ?:""
+): CampsiteModel
 ```
 
 Builds the campsite to save. Only call this when firstError() is null.
@@ -1157,6 +1172,10 @@ for decimals, whatever the phone's language is.
 - the coordinates with 5 decimal places
 
 </details>
+
+### ImageAdmin.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ImageAdmin.kt))
 
 ### LocationPickerDialog.kt
 
@@ -2334,6 +2353,10 @@ Looks up a place name for a point on the map.
 
 _Code that signs users in and reads or writes Firestore._
 
+### AdminRepository.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRepository.kt))
+
 ### CampsiteRepository.kt
 
 Saves and loads campsites in the Firestore "campsites" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteRepository.kt))
@@ -3029,6 +3052,14 @@ and sends a notification to the entrant.
 
 _Jetpack Compose screens, cards and the activities that show them._
 
+### AdminHomeScreen.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminHomeScreen.kt))
+
+### AdminLoginUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminLoginUI.kt))
+
 ### AppScreenStyle.kt
 
 _No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AppScreenStyle.kt))
@@ -3212,6 +3243,10 @@ but is not handled on the list itself.
 
 </details>
 
+### Campsite CardforListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Campsite CardforListUI.kt))
+
 ### CampsiteDetailedView.kt
 
 The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailedView.kt))
@@ -3339,6 +3374,10 @@ The back arrow closes the activity.
 - `savedInstanceState`: Android's saved state, not used here
 
 </details>
+
+### CampsiteListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteListUI.kt))
 
 ### CampsiteSummaryView.kt
 
@@ -3739,6 +3778,10 @@ Fields whose value is null are deleted from the document.
 
 </details>
 
+### EntrantCardForListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantCardForListUI.kt))
+
 ### EntrantHomeScreenClass.kt
 
 Screen opened by "Create Account" on the owner login screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantHomeScreenClass.kt))
@@ -3890,6 +3933,10 @@ fun ProfileEditFormPreview()
 Android Studio preview of the edit profile boxes.
 
 </details>
+
+### ImagesListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ImagesListUI.kt))
 
 ### LoginScreenUI.kt
 
@@ -4348,6 +4395,10 @@ Android Studio preview of a waitlist card.
 
 </details>
 
+### OwnerCardUIforList.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerCardUIforList.kt))
+
 ### OwnerHomeScreenUI.kt
 
 The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerHomeScreenUI.kt))
@@ -4386,6 +4437,10 @@ cards still open the right screens.
 - `onReservationsClick`: called when Reservations is pressed **AI assistance (Samarth Sathya Karthik):** the Reservations card was implemented using Claude AI; Samarth tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 </details>
+
+### OwnerProfileListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerProfileListUI.kt))
 
 ### OwnerReservationsScreen.kt
 
@@ -4635,6 +4690,10 @@ the owner home.
 
 </details>
 
+### profilesListUI.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/profilesListUI.kt))
+
 ### RegisterCampsiteScreen.kt
 
 Register Campsite screen for the campsite owner (US 02.01.01, US 02.01.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/RegisterCampsiteScreen.kt))
@@ -4649,10 +4708,7 @@ fun RegisterCampsiteScreen(
     ownerId: String = "",
     onBackClick: (() -> Unit)? = null,
     existing: CampsiteModel? = null,
-    onSaved: (CampsiteModel) -> Unit = {},
-    uploadImage: (Uri, String, (String?) -> Unit) -> Unit = { picture,
-    owner,
-    onDone -> CampsiteImageUploader.upload(picture, owner, onDone) }
+    onSaved: (CampsiteModel) -> Unit = {}
 )
 ```
 
@@ -4797,7 +4853,7 @@ The first screen of the app: the CamperMax logo, then a choice to continue as an
 #### fun WelcomeScreen
 
 ```kotlin
-fun WelcomeScreen(onEntrantClick: () -> Unit, onOwnerClick: () -> Unit)
+fun WelcomeScreen(onEntrantClick: () -> Unit, onOwnerClick: () -> Unit, onAdminClick:() -> Unit)
 ```
 
 The first screen of the app: the CamperMax logo, then a choice to continue
