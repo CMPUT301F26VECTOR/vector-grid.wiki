@@ -4225,6 +4225,8 @@ LotterySettings.firstError() and the new lottery is stored with
 LotteryRepository.save. Entrants then see it on the campsite's details.
 
 Also used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
+The owner can also pick campsites that belong to other owners (US 02.04.08);
+their own campsites are listed first.
 
 Outstanding issues: Save is turned off after one lottery is created, so the
 owner has to go back and open the screen again to create another.
@@ -4234,7 +4236,7 @@ owner has to go back and open the screen again to create another.
 
 - `campsiteId`: id of the campsite the lottery is for; saving is refused if blank
 - `campsiteName`: name shown in the title so the owner knows which campsite it is for
-- `ownerId`: id of the signed-in owner, used to load their campsites; blank means no list
+- `ownerId`: id of the signed-in owner; their own campsites are listed first and other owners' campsites are labelled
 - `initialCampsites`: campsites to show right away (tests use this instead of Firestore)
 - `initialSettings`: what the form starts with; empty by default
 - `save`: stores the lottery and reports whether it worked; LotteryRepository.save by default, and replaced in tests so they don't need Firestore
@@ -4603,7 +4605,7 @@ Loads the newest lottery for a campsite and the names of its campsites, and lets
 #### fun LotteryCampsitesScreen
 
 ```kotlin
-fun LotteryCampsitesScreen(campsiteId: String)
+fun LotteryCampsitesScreen(campsiteId: String, ownerId: String)
 ```
 
 Loads the newest lottery for a campsite and the names of its campsites, and
@@ -4612,10 +4614,14 @@ lets the owner remove one before registration opens (US 02.04.02).
 The rule (not after registration opens, never the last campsite) is in
 Lottery.removeCampsite. The change is saved with LotteryRepository.updateCampsites.
 
+Campsites that belong to another owner are shown with "(other owner)" and
+can't be removed from here (US 02.04.08).
+
 
 **Parameters**
 
 - `campsiteId`: id of the owner's campsite whose lottery is shown
+- `ownerId`: id of the signed-in owner; campsites of other owners can't be removed by them (US 02.04.08)
 
 #### fun LotteryCampsitesList
 
@@ -4624,7 +4630,8 @@ fun LotteryCampsitesList(
     campsites: List<Pair<String, String>>,
     registrationStarted: Boolean,
     message: String,
-    onRemove: (String) -> Unit
+    onRemove: (String) -> Unit,
+    otherOwnerIds: Set<String> = emptySet()
 )
 ```
 
