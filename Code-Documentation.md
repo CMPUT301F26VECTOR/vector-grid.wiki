@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 69 Kotlin source files in the app (251 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 74 Kotlin source files in the app (295 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -18,6 +18,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteImageUploader.kt](#campsiteimageuploaderkt): Uploads a campsite's optional image to Firebase Storage (US 02.01.02).
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
+  - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
   - [ImageAdmin.kt](#imageadminkt): _No KDoc yet._
@@ -27,6 +28,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
+  - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
@@ -36,6 +38,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
+  - [NotificationRepository.kt](#notificationrepositorykt): Saves and loads notifications in the Firestore "notifications" collection.
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
 - [Screens and UI](#screens-and-ui)
   - [AdminHomeScreen.kt](#adminhomescreenkt): _No KDoc yet._
@@ -65,6 +68,8 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
+  - [NotificationsActivity.kt](#notificationsactivitykt): Opens the Notifications screen (NotificationsScreen).
+  - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): _No KDoc yet._
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
   - [OwnerProfileListUI.kt](#ownerprofilelistuikt): _No KDoc yet._
@@ -1024,6 +1029,362 @@ location (no real campsite is at 0, 0, which is in the Atlantic Ocean).
 **Returns**
 
 - true if the campsite has a map location
+
+</details>
+
+### EntrantNotification.kt
+
+A notification saved in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantNotification.kt))
+
+<details>
+<summary>Show details (24 documented declarations)</summary>
+
+#### data class EntrantNotification
+
+```kotlin
+data class EntrantNotification(
+    val id: String = "",
+    val entrantId: String,
+    val campsiteId: String,
+    val type: String,
+    val message: String,
+    val sentAt: Long,
+    val senderId: String = ""
+)
+```
+
+A notification saved in the Firestore "notifications" collection.
+
+The lottery draw already saves "won" and "notSelected" notifications.
+This class can read those and also the other types: "reserved",
+"cancelled", "rejected" and "ownerMessage". The entrant's Notifications
+screen, the phone pop-ups and the admin logs all use this class.
+
+Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 03.08.01 and US 03.12.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: owner messages (US 02.10.01) need type "ownerMessage" and the owner's id in "senderId" to show in the admin message log.
+
+
+**Properties**
+
+- `id`: the Firestore document id ("" if not saved yet)
+- `entrantId`: the entrant who gets the notification
+- `campsiteId`: the campsite it is about
+- `type`: the kind of notification, like "won" or "reserved"
+- `message`: the text that was saved (can be empty)
+- `sentAt`: when it was sent, in milliseconds
+- `senderId`: the owner who sent it (only for owner messages)
+
+##### fun isOwnerMessage
+
+```kotlin
+fun isOwnerMessage(): Boolean
+```
+
+True if a campsite owner sent this message.
+
+##### fun title
+
+```kotlin
+fun title(): String
+```
+
+The title shown on top of the notification.
+
+##### fun text
+
+```kotlin
+fun text(): String
+```
+
+The text shown to the user. If no text was saved, a default text is used.
+
+##### fun sentAtText
+
+```kotlin
+fun sentAtText(): String
+```
+
+The time it was sent, like "2026-11-23 14:05".
+
+##### companion object Companion
+
+```kotlin
+companion object
+```
+
+The notification types and some helper functions.
+
+##### val TYPE_WON
+
+```kotlin
+const val TYPE_WON
+```
+
+The entrant won the lottery.
+
+##### val TYPE_NOT_SELECTED
+
+```kotlin
+const val TYPE_NOT_SELECTED
+```
+
+The entrant was not picked in the lottery.
+
+##### val TYPE_RESERVED
+
+```kotlin
+const val TYPE_RESERVED
+```
+
+The entrant reserved dates at a campsite.
+
+##### val TYPE_CANCELLED
+
+```kotlin
+const val TYPE_CANCELLED
+```
+
+The entrant's reservation was cancelled.
+
+##### val TYPE_REJECTED
+
+```kotlin
+const val TYPE_REJECTED
+```
+
+The campsite owner cancelled the reservation.
+
+##### val TYPE_OWNER_MESSAGE
+
+```kotlin
+const val TYPE_OWNER_MESSAGE
+```
+
+A message from a campsite owner.
+
+##### fun titleFor
+
+```kotlin
+fun titleFor(type: String): String
+```
+
+Gets the title for a type of notification.
+
+
+**Parameters**
+
+- `type`: the notification type
+
+**Returns**
+
+- the title, or "Notification" if the type is unknown
+
+##### fun defaultTextFor
+
+```kotlin
+fun defaultTextFor(type: String): String
+```
+
+Gets the default text for a type, used when no text was saved.
+
+
+**Parameters**
+
+- `type`: the notification type
+
+**Returns**
+
+- the default text, or "" if there is none
+
+##### fun forReservation
+
+```kotlin
+fun forReservation(reservation: Reservation, now: Long): EntrantNotification
+```
+
+Makes a "reserved" notification for a new reservation (US 01.05.02).
+
+
+**Parameters**
+
+- `reservation`: the new reservation
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- the notification
+
+##### fun forCancellation
+
+```kotlin
+fun forCancellation(reservation: Reservation, now: Long): EntrantNotification
+```
+
+Makes a "cancelled" notification to confirm a cancellation (US 01.07.02).
+
+
+**Parameters**
+
+- `reservation`: the cancelled reservation
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- the notification
+
+##### fun timeText
+
+```kotlin
+fun timeText(millis: Long): String
+```
+
+Changes a time in milliseconds into text like "2026-11-23 14:05".
+
+
+**Parameters**
+
+- `millis`: the time in milliseconds
+
+**Returns**
+
+- the time as text, or "" if the time is 0
+
+##### fun toMap
+
+```kotlin
+fun toMap(n: EntrantNotification): Map<String, Any>
+```
+
+Puts the notification into a map so it can be saved in Firestore.
+The id is not saved because it is the document name.
+
+
+**Parameters**
+
+- `n`: the notification
+
+**Returns**
+
+- the map to save
+
+##### fun fromMap
+
+```kotlin
+fun fromMap(id: String, m: Map<String, Any>): EntrantNotification
+```
+
+Makes a notification from a Firestore document.
+Anything missing becomes "" or 0.
+
+
+**Parameters**
+
+- `id`: the document id
+- `m`: the document data
+
+**Returns**
+
+- the notification
+
+#### object NotificationHelper
+
+```kotlin
+object NotificationHelper
+```
+
+Helper functions for lists of notifications: which ones should pop up on
+the phone, sorting them, and picking the owner messages for the admin.
+
+Used for US 01.03.01, US 01.03.02, US 01.10.01, US 03.08.01 and US 03.12.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: none known.
+
+##### fun toPopUp
+
+```kotlin
+fun toPopUp(
+    list: List<EntrantNotification>,
+    lastShown: Long,
+    optedOut: Boolean
+): List<EntrantNotification>
+```
+
+Finds the notifications that should pop up on the phone. These are the
+ones sent after the last one we showed. If the entrant turned
+notifications off, nothing pops up (US 01.10.01).
+
+
+**Parameters**
+
+- `list`: the entrant's notifications
+- `lastShown`: the time of the last notification we showed
+- `optedOut`: true if the entrant turned notifications off
+
+**Returns**
+
+- the new notifications, oldest first
+
+##### fun newestFirst
+
+```kotlin
+fun newestFirst(list: List<EntrantNotification>): List<EntrantNotification>
+```
+
+Sorts notifications so the newest one is first.
+
+
+**Parameters**
+
+- `list`: the notifications
+
+**Returns**
+
+- the sorted list
+
+##### fun ownerMessagesOnly
+
+```kotlin
+fun ownerMessagesOnly(list: List<EntrantNotification>): List<EntrantNotification>
+```
+
+Keeps only the messages sent by campsite owners (US 03.12.01).
+
+
+**Parameters**
+
+- `list`: all notifications
+
+**Returns**
+
+- only the owner messages, newest first
+
+##### fun nameOrId
+
+```kotlin
+fun nameOrId(names: Map<String, String>, id: String): String
+```
+
+Gets the name for an id. If there is no name, the id is shown instead.
+Used by the admin logs.
+
+
+**Parameters**
+
+- `names`: a map of id to name
+- `id`: the id to look up
+
+**Returns**
+
+- the name, the id, or "-" if the id is empty
 
 </details>
 
@@ -2043,6 +2404,137 @@ Adds a campsite to this owner's list.
 
 </details>
 
+### PhoneNotifier.kt
+
+Shows notifications as pop-ups on the phone, like "You won the lottery!". ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/PhoneNotifier.kt))
+
+<details>
+<summary>Show details (8 documented declarations)</summary>
+
+#### object PhoneNotifier
+
+```kotlin
+object PhoneNotifier
+```
+
+Shows notifications as pop-ups on the phone, like "You won the lottery!".
+
+NotificationWatcher (below) watches the entrant's notifications in
+Firestore while the app is open and shows a pop-up for each new one.
+If the entrant turned notifications off, nothing pops up (US 01.10.01).
+Tapping a pop-up opens the Notifications screen.
+
+Used for US 01.03.01, US 01.03.02 and US 01.10.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: pop-ups only show while the app is open because we don't use Firebase Cloud Messaging. Missed ones are still on the Notifications screen.
+
+##### val CHANNEL_ID
+
+```kotlin
+const val CHANNEL_ID
+```
+
+The id of our notification channel.
+
+##### fun createChannel
+
+```kotlin
+fun createChannel(context: Context)
+```
+
+Makes the notification channel. Android 8 and up needs this before
+showing pop-ups. It is ok to call this more than once.
+
+
+**Parameters**
+
+- `context`: the app context
+
+##### fun hasPermission
+
+```kotlin
+fun hasPermission(context: Context): Boolean
+```
+
+Checks if we are allowed to show pop-ups. Android 13 and up asks the
+user first. Older phones always allow it.
+
+
+**Parameters**
+
+- `context`: the app context
+
+**Returns**
+
+- true if pop-ups are allowed
+
+##### fun show
+
+```kotlin
+fun show(context: Context, n: EntrantNotification)
+```
+
+Shows one notification as a pop-up. Does nothing if we don't have permission.
+
+
+**Parameters**
+
+- `context`: the app context
+- `n`: the notification to show
+
+##### fun lastShown
+
+```kotlin
+fun lastShown(context: Context, entrantId: String): Long
+```
+
+Gets the time of the last notification we showed to this entrant,
+so the same one doesn't pop up twice.
+
+
+**Parameters**
+
+- `context`: the app context
+- `entrantId`: the entrant's id
+
+**Returns**
+
+- the time in milliseconds, or 0 if we never showed one
+
+##### fun saveLastShown
+
+```kotlin
+fun saveLastShown(context: Context, entrantId: String, time: Long)
+```
+
+Saves the time of the last notification we showed to this entrant.
+
+
+**Parameters**
+
+- `context`: the app context
+- `entrantId`: the entrant's id
+- `time`: the time in milliseconds
+
+#### fun NotificationWatcher
+
+```kotlin
+fun NotificationWatcher()
+```
+
+Put this on the entrant home screen. It asks for permission to show
+notifications (Android 13 and up), and then shows a pop-up for every new
+notification the entrant gets, unless they turned notifications off.
+
+The first time it runs, it just marks the old notifications as seen so
+they don't all pop up at once.
+
+</details>
+
 ### ProfileValidator.kt
 
 Checks the entrant's profile details before they are saved. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ProfileValidator.kt))
@@ -2893,6 +3385,129 @@ Fields that older lotteries don't have get safe defaults.
 **Returns**
 
 - the lottery
+
+</details>
+
+### NotificationRepository.kt
+
+Saves and loads notifications in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationRepository.kt))
+
+<details>
+<summary>Show details (7 documented declarations)</summary>
+
+#### object NotificationRepository
+
+```kotlin
+object NotificationRepository
+```
+
+Saves and loads notifications in the Firestore "notifications" collection.
+It also saves the entrant's "NotificationsOff" setting in their "Users" document.
+
+The entrant parts use FirebaseSecurity.db and the admin parts use
+FirebaseSecurity.adminDB.
+
+Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 01.10.01, US 03.08.01 and US 03.12.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: the admin log loads all notifications at once, which could be slow if there are a lot.
+
+##### fun send
+
+```kotlin
+fun send(n: EntrantNotification, onDone: (Boolean) -> Unit = {})
+```
+
+Saves a new notification for an entrant.
+
+
+**Parameters**
+
+- `n`: the notification to save
+- `onDone`: gets true if it was saved, false if not
+
+##### fun listenForEntrant
+
+```kotlin
+fun listenForEntrant(
+    entrantId: String,
+    onChange: (List<EntrantNotification>) -> Unit
+): ListenerRegistration
+```
+
+Listens to an entrant's notifications. onChange is called right away,
+and then again every time a notification is added.
+
+
+**Parameters**
+
+- `entrantId`: the entrant's id
+- `onChange`: gets the entrant's notifications, newest first
+
+**Returns**
+
+- the listener (call remove() on it to stop listening)
+
+##### fun isOptedOut
+
+```kotlin
+fun isOptedOut(uid: String, onResult: (Boolean) -> Unit)
+```
+
+Checks if the entrant turned notifications off (US 01.10.01).
+
+
+**Parameters**
+
+- `uid`: the entrant's id
+- `onResult`: gets true if notifications are off, false if they are on
+
+##### fun setOptedOut
+
+```kotlin
+fun setOptedOut(uid: String, off: Boolean, onDone: (Boolean) -> Unit)
+```
+
+Saves if the entrant wants notifications or not (US 01.10.01).
+
+
+**Parameters**
+
+- `uid`: the entrant's id
+- `off`: true to turn notifications off, false to turn them on
+- `onDone`: gets true if it was saved, false if not
+
+##### fun getAllForAdmin
+
+```kotlin
+fun getAllForAdmin(onResult: (List<EntrantNotification>) -> Unit, onError: (String) -> Unit)
+```
+
+Loads every notification in the app for the admin logs
+(US 03.08.01 and US 03.12.01).
+
+
+**Parameters**
+
+- `onResult`: gets all the notifications, newest first
+- `onError`: gets an error message if loading failed
+
+##### fun loadNamesForAdmin
+
+```kotlin
+fun loadNamesForAdmin(onResult: (Map<String, String>) -> Unit)
+```
+
+Loads the names of users and campsites, so the admin log can show
+names instead of ids.
+
+
+**Parameters**
+
+- `onResult`: gets a map of id to name
 
 </details>
 
@@ -4392,6 +5007,111 @@ fun WaitlistCardPreview()
 ```
 
 Android Studio preview of a waitlist card.
+
+</details>
+
+### NotificationsActivity.kt
+
+Opens the Notifications screen (NotificationsScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationsActivity.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### class NotificationsActivity
+
+```kotlin
+class NotificationsActivity : ComponentActivity()
+```
+
+Opens the Notifications screen (NotificationsScreen). It is started by the
+"Notifications" card on the entrant home screen, or when a pop-up is
+tapped. The back arrow closes it.
+
+Used for US 01.03.01, US 01.03.02 and US 01.10.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: none known.
+
+##### fun onCreate
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?)
+```
+
+Shows the Notifications screen.
+
+
+**Parameters**
+
+- `savedInstanceState`: saved state from Android (not used)
+
+</details>
+
+### NotificationsScreen.kt
+
+The entrant's Notifications screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationsScreen.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### fun NotificationsScreen
+
+```kotlin
+fun NotificationsScreen(onBackClick: () -> Unit)
+```
+
+The entrant's Notifications screen. It opens from the "Notifications" card
+on the home screen, or when a pop-up is tapped.
+
+It shows all the entrant's notifications: lottery wins and losses,
+reservations, cancellations and owner messages. At the top there is a
+switch to turn notifications off.
+
+Used for US 01.03.01, US 01.03.02 and US 01.10.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: turning notifications off only stops the pop-ups. The list still shows here so the entrant doesn't miss a lottery win.
+
+
+**Parameters**
+
+- `onBackClick`: called when the back arrow is pressed
+
+#### fun OptOutRow
+
+```kotlin
+fun OptOutRow(optedOut: Boolean, onChange: (Boolean) -> Unit)
+```
+
+The switch to turn notifications on or off (US 01.10.01).
+
+
+**Parameters**
+
+- `optedOut`: true if notifications are off right now
+- `onChange`: called with true when the entrant turns them off, and false when they turn them on
+
+#### fun NotificationCard
+
+```kotlin
+fun NotificationCard(title: String, campsiteName: String, text: String, time: String)
+```
+
+One notification in the list.
+
+
+**Parameters**
+
+- `title`: the title, like "You won the lottery!"
+- `campsiteName`: the campsite name, or "" if we don't know it
+- `text`: the notification text
+- `time`: when it was sent
 
 </details>
 
