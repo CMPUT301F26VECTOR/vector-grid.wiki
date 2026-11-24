@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 74 Kotlin source files in the app (295 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 75 Kotlin source files in the app (298 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -18,6 +18,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteImageUploader.kt](#campsiteimageuploaderkt): Uploads a campsite's optional image to Firebase Storage (US 02.01.02).
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
+  - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
@@ -1029,6 +1030,31 @@ location (no real campsite is at 0, 0, which is in the Atlantic Ocean).
 **Returns**
 
 - true if the campsite has a map location
+
+</details>
+
+### DateAvailability.kt
+
+Checks whether a selected date range is available. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/DateAvailability.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun isDateRangeAvailable
+
+```kotlin
+fun isDateRangeAvailable(
+    startDate: String,
+    endDate: String,
+    reservations: List<Reservation>
+): Boolean
+```
+
+Checks whether a selected date range is available.
+US 01.04.01
+
+Cancelled and rejected reservations do not block dates.
+Start and end dates are inclusive.
 
 </details>
 
@@ -3516,7 +3542,7 @@ names instead of ids.
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (8 documented declarations)</summary>
+<summary>Show details (10 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -3609,6 +3635,37 @@ The campsite owner uses these statuses to see which winners declined their offer
 
 - `lotteryId`: the selected lottery's Firestore id
 - `onResult`: maps entrant ids to their offer statuses
+
+##### fun getForCampsite
+
+```kotlin
+fun getForCampsite(campsiteId: String, onResult: (List<Reservation>?) -> Unit)
+```
+
+Loads reservations for a campsite so entrants can
+see which dates are already booked (US 01.04.01).
+
+##### fun listenForCampsiteReservations
+
+```kotlin
+fun listenForCampsiteReservations(
+    campsiteId: String,
+    onResult: (List<Reservation>?) -> Unit
+): com.google.firebase.firestore.ListenerRegistration?
+```
+
+Listens for reservation changes for one campsite.
+US 01.04.01 - Available dates update when others book.
+
+Returns null if Firestore cannot load availability.
+ AI assistance (Deepali Ladhar):
+ This function was implemented with the help of OpenAI ChatGPT.
+ ChatGPT assisted with the Firestore snapshot listener syntax
+ and real-time reservation availability updates (US 01.04.01).
+ Deepali reviewed and verified the implementation.
+
+ OpenAI. (2026). ChatGPT [Large language model].
+ https://chatgpt.com/
 
 ##### fun getForCampsites
 
