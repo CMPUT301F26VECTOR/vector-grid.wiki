@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 75 Kotlin source files in the app (298 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 78 Kotlin source files in the app (306 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -33,6 +33,8 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
+  - [Review.kt](#reviewkt): A review an entrant writes for a campsite (US 01.13.02).
+  - [ReviewSection.kt](#reviewsectionkt): The review part of the entrant's campsite details screen (US 01.13.02).
 - [Firebase and data access](#firebase-and-data-access)
   - [AdminRepository.kt](#adminrepositorykt): _No KDoc yet._
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
@@ -41,6 +43,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
   - [NotificationRepository.kt](#notificationrepositorykt): Saves and loads notifications in the Firestore "notifications" collection.
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
+  - [ReviewRepository.kt](#reviewrepositorykt): Saves reviews in the Firestore "reviews" collection (US 01.13.02).
 - [Screens and UI](#screens-and-ui)
   - [AdminHomeScreen.kt](#adminhomescreenkt): _No KDoc yet._
   - [AdminLoginUI.kt](#adminloginuikt): _No KDoc yet._
@@ -2863,6 +2866,104 @@ Looks up a place name for a point on the map.
 
 </details>
 
+### Review.kt
+
+A review an entrant writes for a campsite (US 01.13.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Review.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### class Review
+
+```kotlin
+class Review(
+    val id: String = "",
+    val campsiteId: String,
+    val entrantId: String,
+    val text: String,
+    val createdAt: Long
+)
+```
+
+A review an entrant writes for a campsite (US 01.13.02).
+
+Each review is its own document in the "reviews" collection, so a single
+review can be removed later without touching the others (US 03.10.01).
+
+Outstanding issues: an entrant can post more than one review for the same
+campsite, and a review can't be edited after it is posted.
+
+
+**Properties**
+
+- `id`: the Firestore document id of this review, or "" before it is saved
+- `campsiteId`: id of the campsite being reviewed
+- `entrantId`: id of the entrant who wrote it
+- `text`: what the entrant wrote
+- `createdAt`: when it was posted, in milliseconds
+
+##### fun firstError
+
+```kotlin
+fun firstError(): String?
+```
+
+Checks the review before it is saved, so the screen can say what is wrong.
+
+Checked in this order: the campsite and entrant are known, the text is
+not blank, and the text is at most MAX_LENGTH characters.
+
+
+**Returns**
+
+- the message for the first problem found, or null if the review is good
+
+##### val MAX_LENGTH
+
+```kotlin
+const val MAX_LENGTH
+```
+
+The most characters a review can have.
+
+</details>
+
+### ReviewSection.kt
+
+The review part of the entrant's campsite details screen (US 01.13.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReviewSection.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun ReviewSection
+
+```kotlin
+fun ReviewSection(
+    campsiteId: String,
+    entrantId: String = FirebaseSecurity.auth.currentUser?.uid ?: "",
+    save: (Review, (Boolean) -> Unit) -> Unit = { review,
+    onDone -> ReviewRepository.save(review, onDone) }
+)
+```
+
+The review part of the entrant's campsite details screen (US 01.13.02).
+
+The entrant types a review and presses Post review. The review is checked
+with Review.firstError and saved with ReviewRepository.save. Browse puts it
+in CampsiteDetailedCard's action area, under the lottery section.
+
+Outstanding issues: the entrant can't see the reviews that are already
+posted yet, and can't edit or delete their own.
+
+
+**Parameters**
+
+- `campsiteId`: id of the campsite being reviewed
+- `entrantId`: id of the signed-in entrant; blank means nobody is signed in
+- `save`: stores the review and reports whether it worked; ReviewRepository.save by default, and replaced in tests so they don't need Firestore
+
+</details>
+
 [Back to contents](#contents)
 
 ---
@@ -3713,6 +3814,89 @@ and sends a notification to the entrant.
 - `entrantId`: the entrant who made the reservation
 - `campsiteId`: the campsite id
 - `onDone`: called with true if successful, false otherwise
+
+</details>
+
+### ReviewRepository.kt
+
+Saves reviews in the Firestore "reviews" collection (US 01.13.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReviewRepository.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### object ReviewRepository
+
+```kotlin
+object ReviewRepository
+```
+
+Saves reviews in the Firestore "reviews" collection (US 01.13.02).
+
+What a review document looks like:
+
+```
+    campsiteId : "abc123"     the campsite being reviewed
+    entrantId  : "uid1"       who wrote it
+    text       : "Lovely."    what they wrote
+    createdAt  : 1700000000   when it was posted, in milliseconds
+```
+
+Every review is its own document, so one review can be removed without
+touching the others (US 03.10.01). Uses the entrant login, FirebaseSecurity.db.
+
+Outstanding issues: reviews can only be saved so far; loading them for a
+campsite comes with US 03.10.01.
+
+##### fun save
+
+```kotlin
+fun save(review: Review, onDone: (Boolean) -> Unit = {})
+```
+
+Saves a review. If it has no id, Firestore makes a new one.
+
+
+**Parameters**
+
+- `review`: the review to save; call review.firstError() first
+- `onDone`: gets true once it is saved, false if it failed
+
+##### fun toMap
+
+```kotlin
+fun toMap(review: Review): Map<String, Any>
+```
+
+Turns a review into a map that Firestore can store.
+The text is saved without the spaces at its ends.
+
+
+**Parameters**
+
+- `review`: the review to store
+
+**Returns**
+
+- the review's fields (the id is the document's name, not a field)
+
+##### fun fromMap
+
+```kotlin
+fun fromMap(id: String, m: Map<String, Any>): Review
+```
+
+Turns a Firestore document back into a review. Missing fields become
+blanks or 0.
+
+
+**Parameters**
+
+- `id`: the document's name, used as the review id
+- `m`: the document's data
+
+**Returns**
+
+- the review
 
 </details>
 
