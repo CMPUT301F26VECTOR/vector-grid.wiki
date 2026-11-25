@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 85 Kotlin source files in the app (325 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 88 Kotlin source files in the app (331 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -29,6 +29,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [MessageOwnerSection.kt](#messageownersectionkt): A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01).
+  - [NotificationSendingServices.kt](#notificationsendingserviceskt): Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID of the lottery in question.
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
   - [OwnerMessage.kt](#ownermessagekt): One message an entrant sends to the campsite owner about a reservation (US 01.14.01).
   - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
@@ -41,6 +42,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AdminRatingRepository.kt](#adminratingrepositorykt): Lets the admin load campsites and remove one rating from a campsite (US 03.09.01).
   - [AdminRepository.kt](#adminrepositorykt): _No KDoc yet._
   - [AdminReviewRepository.kt](#adminreviewrepositorykt): Lets the admin load and delete entrant reviews (US 03.10.01).
+  - [CampsiteFirebaseMessagingService.kt](#campsitefirebasemessagingservicekt): Firebase notification service.
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
@@ -83,6 +85,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): _No KDoc yet._
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
+  - [OwnerNotifyEntrantsScreen.kt](#ownernotifyentrantsscreenkt): _No KDoc yet._
   - [OwnerProfileListUI.kt](#ownerprofilelistuikt): _No KDoc yet._
   - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details and editing them (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
@@ -1436,10 +1439,11 @@ An entrant's profile, saved in the Firestore "Users" collection under their user
 ```kotlin
 data class EntrantProfile (
     val Name: String,
-    val EmailAddress:String,
+    val EmailAddress: String,
     val PhoneNumber: String,
-    val ProfilePicture:String,
-    val uid:String
+    val ProfilePicture: String,
+    val uid: String,
+    val fcmToken: String
 )
 ```
 
@@ -1459,6 +1463,7 @@ until the entrant fills in their profile.
 - `PhoneNumber`: the entrant's phone number (optional)
 - `ProfilePicture`: link to their profile picture, or "" if none
 - `uid`: their Firebase Authentication user id
+- `fcmToken`: The user's FCM token. Corresponds uniquely to a user's device. For notification services.
 
 </details>
 
@@ -1635,7 +1640,7 @@ and dragging the pin reports where it was let go.
 Model for a campsite lottery. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Lottery.kt))
 
 <details>
-<summary>Show details (15 documented declarations)</summary>
+<summary>Show details (16 documented declarations)</summary>
 
 #### class Lottery
 
@@ -1707,6 +1712,19 @@ Checks if registration is open right now.
 **Returns**
 
 - true if now is between startDate and endDate
+
+##### fun getLotteryId
+
+```kotlin
+fun getLotteryId(): String
+```
+
+Returns Firestore document ID.
+
+
+**Returns**
+
+- Firestore document ID.
 
 ##### fun isOnWaitingList
 
@@ -2423,6 +2441,56 @@ fake `send` and need no Firebase.
 - `campsiteId`: the campsite the reservation is for
 - `entrantId`: id of the signed-in entrant
 - `send`: saves the message and reports true or false when it is done
+
+</details>
+
+### NotificationSendingServices.kt
+
+Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID of the lottery in question. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationSendingServices.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun notifyWaitlist
+
+```kotlin
+fun notifyWaitlist(context: Context, lotteryId: String, title: String, message: String)
+```
+
+Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users
+subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID
+of the lottery in question. Creates a JSON file with notification content and uses OkHttp3
+to send it to Firebase via HTTP request.
+
+Created with the assistance of Google, Gemini:
+Prompt: "How do I send a topic notification with FCM API V1 in Kotlin?"
+
+
+**Parameters**
+
+- `context`: 
+- `lotteryId`: 
+- `title`: 
+- `message`: 
+
+#### fun saveNotification
+
+```kotlin
+fun saveNotification(lotteryId: String, title: String, message: String)
+```
+
+Saves every sent notification to notification_logs collection on Firebase.
+
+Created with the assistance of Google, Gemini
+Prompt: "How can I save a sent notification to a Firebase log?"
+
+
+**Parameters**
+
+- `context`: 
+- `lotteryId`: 
+- `title`: 
+- `message`: 
 
 </details>
 
@@ -3169,6 +3237,67 @@ fun delete(reviewId: String, onDone: (Boolean) -> Unit)
 ```
 
 Deletes one review by its id.
+
+</details>
+
+### CampsiteFirebaseMessagingService.kt
+
+Firebase notification service. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteFirebaseMessagingService.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### class CampsiteFirebaseMessagingService
+
+```kotlin
+class CampsiteFirebaseMessagingService : FirebaseMessagingService()
+```
+
+Firebase notification service.
+Class structure adapted from:
+https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/
+
+Outstanding Issues: As is the Android default, the notification on the target device only
+will display if the app is running in the background or not open at all. This can be modified,
+but I don't feel like doing it right now and this functionality was never stated in the
+requirements.
+
+##### fun createNotificationChannel
+
+```kotlin
+fun createNotificationChannel(context: Context)
+```
+
+Creates a notification channel that allows users to manage their notification preferences
+on their device. Required on API 26+.
+Adapted from
+https://github.com/android/snippets/blob/b160bad98c32bcd4caad9a887add19fc28979284/compose/snippets/src/main/java/com/example/compose/snippets/notifications/NotificationsSnippets.kt#L549-L559
+
+Outstanding issues: I believe we will have to adapt this function in the future to create
+multiple notification channels for messaging and other notification types. Right now
+we have only one default notification channel.
+
+
+**Parameters**
+
+- `context`: - Object required for accessing Android notification manager
+
+##### fun onMessageReceived
+
+```kotlin
+override fun onMessageReceived(remoteMessage: RemoteMessage)
+```
+
+Adapted from
+https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/ and
+https://medium.com/@suraj.bahadur2/firebase-notifications-in-background-foreground-in-android-c658254d4619
+
+Outstanding issues: N/A
+
+
+**Parameters**
+
+- `remoteMessage`: 
 
 </details>
 
@@ -5288,6 +5417,7 @@ A short name for a lottery: its registration period, e.g.
 
 ```kotlin
 fun LotteryEntrantsList(
+    lottery: Lottery,
     waitlistNames: List<String>,
     winnerNames: List<String>,
     isDrawn: Boolean,
@@ -5722,6 +5852,10 @@ cards still open the right screens.
 - `onReservationsClick`: called when Reservations is pressed **AI assistance (Samarth Sathya Karthik):** the Reservations card was implemented using Claude AI; Samarth tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 </details>
+
+### OwnerNotifyEntrantsScreen.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotifyEntrantsScreen.kt))
 
 ### OwnerProfileListUI.kt
 
