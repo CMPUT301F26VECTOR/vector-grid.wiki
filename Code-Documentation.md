@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 78 Kotlin source files in the app (306 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 82 Kotlin source files in the app (317 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -36,7 +36,9 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [Review.kt](#reviewkt): A review an entrant writes for a campsite (US 01.13.02).
   - [ReviewSection.kt](#reviewsectionkt): The review part of the entrant's campsite details screen (US 01.13.02).
 - [Firebase and data access](#firebase-and-data-access)
+  - [AdminRatingRepository.kt](#adminratingrepositorykt): Lets the admin load campsites and remove one rating from a campsite (US 03.09.01).
   - [AdminRepository.kt](#adminrepositorykt): _No KDoc yet._
+  - [AdminReviewRepository.kt](#adminreviewrepositorykt): Lets the admin load and delete entrant reviews (US 03.10.01).
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
@@ -47,6 +49,8 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 - [Screens and UI](#screens-and-ui)
   - [AdminHomeScreen.kt](#adminhomescreenkt): _No KDoc yet._
   - [AdminLoginUI.kt](#adminloginuikt): _No KDoc yet._
+  - [AdminRatingsScreen.kt](#adminratingsscreenkt): Admin screen that shows the ratings of every campsite and lets the admin remove one rating (US 03.09.01).
+  - [AdminReviewsScreen.kt](#adminreviewsscreenkt): Admin screen that lists every review and lets the admin remove one (US 03.10.01).
   - [AppScreenStyle.kt](#appscreenstylekt): _No KDoc yet._
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BookedDatesScreen.kt](#bookeddatesscreenkt): Booked dates screen for one of the owner's campsites (US 02.06.01).
@@ -2972,9 +2976,94 @@ posted yet, and can't edit or delete their own.
 
 _Code that signs users in and reads or writes Firestore._
 
+### AdminRatingRepository.kt
+
+Lets the admin load campsites and remove one rating from a campsite (US 03.09.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRatingRepository.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### object AdminRatingRepository
+
+```kotlin
+object AdminRatingRepository
+```
+
+Lets the admin load campsites and remove one rating from a campsite (US 03.09.01).
+
+Ratings are stored as a list of numbers on the campsite document, so removing
+one means saving the list again without that entry.
+
+Outstanding issues: ratings do not record who gave them, so the admin removes
+a rating by its place in the list; if a rating is added at the same moment,
+the list is overwritten.
+
+##### fun withoutRating
+
+```kotlin
+fun withoutRating(ratings: List<Double>, index: Int): List<Double>
+```
+
+Returns the ratings without the one at `index`. A bad index changes nothing.
+
+##### fun getCampsites
+
+```kotlin
+fun getCampsites(onResult: (List<CampsiteModel>) -> Unit, onError: (String) -> Unit)
+```
+
+Loads every campsite using the admin database.
+
+##### fun removeRating
+
+```kotlin
+fun removeRating(campsite: CampsiteModel, index: Int, onDone: (Boolean) -> Unit)
+```
+
+Saves the campsite's ratings list again without the rating at `index`.
+
+</details>
+
 ### AdminRepository.kt
 
 _No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRepository.kt))
+
+### AdminReviewRepository.kt
+
+Lets the admin load and delete entrant reviews (US 03.10.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminReviewRepository.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### object AdminReviewRepository
+
+```kotlin
+object AdminReviewRepository
+```
+
+Lets the admin load and delete entrant reviews (US 03.10.01).
+
+It uses the admin database like the rest of the admin code. Reviews are
+saved by `ReviewRepository` (US 01.13.02), one document per review, so
+removing one review only deletes that one document.
+
+##### fun getAll
+
+```kotlin
+fun getAll(onResult: (List<Review>) -> Unit, onError: (String) -> Unit)
+```
+
+Loads every review, newest first.
+
+##### fun delete
+
+```kotlin
+fun delete(reviewId: String, onDone: (Boolean) -> Unit)
+```
+
+Deletes one review by its id.
+
+</details>
 
 ### CampsiteRepository.kt
 
@@ -3915,6 +4004,73 @@ _No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/m
 ### AdminLoginUI.kt
 
 _No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminLoginUI.kt))
+
+### AdminRatingsScreen.kt
+
+Admin screen that shows the ratings of every campsite and lets the admin remove one rating (US 03.09.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRatingsScreen.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun AdminRatingsScreen
+
+```kotlin
+fun AdminRatingsScreen(toback: () -> Unit = {})
+```
+
+Admin screen that shows the ratings of every campsite and lets the admin
+remove one rating (US 03.09.01). Loads from `AdminRatingRepository`; the
+drawing is in `AdminRatingsList`.
+
+
+**Parameters**
+
+- `toback`: called when the admin taps Back
+
+#### fun AdminRatingsList
+
+```kotlin
+fun AdminRatingsList(
+    campsites: List<CampsiteModel>,
+    message: String,
+    onRemove: (CampsiteModel, Int) -> Unit
+)
+```
+
+Only draws the campsites that have ratings, so tests can use fake data.
+
+</details>
+
+### AdminReviewsScreen.kt
+
+Admin screen that lists every review and lets the admin remove one (US 03.10.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminReviewsScreen.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun AdminReviewsScreen
+
+```kotlin
+fun AdminReviewsScreen(toback: () -> Unit = {})
+```
+
+Admin screen that lists every review and lets the admin remove one (US 03.10.01).
+Loads from `AdminReviewRepository`; the drawing is in `AdminReviewsList`.
+
+
+**Parameters**
+
+- `toback`: called when the admin taps Back
+
+#### fun AdminReviewsList
+
+```kotlin
+fun AdminReviewsList(reviews: List<Review>, message: String, onRemove: (Review) -> Unit)
+```
+
+Only draws the reviews, so tests can use fake data.
+
+</details>
 
 ### AppScreenStyle.kt
 
