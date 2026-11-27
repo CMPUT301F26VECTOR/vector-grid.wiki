@@ -550,14 +550,157 @@ Reservation, Availability, Rating, Notification, Message, PolicyAgreement, Notif
 **US:** 01.02.01, 01.02.02
 
 ### CampsiteDetailsActivity
-*Opens one campsite's details screen. Not used yet.*
+*Opens one campsite's details screen after the entrant scans its QR code.*
 
 **Status:** In the code (`CampsiteDetailsActivity.kt`)
 
 | Responsibilities | Collaborators |
 |---|---|
-| Open a campsite's details from its id and name | CampsiteDetailedCard, CampsiteModel |
+| Get the campsite id from the Intent and load the campsite | CampsiteRepository, CampsiteModel |
+| Show the campsite's details with the Join button | CampsiteDetailedCard, LotterySection |
+| Close when back is pressed | |
 
-**US:** 01.01.06
+**US:** 01.12.01, 01.01.06
 
----
+### EntrantNotification
+*One notification saved in the Firestore `notifications` collection, like a lottery win, a reservation confirmation or a cancellation.*
+
+**Status:** In the code (`EntrantNotification.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Hold who the notification is for, the campsite, the type, the message, the time and who sent it | EntrantProfile, CampsiteModel |
+| Give a title and a text for each type (won, not selected, reserved, cancelled, rejected, owner message) | LotteryResultNotification |
+| Make a "reserved" notification for a new reservation | Reservation |
+| Make a "cancelled" notification for a cancelled reservation | Reservation |
+| Change to and from a Firestore map so it can be saved and loaded | NotificationRepository |
+| Show its send time as text | |
+
+**US:** 01.03.01, 01.03.02, 01.05.02, 01.07.02, 03.08.01, 03.12.01
+
+### NotificationHelper
+*Small helper functions for lists of notifications.*
+
+**Status:** In the code (`EntrantNotification.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Pick the new notifications that should pop up, and none if the entrant opted out | EntrantNotification, PhoneNotifier |
+| Sort notifications so the newest is first | EntrantNotification |
+| Keep only the owner messages for the admin | EntrantNotification, NotificationLogsUI |
+| Show a name instead of an id in the admin logs | NotificationLogsUI |
+
+**US:** 01.03.01, 01.03.02, 01.10.01, 03.08.01, 03.12.01
+
+### NotificationRepository
+*Saves and loads notifications in Firestore, and the entrant's notification setting.*
+
+**Status:** In the code (`NotificationRepository.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Save a new notification for an entrant | EntrantNotification, FirebaseSecurity |
+| Listen for an entrant's notifications and update when a new one comes in | EntrantNotification, FirebaseSecurity |
+| Save and load if the entrant turned notifications off (`NotificationsOff` in `Users`) | EntrantProfile, FirebaseSecurity |
+| Load every notification for the admin log | EntrantNotification, FirebaseSecurity |
+| Load the owner messages from `notification_logs` for the admin | EntrantNotification, FirebaseSecurity |
+| Load user and campsite names for the admin logs | EntrantProfile, CampsiteModel |
+
+**US:** 01.03.01, 01.03.02, 01.05.02, 01.07.02, 01.10.01, 03.08.01, 03.12.01
+
+### PhoneNotifier
+*Shows notifications as pop-ups on the phone while the app is open.*
+
+**Status:** In the code (`PhoneNotifier.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Make the app's notification channel | |
+| Ask for permission to show notifications on Android 13 and up | |
+| Show a pop-up for each new notification, unless the entrant opted out | EntrantNotification, NotificationHelper, NotificationRepository |
+| Open the Notifications screen when a pop-up is tapped | NotificationsActivity |
+| Remember the last notification shown so it doesn't pop up twice | |
+
+**US:** 01.03.01, 01.03.02, 01.10.01
+
+### ReservationCsv
+*Makes the text of a CSV file with the entrant's reservations.*
+
+**Status:** In the code (`ReservationCsv.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Make one line per reservation with the campsite, dates, guests, status, reserved date and cancelled date | Reservation, CampsiteModel |
+| Show cancelled reservations with status "cancelled" and their cancel date | Reservation |
+| Make values with commas or quotes safe for CSV | |
+| Give the file name to save it as | NotificationsScreen |
+
+**US:** 01.05.02, 01.07.02
+
+### CampsiteQr
+*What goes inside a campsite's QR code, and how to read the campsite id back from it.*
+
+**Status:** In the code (`CampsiteQr.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Give the text for a campsite's QR code (`campermax://campsite/<id>`) | CampsiteModel |
+| Read the campsite id from a scanned code, and say no if it isn't a campsite code | QrScanner |
+
+**US:** 01.12.01, 02.02.01
+
+### QrScanner
+*Opens the camera to scan a campsite's QR code and opens that campsite.*
+
+**Status:** In the code (`QrScanner.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Open the Google code scanner to scan a QR code | |
+| Get the campsite id from the scanned code | CampsiteQr |
+| Open the campsite's details screen | CampsiteDetailsActivity |
+| Show an error if the code isn't a campsite code | EntrantHomeScreenUI |
+
+**US:** 01.12.01
+
+### NotificationsScreen
+*The entrant's Notifications screen.*
+
+**Status:** In the code (`NotificationsScreen.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show all the entrant's notifications, newest first, with the campsite name and time | EntrantNotification, NotificationRepository, CampsiteRepository |
+| Show a switch to turn notifications on or off | NotificationRepository |
+| Download the entrant's reservations as a CSV file | ReservationCsv, ReservationRepository |
+
+**US:** 01.03.01, 01.03.02, 01.05.02, 01.07.02, 01.10.01
+
+### NotificationsActivity
+*Opens the Notifications screen.*
+
+**Status:** In the code (`NotificationsActivity.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Open the Notifications screen from the home card or a pop-up | EntrantHomeScreenUI, PhoneNotifier, NotificationsScreen |
+| Close when back is pressed | |
+
+**US:** 01.03.01, 01.03.02, 01.10.01
+
+### NotificationLogsUI
+*The admin's log screens for all notifications and for owner messages.*
+
+**Status:** In the code (`NotificationLogsUI.kt`)
+
+| Responsibilities | Collaborators |
+|---|---|
+| Show every notification the app sent, newest first | NotificationRepository, EntrantNotification |
+| Show only the messages campsite owners sent | NotificationRepository, NotificationHelper |
+| Show who got each one, the campsite and the time, using names instead of ids | NotificationHelper, EntrantProfile, CampsiteModel |
+| Go back to the admin home screen | AdminHomeScreen |
+
+**US:** 03.08.01, 03.12.01
+
+
+
