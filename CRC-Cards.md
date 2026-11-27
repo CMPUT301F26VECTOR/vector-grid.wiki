@@ -703,4 +703,4 @@ Reservation, Availability, Rating, Notification, Message, PolicyAgreement, Notif
 **US:** 03.08.01, 03.12.01
 
 
-
+Parneet: Added Part 4 CRC cards (notifications, CSV, QR, admin logs)
