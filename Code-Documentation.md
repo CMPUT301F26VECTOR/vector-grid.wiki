@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 88 Kotlin source files in the app (331 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 89 Kotlin source files in the app (337 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -35,6 +35,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
+  - [ReservationCsv.kt](#reservationcsvkt): Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets.
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
   - [Review.kt](#reviewkt): A review an entrant writes for a campsite (US 01.13.02).
   - [ReviewSection.kt](#reviewsectionkt): The review part of the entrant's campsite details screen (US 01.13.02).
@@ -3004,6 +3005,115 @@ become "active", 0 and 0.
 
 </details>
 
+### ReservationCsv.kt
+
+Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationCsv.kt))
+
+<details>
+<summary>Show details (6 documented declarations)</summary>
+
+#### object ReservationCsv
+
+```kotlin
+object ReservationCsv
+```
+
+Makes the text for a CSV file with the entrant's reservations, so they
+can download it and open it in Excel or Google Sheets.
+
+Each reservation is one row and shows its status, so the file shows the
+entrant's reservations (US 01.05.02) and also which ones were cancelled
+(US 01.07.02).
+
+Used for US 01.05.02 and US 01.07.02.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: none known.
+
+##### val HEADER
+
+```kotlin
+const val HEADER
+```
+
+The first line of the file with the column names.
+
+##### fun build
+
+```kotlin
+fun build(reservations: List<Reservation>, campsiteNames: Map<String, String>): String
+```
+
+Makes the whole CSV text: the header and then one line for each reservation.
+
+
+**Parameters**
+
+- `reservations`: the entrant's reservations
+- `campsiteNames`: a map of campsite id to campsite name
+
+**Returns**
+
+- the CSV text
+
+##### fun row
+
+```kotlin
+fun row(r: Reservation, campsiteName: String): String
+```
+
+Makes one line of the file for one reservation.
+
+
+**Parameters**
+
+- `r`: the reservation
+- `campsiteName`: the campsite name
+
+**Returns**
+
+- the line
+
+##### fun clean
+
+```kotlin
+fun clean(value: String): String
+```
+
+Makes a value safe to put in a CSV file. If it has a comma, a quote or
+a new line, it is put inside quotes, and quotes inside it are doubled.
+
+
+**Parameters**
+
+- `value`: the value
+
+**Returns**
+
+- the safe value
+
+##### fun fileName
+
+```kotlin
+fun fileName(today: String): String
+```
+
+The file name to use when saving, like "my_reservations_2026-11-23.csv".
+
+
+**Parameters**
+
+- `today`: today's date as "yyyy-MM-dd"
+
+**Returns**
+
+- the file name
+
+</details>
+
 ### ReverseGeocoder.kt
 
 Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReverseGeocoder.kt))
@@ -5763,9 +5873,10 @@ on the home screen, or when a pop-up is tapped.
 
 It shows all the entrant's notifications: lottery wins and losses,
 reservations, cancellations and owner messages. At the top there is a
-switch to turn notifications off.
+switch to turn notifications off, and a button to download the entrant's
+reservations as a CSV file.
 
-Used for US 01.03.01, US 01.03.02 and US 01.10.01.
+Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02 and US 01.10.01.
 
 **AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
 
