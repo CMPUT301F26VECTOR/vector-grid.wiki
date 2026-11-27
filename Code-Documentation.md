@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 89 Kotlin source files in the app (337 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 92 Kotlin source files in the app (346 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -18,6 +18,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteImageUploader.kt](#campsiteimageuploaderkt): Uploads a campsite's optional image to Firebase Storage (US 02.01.02).
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
+  - [CampsiteQr.kt](#campsiteqrkt): What is inside a campsite's QR code, and how to get the campsite id back from a scanned code.
   - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
@@ -34,6 +35,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [OwnerMessage.kt](#ownermessagekt): One message an entrant sends to the campsite owner about a reservation (US 01.14.01).
   - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
+  - [QrScanner.kt](#qrscannerkt): Opens the camera to scan a campsite's QR code, then opens that campsite's details (CampsiteDetailsActivity).
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReservationCsv.kt](#reservationcsvkt): Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets.
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
@@ -63,7 +65,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
   - [Campsite CardforListUI.kt](#campsite-cardforlistuikt): _No KDoc yet._
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
-  - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens the campsite details screen for one campsite in its own activity.
+  - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens one campsite's details in its own screen.
   - [CampsiteListUI.kt](#campsitelistuikt): _No KDoc yet._
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's rating as stars on the details card: the average of the entrants' ratings (US 01.01.04), the same number the summary card shows.
@@ -82,6 +84,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
+  - [NotificationLogsUI.kt](#notificationlogsuikt): The admin's log screens, opened from the admin home screen.
   - [NotificationsActivity.kt](#notificationsactivitykt): Opens the Notifications screen (NotificationsScreen).
   - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): _No KDoc yet._
@@ -1047,6 +1050,78 @@ location (no real campsite is at 0, 0, which is in the Atlantic Ocean).
 
 </details>
 
+### CampsiteQr.kt
+
+What is inside a campsite's QR code, and how to get the campsite id back from a scanned code. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteQr.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### object CampsiteQr
+
+```kotlin
+object CampsiteQr
+```
+
+What is inside a campsite's QR code, and how to get the campsite id back
+from a scanned code.
+
+A QR code has text like "campermax://campsite/abc123". When the entrant
+scans it, we take out the campsite id and open that campsite. A code that
+only has the campsite id also works.
+
+Used for US 01.12.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: the owner side that makes the QR code (US 02.02.01) should use textFor so the codes match.
+
+##### val PREFIX
+
+```kotlin
+const val PREFIX
+```
+
+The start of the text in every campsite QR code.
+
+##### fun textFor
+
+```kotlin
+fun textFor(campsiteId: String): String
+```
+
+Gets the text to put in a campsite's QR code.
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+
+**Returns**
+
+- the text for the QR code
+
+##### fun campsiteIdFrom
+
+```kotlin
+fun campsiteIdFrom(scanned: String?): String?
+```
+
+Gets the campsite id from a scanned QR code.
+
+
+**Parameters**
+
+- `scanned`: the text in the QR code
+
+**Returns**
+
+- the campsite id, or null if it is not a campsite code
+
+</details>
+
 ### DateAvailability.kt
 
 Checks whether a selected date range is available. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/DateAvailability.kt))
@@ -1089,7 +1164,8 @@ data class EntrantNotification(
     val type: String,
     val message: String,
     val sentAt: Long,
-    val senderId: String = ""
+    val senderId: String = "",
+    val lotteryId: String = ""
 )
 ```
 
@@ -1106,7 +1182,11 @@ Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 03.08.01 and US 
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: owner messages (US 02.10.01) need type "ownerMessage" and the owner's id in "senderId" to show in the admin message log.
+Owner messages (US 02.10.01) are saved in a different collection,
+"notification_logs". The admin logs turn them into this class too, with
+type "ownerMessage" (see NotificationRepository).
+
+Outstanding issues: none known.
 
 
 **Properties**
@@ -1118,6 +1198,7 @@ Outstanding issues: owner messages (US 02.10.01) need type "ownerMessage" and th
 - `message`: the text that was saved (can be empty)
 - `sentAt`: when it was sent, in milliseconds
 - `senderId`: the owner who sent it (only for owner messages)
+- `lotteryId`: the lottery it is about ("" if not known)
 
 ##### fun isOwnerMessage
 
@@ -1674,8 +1755,12 @@ How it works:
 Used for US 01.01.06, 01.02.01, 01.02.02 (entrant side) and
 US 02.04.02, 02.04.03, 02.04.04, 02.04.05, 02.04.07, 02.05.01 (owner side).
 
-Outstanding issues: the owner can't change a lottery after it is saved, and
-winners and non-winners are not told the result of the draw yet.
+Outstanding issues: none known. (Entrants are now told the result of the
+draw by notification, see EntrantNotification and PhoneNotifier.)
+
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 
 **Properties**
@@ -1695,7 +1780,7 @@ winners and non-winners are not told the result of the draw yet.
 - `waitingList`: ids of the entrants already on the waiting list (empty for a new lottery)
 - `winners`: ids picked by the draw (empty until the draw happens)
 - `notSelected`: ids that joined but were not picked (empty until the draw happens)
-- `isDrawn`: true if the winners were already drawn **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+- `isDrawn`: true if the winners were already drawn
 
 ##### fun isActive
 
@@ -2836,6 +2921,51 @@ Spaces, dashes and brackets are allowed, so 780-555-1234 and
 
 </details>
 
+### QrScanner.kt
+
+Opens the camera to scan a campsite's QR code, then opens that campsite's details (CampsiteDetailsActivity). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/QrScanner.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### object QrScanner
+
+```kotlin
+object QrScanner
+```
+
+Opens the camera to scan a campsite's QR code, then opens that
+campsite's details (CampsiteDetailsActivity).
+
+It uses the Google code scanner, which has its own camera screen, so our
+app doesn't need the camera permission.
+
+Used for US 01.12.01.
+
+Library: Google code scanner, com.google.android.gms:play-services-code-scanner (https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner).
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: the phone or emulator needs Google Play services. The first scan can be slow because the scanner gets downloaded.
+
+##### fun scanAndOpen
+
+```kotlin
+fun scanAndOpen(context: Context, onError: (String) -> Unit)
+```
+
+Scans a QR code and opens the campsite in it.
+
+
+**Parameters**
+
+- `context`: the screen that starts the scan
+- `onError`: gets a message if the scan didn't work or it is not a campsite code
+
+</details>
+
 ### Reservation.kt
 
 A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Reservation.kt))
@@ -3955,7 +4085,7 @@ Fields that older lotteries don't have get safe defaults.
 Saves and loads notifications in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationRepository.kt))
 
 <details>
-<summary>Show details (7 documented declarations)</summary>
+<summary>Show details (8 documented declarations)</summary>
 
 #### object NotificationRepository
 
@@ -4048,13 +4178,34 @@ Saves if the entrant wants notifications or not (US 01.10.01).
 fun getAllForAdmin(onResult: (List<EntrantNotification>) -> Unit, onError: (String) -> Unit)
 ```
 
-Loads every notification in the app for the admin logs
-(US 03.08.01 and US 03.12.01).
+Loads every notification in the app for the admin log (US 03.08.01).
+This is the app's notifications (lottery results, reservations,
+cancellations) and the owner messages together.
 
 
 **Parameters**
 
 - `onResult`: gets all the notifications, newest first
+- `onError`: gets an error message if loading failed
+
+##### fun getOwnerMessagesForAdmin
+
+```kotlin
+fun getOwnerMessagesForAdmin(
+    onResult: (List<EntrantNotification>) -> Unit,
+    onError: (String) -> Unit
+)
+```
+
+Loads the messages campsite owners sent to entrants (US 03.12.01).
+Owners' messages are saved in the "notification_logs" collection
+(US 02.10.01), so each one is changed into an EntrantNotification
+with type "ownerMessage".
+
+
+**Parameters**
+
+- `onResult`: gets the owner messages, newest first
 - `onError`: gets an error message if loading failed
 
 ##### fun loadNamesForAdmin
@@ -4742,7 +4893,7 @@ with no map location shows "No location yet" and no buttons.
 
 ### CampsiteDetailsActivity.kt
 
-Opens the campsite details screen for one campsite in its own activity. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailsActivity.kt))
+Opens one campsite's details in its own screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailsActivity.kt))
 
 <details>
 <summary>Show details (2 documented declarations)</summary>
@@ -4753,23 +4904,22 @@ Opens the campsite details screen for one campsite in its own activity. ([source
 class CampsiteDetailsActivity : ComponentActivity()
 ```
 
-Opens the campsite details screen for one campsite in its own activity.
+Opens one campsite's details in its own screen. It is started after the
+entrant scans the campsite's QR code (see QrScanner).
 
-How to start it: use an Intent and put "campsiteId" and "campsiteName" as extras.
+How to start it: use an Intent and put the campsite id in "campsiteId".
 
-Not used yet: the Browse screen shows the details screen itself. This is kept
-so a campsite can be opened from somewhere else later, like scanning its QR code.
+It loads the campsite from Firestore and shows the same details card as
+Browse Campsites, with the LotterySection so the entrant can join the
+waiting list right away.
 
-Used for US 01.01.05 and US 01.01.06.
+Used for US 01.12.01 (and US 01.01.05, US 01.02.01 through the details card).
 
-Outstanding issues:
-- It is not listed in AndroidManifest.xml yet, so it has to be added there before it is used.
-- Only the id and name are filled in. It should load the whole campsite with CampsiteRepository.getById.
-- The Join button does nothing here; it should show LotterySection like Browse does.
-
-**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: if the campsite was deleted, the screen keeps saying "Loading..." until the entrant goes back.
 
 ##### fun onCreate
 
@@ -4777,13 +4927,13 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 override fun onCreate(savedInstanceState: Bundle?)
 ```
 
-Reads the campsite's id and name from the Intent and shows its details screen.
-The back arrow closes the activity.
+Gets the campsite id from the Intent, loads the campsite and shows it.
+The back arrow closes the screen.
 
 
 **Parameters**
 
-- `savedInstanceState`: Android's saved state, not used here
+- `savedInstanceState`: saved state from Android (not used)
 
 </details>
 
@@ -5307,10 +5457,14 @@ and the home screen ("Name", "EmailAddress", "PhoneNumber").
 
 Outstanding issues: the profile picture can't be changed yet.
 
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 
 **Parameters**
 
-- `onBackClick`: called when the back arrow is pressed **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+- `onBackClick`: called when the back arrow is pressed
 
 #### fun ProfileEditForm
 
@@ -5577,10 +5731,14 @@ waiting list) and US 01.02.02 (leave the waiting list).
 Outstanding issues: the count doesn't update if someone else joins or
 leaves while the screen is open.
 
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 
 **Parameters**
 
-- `campsiteId`: id of the campsite being looked at **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+- `campsiteId`: id of the campsite being looked at
 
 #### fun LotteryButton
 
@@ -5692,10 +5850,14 @@ US 02.04.04).
 Outstanding issues: the Reservations tab (US 01.06.01, 01.06.02, 01.07.01)
 is not done yet, it just shows a message for now.
 
+**AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
 
 **Parameters**
 
-- `onBackClick`: called when the back arrow is pressed **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+- `onBackClick`: called when the back arrow is pressed
 
 #### fun WaitlistedTab
 
@@ -5812,6 +5974,69 @@ fun WaitlistCardPreview()
 ```
 
 Android Studio preview of a waitlist card.
+
+</details>
+
+### NotificationLogsUI.kt
+
+The admin's log screens, opened from the admin home screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationLogsUI.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun NotificationLogsUI
+
+```kotlin
+fun NotificationLogsUI(ownerMessagesOnly: Boolean, toback: () -> Unit)
+```
+
+The admin's log screens, opened from the admin home screen.
+
+If ownerMessagesOnly is false, it shows every notification the app sent
+(US 03.08.01). If it is true, it shows only the messages campsite owners
+sent to entrants (US 03.12.01), which are saved in the
+"notification_logs" collection (US 02.10.01). Each row shows the title, the text, who
+got it, the campsite and the time. Names are shown instead of ids when we
+can find them.
+
+Used for US 03.08.01 and US 03.12.01.
+
+**AI assistance (Parneet Kaur):** this code was written with Claude; Parneet tested it and checked that it works.
+
+Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+Outstanding issues: the admin can only read the logs. They can't search or filter them by date.
+
+
+**Parameters**
+
+- `ownerMessagesOnly`: true to show only owner messages, false to show all notifications
+- `toback`: called when "Go Back" is pressed
+
+#### fun NotificationLogList
+
+```kotlin
+fun NotificationLogList(
+    title: String,
+    logs: List<EntrantNotification>,
+    names: Map<String, String>,
+    loading: Boolean,
+    message: String,
+    toback: () -> Unit
+)
+```
+
+The list part of the log screen. It is separate so we can test it without Firestore.
+
+
+**Parameters**
+
+- `title`: the screen's title
+- `logs`: the notifications to show, newest first
+- `names`: a map of id to name for users and campsites
+- `loading`: true while the logs are loading
+- `message`: an error message, or ""
+- `toback`: called when "Go Back" is pressed
 
 </details>
 
