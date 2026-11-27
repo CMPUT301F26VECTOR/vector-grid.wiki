@@ -27,23 +27,23 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 01.01.06 | As an entrant, I want to join an active lottery from the campsite details screen. | Yes |1 |Low |Yes |
 | US 01.02.01 | As an entrant, I want to join the waiting list for a campsite lottery. | Yes |3 |Medium |Yes |
 | US 01.02.02 | As an entrant, I want to leave the waiting list for a campsite lottery. | Yes |2 |Low |Yes |
-| US 01.03.01 | As an entrant, I want to receive a notification when I win the campsite lottery. | No |5 |High |No |
-| US 01.03.02 | As an entrant, I want to receive a notification when I lose the campsite lottery. | No |2 |High |No |
+| US 01.03.01 | As an entrant, I want to receive a notification when I win the campsite lottery. | Yes |5 |High |No |
+| US 01.03.02 | As an entrant, I want to receive a notification when I lose the campsite lottery. | Yes |2 |High |No |
 | US 01.04.01 | As an entrant, if I win the lottery, I want to see available dates that I can reserve the campsite for. | No |3 |Medium |No |
 | US 01.04.02 | As an entrant, if I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want. | No |5 |Medium |No |
 | US 01.04.03 | As an entrant, if I win the lottery, I want to decline a reservation if I changed my mind or if none of the remaining dates work for me. | No |2 |Medium |No |
 | US 01.05.01 | As an entrant, I want to receive confirmation of my campsite reservation. | No |2 |Medium |No |
-| US 01.05.02 | As an entrant, I want to receive reservation by notification or downloadable CSV. | No |3 |High |No |
+| US 01.05.02 | As an entrant, I want to receive reservation by notification or downloadable CSV. | Yes |3 |High |No |
 | US 01.06.01 | As an entrant, I want to view a list of my active reservations. | No |2 |Low |No |
 | US 01.06.02 | As an entrant, I want to view a list of my past reservations. | No |1 |Low |No |
 | US 01.07.01 | As an entrant, I want to cancel my campsite reservation. | No |3 |Medium |No |
-| US 01.07.02 | As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | No |2 |High |No |
+| US 01.07.02 | As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV. | Yes |2 |High |No |
 | US 01.07.03 | As an entrant, I want to update my personal information, such as name, email, and phone number, on my profile. | Yes |3 |Low |Yes |
 | US 01.08.01 | As an entrant, I want to delete my profile. | Yes |2 |Medium |Yes |
 | US 01.09.01 | As an entrant, I want to be identified by my device, so that I do not have to use a username and password. | Yes |3 |High |Yes |
-| US 01.10.01 | As an entrant, I want to opt out of receiving notifications. | No |1 |Low |No |
+| US 01.10.01 | As an entrant, I want to opt out of receiving notifications. | Yes |1 |Low |No |
 | US 01.11.01 | As an entrant, I want to see the app policy and guidelines. | Yes |1 |Low |Yes |
-| US 01.12.01 | As an entrant, I want to view campsite details by scanning the promotional QR code. | No |3 |High |No |
+| US 01.12.01 | As an entrant, I want to view campsite details by scanning the promotional QR code. | Yes |3 |High |No |
 | US 01.13.01 | As an entrant, I want to give a rating for a campsite. | No |2 |Medium |No |
 
 ## Campsite Owner
@@ -86,9 +86,9 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 03.05.01 | As an admin, I want to browse profiles. | No | 2 | Low | No |
 | US 03.06.01 | As an admin, I want to browse uploaded images so I can remove them if necessary. | No | 3 | Medium | No |
 | US 03.07.01 | As an admin, I want to remove campsite owners that violate app policy. | No | 3 | Medium | No |
-| US 03.08.01 | As an admin, I want to review logs of all notifications. | No | 3 | Medium | No |
+| US 03.08.01 | As an admin, I want to review logs of all notifications. | Yes | 3 | Medium | No |
 | US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | No | 3 | Medium | No |
-| US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | No | 3 | Medium | No |
+| US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | Yes | 3 | Medium | No |
 
 ---
 
