@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 94 Kotlin source files in the app (348 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 95 Kotlin source files in the app (350 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -20,6 +20,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [CampsiteQr.kt](#campsiteqrkt): What is inside a campsite's QR code, and how to get the campsite id back from a scanned code.
+  - [CancellationConfirmationDialog.kt](#cancellationconfirmationdialogkt): Confirms reservation cancellation (US 01.07.01).
   - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
@@ -1138,6 +1139,27 @@ Gets the campsite id from a scanned QR code.
 **Returns**
 
 - the campsite id, or null if it is not a campsite code
+
+</details>
+
+### CancellationConfirmationDialog.kt
+
+Confirms reservation cancellation (US 01.07.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CancellationConfirmationDialog.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun CancellationConfirmationDialog
+
+```kotlin
+fun CancellationConfirmationDialog(
+    campsiteName: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+)
+```
+
+Confirms reservation cancellation (US 01.07.01).
 
 </details>
 
@@ -4324,7 +4346,7 @@ Builds a message back from a Firestore document's data. Missing values become bl
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (10 documented declarations)</summary>
+<summary>Show details (11 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -4359,6 +4381,15 @@ Only the signed-in winner can decline their own pending offer.
 - `notificationId`: the Firestore document id of the winning notification
 - `entrantId`: the entrant declining the offer
 - `onDone`: true if the offer was declined, false otherwise
+
+##### fun cancelReservation
+
+```kotlin
+fun cancelReservation(reservationId: String, entrantId: String, onDone: (Boolean) -> Unit)
+```
+
+Cancels an entrant's active reservation (US 01.07.01).
+Only the signed-in entrant can cancel their own reservation.
 
 ##### fun save
 
