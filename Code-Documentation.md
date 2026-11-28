@@ -1,12 +1,13 @@
 # Code Documentation
 
-Documentation for all 92 Kotlin source files in the app (346 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 94 Kotlin source files in the app (348 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
 ## Contents
 
 - [Models and logic](#models-and-logic)
+  - [ActiveReservationsTab.kt](#activereservationstabkt): Displays the entrant's active reservations (US 01.05.01).
   - [Admin.kt](#adminkt): An administrator account, who can look after every entrant, owner, campsite and uploaded image in the app (planned from the CRC cards).
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
@@ -37,6 +38,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [QrScanner.kt](#qrscannerkt): Opens the camera to scan a campsite's QR code, then opens that campsite's details (CampsiteDetailsActivity).
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
+  - [ReservationConfirmationDialog.kt](#reservationconfirmationdialogkt): Displays successful reservation details (US 01.05.01).
   - [ReservationCsv.kt](#reservationcsvkt): Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets.
   - [ReverseGeocoder.kt](#reversegeocoderkt): Turns a dropped map pin into a readable place name, such as "Banff, Alberta", for the location picker (US 02.01.02).
   - [Review.kt](#reviewkt): A review an entrant writes for a campsite (US 01.13.02).
@@ -108,6 +110,23 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 ## Models and logic
 
 _Classes that hold the app's data and rules. They have no screens._
+
+### ActiveReservationsTab.kt
+
+Displays the entrant's active reservations (US 01.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun ActiveReservationsTab
+
+```kotlin
+fun ActiveReservationsTab()
+```
+
+Displays the entrant's active reservations (US 01.05.01).
+
+</details>
 
 ### Admin.kt
 
@@ -2987,7 +3006,8 @@ data class Reservation(
     val status: String = STATUS_ACTIVE,
     val cancelledAt: Long = 0L,
     val guests: Int = 0,
-    val rulesAgreed: Boolean = false
+    val rulesAgreed: Boolean = false,
+    val totalCost: Double = 0.0
 )
 ```
 
@@ -3132,6 +3152,27 @@ fun fromMap(id: String, m: Map<String, Any>): Reservation
 Builds a reservation back from a Firestore document's data.
 Older reservations have no status, cancelledAt or guests, so those
 become "active", 0 and 0.
+
+</details>
+
+### ReservationConfirmationDialog.kt
+
+Displays successful reservation details (US 01.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationConfirmationDialog.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun ReservationConfirmationDialog
+
+```kotlin
+fun ReservationConfirmationDialog(
+    reservation: Reservation,
+    campsiteName: String,
+    onDismiss: () -> Unit
+)
+```
+
+Displays successful reservation details (US 01.05.01).
 
 </details>
 
