@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 109 Kotlin source files in the app (447 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 110 Kotlin source files in the app (448 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -25,6 +25,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [CampsiteSelectionDialog.kt](#campsiteselectiondialogkt): US 01.04.02 - Allows a lottery winner to view all campsites and select one to check availability.
   - [CancellationConfirmationDialog.kt](#cancellationconfirmationdialogkt): Confirms reservation cancellation (US 01.07.01).
+  - [ComposeMessageComponent.kt](#composemessagecomponentkt): A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01).
   - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
@@ -35,11 +36,10 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultNotification.kt](#lotteryresultnotificationkt): A message telling an entrant how a lottery draw went for them: they won, or they weren't selected (US 02.05.01, and the start of US 01.03.01 and US 01.03.02).
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
-  - [MessageOwnerSection.kt](#messageownersectionkt): A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01).
+  - [Message.kt](#messagekt): One message an entrant sends to the campsite owner about a reservation (US 01.14.01).
   - [NotificationSendingServices.kt](#notificationsendingserviceskt): Sends an owner's notification to everyone on a lottery's waitlist (US 02.10.01).
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
   - [OwnerAccess.kt](#owneraccesskt): Signs campsite owners in and makes their accounts.
-  - [OwnerMessage.kt](#ownermessagekt): One message an entrant sends to the campsite owner about a reservation (US 01.14.01).
   - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [QrImageReader.kt](#qrimagereaderkt): Finds the QR code in a picture, so an entrant can import a screenshot or photo of a campsite's code instead of using the camera (US 02.02.01).
@@ -60,8 +60,8 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
+  - [MessageRepository.kt](#messagerepositorykt): Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01).
   - [NotificationRepository.kt](#notificationrepositorykt): Saves and loads notifications in the Firestore "notifications" collection.
-  - [OwnerMessageRepository.kt](#ownermessagerepositorykt): Saves entrant messages to campsite owners in the Firestore "messages" collection (US 01.14.01).
   - [RatingRepository.kt](#ratingrepositorykt): Lets an entrant rate a campsite they stayed at (US 01.13.01).
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
   - [ReviewRepository.kt](#reviewrepositorykt): Saves reviews in the Firestore "reviews" collection (US 01.13.02).
@@ -97,6 +97,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads every lottery for a campsite and shows the newest one first; when the campsite has more than one, the owner can pick which to see (US 02.09.01).
   - [LotteryUI.kt](#lotteryuikt): The lottery part of the entrant's campsite details screen.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
+  - [MessagingScreen.kt](#messagingscreenkt): _No KDoc yet._
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
   - [NotificationLogsUI.kt](#notificationlogsuikt): The admin's log screens, opened from the admin home screen.
@@ -1513,6 +1514,42 @@ Outstanding issues: none known.
 
 </details>
 
+### ComposeMessageComponent.kt
+
+A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ComposeMessageComponent.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun ComposeMessageComponent
+
+```kotlin
+fun ComposeMessageComponent(
+    reservationId: String,
+    send: (Message, (Boolean) -> Unit) -> Unit = { message,
+    onDone -> MessageRepository.save(message, onDone) },
+    isOwner: Boolean
+)
+```
+
+A box where the entrant writes a message to the campsite owner about a
+reservation, with a Send button (US 01.14.01).
+
+`entrantId` and `send` have defaults that use Firebase, so tests can pass a
+fake `send` and need no Firebase.
+
+Outstanding issues: Send stays on while a message is being sent.
+
+
+**Parameters**
+
+- `reservationId`: the reservation the message is about
+- `campsiteId`: the campsite the reservation is for
+- `entrantId`: id of the signed-in entrant
+- `send`: saves the message and reports true or false when it is done
+
+</details>
+
 ### DateAvailability.kt
 
 Checks whether a selected date range is available. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/DateAvailability.kt))
@@ -2756,12 +2793,10 @@ period (US 02.04.04); the reservation is then shown on the card.
 
 An entrant with a reservation can also write a message to the campsite
 owner under it (US 01.14.01, see MessageOwnerSection).
+
+Outstanding issues: a reservation can't be changed or cancelled yet
+(US 01.07.01), and multi-campsite lotteries aren't supported (US 01.04.02).
 The owner can't read the entrant's messages yet; that is the owner's story.
-
-Supports campsite selection, date availability, offer decline,
-booking review and reservation confirmation.
-
-Outstanding issues: a winner who cancels can't reserve again for the same win.
 
 #### fun DeclineOfferConfirmationDialog
 
@@ -3015,40 +3050,65 @@ Android Studio preview of LotterySettingsForm with a registration period picked.
 
 </details>
 
-### MessageOwnerSection.kt
+### Message.kt
 
-A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessageOwnerSection.kt))
+One message an entrant sends to the campsite owner about a reservation (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Message.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
-#### fun MessageOwnerSection
+#### class Message
 
 ```kotlin
-fun MessageOwnerSection(
-    reservationId: String,
-    campsiteId: String,
-    entrantId: String = FirebaseSecurity.auth.currentUser?.uid ?: "",
-    send: (OwnerMessage, (Boolean) -> Unit) -> Unit = { message,
-    onDone -> OwnerMessageRepository.save(message, onDone) }
+class Message(
+    val id: String = "",
+    val reservationId: String,
+    val senderId: String,
+    val text: String,
+    val createdAt: Long
 )
 ```
 
-A box where the entrant writes a message to the campsite owner about a
-reservation, with a Send button (US 01.14.01).
+One message an entrant sends to the campsite owner about a reservation
+(US 01.14.01).
 
-`entrantId` and `send` have defaults that use Firebase, so tests can pass a
-fake `send` and need no Firebase.
+Saved in the Firestore "messages" collection by MessageRepository, one
+document per message. The owner is found through the campsite, so no owner id
+is stored here.
 
-Outstanding issues: Send stays on while a message is being sent.
+Outstanding issues: only sending is done. Showing the messages to the owner
+is the owner's story, and there is no reply yet.
 
 
-**Parameters**
+**Properties**
 
+- `id`: the Firestore document id, or "" before it is saved
 - `reservationId`: the reservation the message is about
 - `campsiteId`: the campsite the reservation is for
-- `entrantId`: id of the signed-in entrant
-- `send`: saves the message and reports true or false when it is done
+- `senderId`: the user who sent the message. If the user is a campsite owner, this is set equal to the reservationId
+- `text`: what the entrant wrote
+- `createdAt`: when it was written, in milliseconds
+
+##### fun firstError
+
+```kotlin
+fun firstError(): String?
+```
+
+Checks the message before it is sent.
+
+
+**Returns**
+
+- the first problem found, or null if the message is fine
+
+##### val MAX_LENGTH
+
+```kotlin
+const val MAX_LENGTH
+```
+
+The longest message allowed.
 
 </details>
 
@@ -3314,69 +3374,6 @@ account is removed again so the email can be reused.
 - `email`: the email
 - `password`: the password
 - `onDone`: gets null once both are made, or a message to show
-
-</details>
-
-### OwnerMessage.kt
-
-One message an entrant sends to the campsite owner about a reservation (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerMessage.kt))
-
-<details>
-<summary>Show details (3 documented declarations)</summary>
-
-#### class OwnerMessage
-
-```kotlin
-class OwnerMessage(
-    val id: String = "",
-    val reservationId: String,
-    val campsiteId: String,
-    val entrantId: String,
-    val text: String,
-    val createdAt: Long
-)
-```
-
-One message an entrant sends to the campsite owner about a reservation
-(US 01.14.01).
-
-Saved in the Firestore "messages" collection by OwnerMessageRepository, one
-document per message. The owner is found through the campsite, so no owner id
-is stored here.
-
-Outstanding issues: only sending is done. Showing the messages to the owner
-is the owner's story, and there is no reply yet.
-
-
-**Properties**
-
-- `id`: the Firestore document id, or "" before it is saved
-- `reservationId`: the reservation the message is about
-- `campsiteId`: the campsite the reservation is for
-- `entrantId`: the entrant who wrote it
-- `text`: what the entrant wrote
-- `createdAt`: when it was written, in milliseconds
-
-##### fun firstError
-
-```kotlin
-fun firstError(): String?
-```
-
-Checks the message before it is sent.
-
-
-**Returns**
-
-- the first problem found, or null if the message is fine
-
-##### val MAX_LENGTH
-
-```kotlin
-const val MAX_LENGTH
-```
-
-The longest message allowed.
 
 </details>
 
@@ -5240,6 +5237,75 @@ Fields that older lotteries don't have get safe defaults.
 
 </details>
 
+### MessageRepository.kt
+
+Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessageRepository.kt))
+
+<details>
+<summary>Show details (5 documented declarations)</summary>
+
+#### object MessageRepository
+
+```kotlin
+object MessageRepository
+```
+
+Saves messages between entrants and campsite owners in the Firestore "messages"
+collection (US 01.14.01). Uses the entrant's login (FirebaseSecurity.db).
+
+One document per message, so the owner's story can show or remove a single
+message later.
+
+Outstanding issues: only saving is built; loading the messages is the
+owner's story.
+
+##### fun save
+
+```kotlin
+fun save(message: Message, onDone: (Boolean) -> Unit = {})
+```
+
+Saves one message.
+
+
+**Parameters**
+
+- `message`: the message to save
+- `onDone`: gets true once Firestore has saved it, or false if it failed
+
+##### fun toMap
+
+```kotlin
+fun toMap(m: Message): Map<String, Any>
+```
+
+Turns a message into name -> value pairs. The id is the document's name, so it is left out.
+
+##### fun fromMap
+
+```kotlin
+fun fromMap(id: String, m: Map<String, Any>): Message
+```
+
+Builds a message back from a Firestore document's data. Missing values become blanks or zero.
+
+##### fun getMessageThread
+
+```kotlin
+fun getMessageThread(reservationId: String, onResult: (List<Message>) -> Unit)
+```
+
+Loads all messages for a specific senderId and reservationId
+ordered chronologically by createdAt.
+
+
+**Parameters**
+
+- `reservationId`: the reservation to filter by
+- `onResult`: receives the list of matching Message objects (empty if none or on error)
+
+</details>
+
 ### NotificationRepository.kt
 
 Saves and loads notifications in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationRepository.kt))
@@ -5381,79 +5447,6 @@ names instead of ids.
 **Parameters**
 
 - `onResult`: gets a map of id to name
-
-</details>
-
-### OwnerMessageRepository.kt
-
-Saves entrant messages to campsite owners in the Firestore "messages" collection (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerMessageRepository.kt))
-
-<details>
-<summary>Show details (4 documented declarations)</summary>
-
-#### object OwnerMessageRepository
-
-```kotlin
-object OwnerMessageRepository
-```
-
-Saves entrant messages to campsite owners in the Firestore "messages"
-collection (US 01.14.01). Uses the entrant's login (FirebaseSecurity.db).
-
-One document per message, so the owner's story can show or remove a single
-message later.
-
-Outstanding issues: only saving is built; loading the messages is the
-owner's story.
-
-##### fun save
-
-```kotlin
-fun save(message: OwnerMessage, onDone: (Boolean) -> Unit = {})
-```
-
-Saves one message.
-
-
-**Parameters**
-
-- `message`: the message to save
-- `onDone`: gets true once Firestore has saved it, or false if it failed
-
-##### fun toMap
-
-```kotlin
-fun toMap(m: OwnerMessage): Map<String, Any>
-```
-
-Turns a message into name -> value pairs. The id is the document's name, so it is left out.
-
-
-**Parameters**
-
-- `m`: the message
-
-**Returns**
-
-- the message's fields as a map
-
-##### fun fromMap
-
-```kotlin
-fun fromMap(id: String, m: Map<String, Any>): OwnerMessage
-```
-
-Builds a message back from a Firestore document's data. Missing values become blanks or zero.
-
-
-**Parameters**
-
-- `id`: the Firestore document's name
-- `m`: the document's data
-
-**Returns**
-
-- the message
 
 </details>
 
@@ -7609,6 +7602,10 @@ Android Studio preview of CampsiteDescriptionCard with a sample campsite.
 Android Studio preview of CampsiteDetailedCard with a sample campsite.
 
 </details>
+
+### MessagingScreen.kt
+
+_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessagingScreen.kt))
 
 ### MyEntriesActivity.kt
 
