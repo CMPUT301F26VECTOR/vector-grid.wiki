@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 95 Kotlin source files in the app (350 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 97 Kotlin source files in the app (352 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -13,6 +13,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
   - [AppPolicyAndGuidelines.kt](#apppolicyandguidelineskt): Default rules and policies for campsites when an owner has not specified custom rules.
+  - [BookCampsiteDialog.kt](#bookcampsitedialogkt): US 01.04.02 - Displays the booking details before the entrant confirms their reservation.
   - [CampermaxLogo.kt](#campermaxlogokt): Dark navy background.
   - [CampSearch.kt](#campsearchkt): Provides search and filtering functionality for campsite listings.
   - [CampsiteForm.kt](#campsiteformkt): Everything the owner has typed on the Register Campsite screen (US 02.01.01, US 02.01.02).
@@ -20,6 +21,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteMapPreview.kt](#campsitemappreviewkt): Centre of Alberta, where maps start when there is no pin yet.
   - [CampsiteModel.kt](#campsitemodelkt): Model for one campsite listing.
   - [CampsiteQr.kt](#campsiteqrkt): What is inside a campsite's QR code, and how to get the campsite id back from a scanned code.
+  - [CampsiteSelectionDialog.kt](#campsiteselectiondialogkt): US 01.04.02 - Allows a lottery winner to view all campsites and select one to check availability.
   - [CancellationConfirmationDialog.kt](#cancellationconfirmationdialogkt): Confirms reservation cancellation (US 01.07.01).
   - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
@@ -326,6 +328,34 @@ Outstanding issues: the rules are short placeholders, not the final policy.
 **Parameters**
 
 - `onBack`: called when the back arrow, Go back or the phone's back button is pressed, to return to the entrant home
+
+</details>
+
+### BookCampsiteDialog.kt
+
+US 01.04.02 - Displays the booking details before the entrant confirms their reservation. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/BookCampsiteDialog.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun BookCampsiteDialog
+
+```kotlin
+fun BookCampsiteDialog(
+    campsite: CampsiteModel,
+    reservation: Reservation,
+    nights: Long,
+    subtotal: Double,
+    gst: Double,
+    saving: Boolean,
+    error: String,
+    onBook: () -> Unit,
+    onBack: () -> Unit
+)
+```
+
+US 01.04.02 - Displays the booking details
+before the entrant confirms their reservation.
 
 </details>
 
@@ -1139,6 +1169,28 @@ Gets the campsite id from a scanned QR code.
 **Returns**
 
 - the campsite id, or null if it is not a campsite code
+
+</details>
+
+### CampsiteSelectionDialog.kt
+
+US 01.04.02 - Allows a lottery winner to view all campsites and select one to check availability. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteSelectionDialog.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun CampsiteSelectionDialog
+
+```kotlin
+fun CampsiteSelectionDialog(
+    campsiteIds: List<String>,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit
+)
+```
+
+US 01.04.02 - Allows a lottery winner to view
+all campsites and select one to check availability.
 
 </details>
 
@@ -2281,10 +2333,10 @@ period (US 02.04.04); the reservation is then shown on the card.
 
 An entrant with a reservation can also write a message to the campsite
 owner under it (US 01.14.01, see MessageOwnerSection).
-
-Outstanding issues: a reservation can't be changed or cancelled yet
-(US 01.07.01), and multi-campsite lotteries aren't supported (US 01.04.02).
 The owner can't read the entrant's messages yet; that is the owner's story.
+
+Supports campsite selection, date availability, offer decline,
+booking review and reservation confirmation.
 
 #### fun DeclineOfferConfirmationDialog
 
