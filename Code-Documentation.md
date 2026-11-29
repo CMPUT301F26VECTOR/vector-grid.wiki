@@ -1,15 +1,17 @@
 # Code Documentation
 
-Documentation for all 103 Kotlin source files in the app (407 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 109 Kotlin source files in the app (447 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
 ## Contents
 
 - [Models and logic](#models-and-logic)
-  - [ActiveReservationsTab.kt](#activereservationstabkt): Displays the entrant's active reservations (US 01.05.01).
+  - [ActiveReservationsTab.kt](#activereservationstabkt): Displays the entrant's active reservations (US 01.06.01) and lets them cancel one (US 01.07.01).
   - [Admin.kt](#adminkt): An administrator account, who can look after every entrant, owner, campsite and uploaded image in the app (planned from the CRC cards).
   - [AdminAccess.kt](#adminaccesskt): The answer to "may this account open the admin screens?" (US 03.11.01).
+  - [AdminProfile.kt](#adminprofilekt): Any account on the admin's list of profiles (US 03.05.01).
+  - [AdminRemoval.kt](#adminremovalkt): Works out how lotteries change when an admin removes campsites (US 03.01.01, 03.07.01).
   - [AllCampsites.kt](#allcampsiteskt): A list of every campsite in the app, used by `Admin`.
   - [AllEntrants.kt](#allentrantskt): A list of every entrant profile in the app, used by `Admin`.
   - [AllOwners.kt](#allownerskt): A list of every campsite owner in the app, used by `Admin`.
@@ -27,19 +29,21 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
-  - [ImageAdmin.kt](#imageadminkt): _No KDoc yet._
+  - [ImageAdmin.kt](#imageadminkt): One uploaded image on the admin's image list (US 03.03.01, 03.06.01), and where the link to it is saved.
   - [LocationPickerDialog.kt](#locationpickerdialogkt): The map the picker draws: a function given the current pin (or null) and a callback for when the owner picks a new point.
   - [Lottery.kt](#lotterykt): Model for a campsite lottery.
   - [LotteryResultNotification.kt](#lotteryresultnotificationkt): A message telling an entrant how a lottery draw went for them: they won, or they weren't selected (US 02.05.01, and the start of US 01.03.01 and US 01.03.02).
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [MessageOwnerSection.kt](#messageownersectionkt): A box where the entrant writes a message to the campsite owner about a reservation, with a Send button (US 01.14.01).
-  - [NotificationSendingServices.kt](#notificationsendingserviceskt): Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID of the lottery in question.
+  - [NotificationSendingServices.kt](#notificationsendingserviceskt): Sends an owner's notification to everyone on a lottery's waitlist (US 02.10.01).
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
+  - [OwnerAccess.kt](#owneraccesskt): Signs campsite owners in and makes their accounts.
   - [OwnerMessage.kt](#ownermessagekt): One message an entrant sends to the campsite owner about a reservation (US 01.14.01).
   - [PhoneNotifier.kt](#phonenotifierkt): Shows notifications as pop-ups on the phone, like "You won the lottery!".
   - [ProfileValidator.kt](#profilevalidatorkt): Checks the entrant's profile details before they are saved.
   - [QrImageReader.kt](#qrimagereaderkt): Finds the QR code in a picture, so an entrant can import a screenshot or photo of a campsite's code instead of using the camera (US 02.02.01).
+  - [RatingSection.kt](#ratingsectionkt): The rating part of the entrant's campsite details (US 01.13.01).
   - [Reservation.kt](#reservationkt): A lottery winner's reservation: the campsite and the nights they picked (US 02.04.04, and the start of US 01.04.01).
   - [ReservationConfirmationDialog.kt](#reservationconfirmationdialogkt): Displays successful reservation details (US 01.05.01).
   - [ReservationCsv.kt](#reservationcsvkt): Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets.
@@ -49,7 +53,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
 - [Firebase and data access](#firebase-and-data-access)
   - [AdminLotteryRepository.kt](#adminlotteryrepositorykt): Lets the admin load every lottery and draw one now (US 02.05.01).
   - [AdminRatingRepository.kt](#adminratingrepositorykt): Lets the admin load campsites and remove one rating from a campsite (US 03.09.01).
-  - [AdminRepository.kt](#adminrepositorykt): _No KDoc yet._
+  - [AdminRepository.kt](#adminrepositorykt): Loads and removes campsites, profiles and images for the admin screens, using the admin session (FirebaseSecurity.adminDB and adminStorage).
   - [AdminReviewRepository.kt](#adminreviewrepositorykt): Lets the admin load and delete entrant reviews (US 03.10.01).
   - [CampsiteFirebaseMessagingService.kt](#campsitefirebasemessagingservicekt): Firebase notification service.
   - [CampsiteRepository.kt](#campsiterepositorykt): Saves and loads campsites in the Firestore "campsites" collection.
@@ -58,12 +62,14 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
   - [NotificationRepository.kt](#notificationrepositorykt): Saves and loads notifications in the Firestore "notifications" collection.
   - [OwnerMessageRepository.kt](#ownermessagerepositorykt): Saves entrant messages to campsite owners in the Firestore "messages" collection (US 01.14.01).
+  - [RatingRepository.kt](#ratingrepositorykt): Lets an entrant rate a campsite they stayed at (US 01.13.01).
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
   - [ReviewRepository.kt](#reviewrepositorykt): Saves reviews in the Firestore "reviews" collection (US 01.13.02).
 - [Screens and UI](#screens-and-ui)
   - [AdminHomeScreen.kt](#adminhomescreenkt): Admin home: cards for every admin screen, and for using the app as an entrant or a campsite owner with the admin's own account (US 03.11.01), in the same green look as the entrant and owner homes.
   - [AdminLoginUI.kt](#adminloginuikt): Admin login screen.
   - [AdminLotteriesScreen.kt](#adminlotteriesscreenkt): Admin screen that lists every lottery and lets the admin draw one now (US 02.05.01).
+  - [AdminProfilesScreen.kt](#adminprofilesscreenkt): Admin screen that lists every profile with its role; pressing one opens its details (US 03.05.01).
   - [AdminRatingsScreen.kt](#adminratingsscreenkt): Admin screen that shows the ratings of every campsite and lets the admin remove one rating (US 03.09.01).
   - [AdminReviewsScreen.kt](#adminreviewsscreenkt): Admin screen that lists every review and lets the admin remove one (US 03.10.01).
   - [AdminScreenStyle.kt](#adminscreenstylekt): _No KDoc yet._
@@ -98,7 +104,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): One owner on the admin's list, with a delete button that asks first.
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
-  - [OwnerNotifyEntrantsScreen.kt](#ownernotifyentrantsscreenkt): _No KDoc yet._
+  - [OwnerNotifyEntrantsScreen.kt](#ownernotifyentrantsscreenkt): Screen where the owner writes a notification to everyone on a lottery's waitlist (US 02.10.01).
   - [OwnerProfileListUI.kt](#ownerprofilelistuikt): The admin's list of campsite owners, where one can be deleted.
   - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
   - [OwnerScreens.kt](#ownerscreenskt): Shows whichever campsite owner screen is open and moves between them: the owner home, Register Campsite (US 02.01.01, US 02.01.02), My Campsites (US 02.03.01), one campsite's details and editing them (US 02.01.04), changing its map location with LocationPickerDialog (US 02.01.03), its lottery's waitlist and winners (US 02.05.01, US 02.09.01) and Create Lottery (US 02.04.01, US 02.04.03, US 02.04.04, US 02.04.05, US 02.04.07).
@@ -108,7 +114,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [ScanQrActivity.kt](#scanqractivitykt): Shows ScanQrScreen in its own screen, opened from the entrant home, and opens CampsiteDetailsActivity for the scanned campsite (US 02.02.01, US 01.12.01).
   - [ScanQrScreen.kt](#scanqrscreenkt): Lets an entrant open a campsite from its QR code (US 02.02.01, US 01.12.01), either with the camera or by importing a picture of the code.
   - [SignUpScreenUI.kt](#signupscreenuikt): The campsite owner sign-up screen: the CamperMax logo, then a white panel with first name, last name, email and password, on the app's green (the same look as Browse Campsites).
-  - [WelcomeScreen.kt](#welcomescreenkt): The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant or as a Campsite Owner.
+  - [WelcomeScreen.kt](#welcomescreenkt): The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant, a Campsite Owner or an Admin.
 - [Theme](#theme)
   - [Color.kt](#colorkt): Main colour for dark mode (Android Studio default).
   - [Theme.kt](#themekt): The app's Material 3 theme, wrapped around every screen in MainActivity.
@@ -122,18 +128,55 @@ _Classes that hold the app's data and rules. They have no screens._
 
 ### ActiveReservationsTab.kt
 
-Displays the entrant's active reservations (US 01.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
+Displays the entrant's active reservations (US 01.06.01) and lets them cancel one (US 01.07.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (2 documented declarations)</summary>
 
 #### fun ActiveReservationsTab
 
 ```kotlin
-fun ActiveReservationsTab()
+fun ActiveReservationsTab(
+    entrantId: String = FirebaseSecurity.auth.currentUser?.uid ?: "",
+    loadReservations: (String, (List<Reservation>) -> Unit) -> Unit = { id,
+    onResult -> ReservationRepository.getForEntrant(id, onResult) },
+    loadCampsite: (String, (CampsiteModel) -> Unit) -> Unit = { id,
+    onResult -> CampsiteRepository.getById(id, onResult = onResult) },
+    cancel: (String, String, (Boolean) -> Unit) -> Unit = { id,
+    entrant,
+    onDone -> ReservationRepository.cancelReservation(id, entrant, onDone) }
+)
 ```
 
-Displays the entrant's active reservations (US 01.05.01).
+Displays the entrant's active reservations (US 01.06.01) and lets them cancel
+one (US 01.07.01).
+
+Outstanding issues: a card doesn't show the campsite's location and can't be
+opened for more details (US 01.06.01), and past stays aren't listed (US 01.06.02).
+
+
+**Parameters**
+
+- `entrantId`: the signed in entrant's id, or "" if nobody is signed in
+- `loadReservations`: loads the entrant's reservations; Firestore by default, replaced in tests
+- `loadCampsite`: loads one campsite; Firestore by default, replaced in tests
+- `cancel`: cancels a reservation (its id and the entrant's) and says whether it worked; Firestore by default, replaced in tests
+
+#### fun ActiveReservationCard
+
+```kotlin
+fun ActiveReservationCard(reservation: Reservation, campsiteName: String, onCancel: () -> Unit)
+```
+
+One active reservation: the campsite, dates, guests, cost and a Cancel button
+(US 01.06.01, 01.07.01).
+
+
+**Parameters**
+
+- `reservation`: the reservation to show
+- `campsiteName`: the campsite's name
+- `onCancel`: called when Cancel reservation is pressed
 
 </details>
 
@@ -350,6 +393,118 @@ The message for a check's answer.
 
 </details>
 
+### AdminProfile.kt
+
+Any account on the admin's list of profiles (US 03.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminProfile.kt))
+
+<details>
+<summary>Show details (4 documented declarations)</summary>
+
+#### data class AdminProfile
+
+```kotlin
+data class AdminProfile(
+    val uid: String,
+    val name: String,
+    val email: String,
+    val phone: String,
+    val role: String
+)
+```
+
+Any account on the admin's list of profiles (US 03.05.01).
+
+Outstanding issues: none known.
+
+
+**Properties**
+
+- `uid`: the account's id
+- `name`: the person's name, or ""
+- `email`: their email, or ""
+- `phone`: their phone number, or ""
+- `role`: "entrant", "owner" or "admin", or "" if it isn't set
+
+##### fun roleLabel
+
+```kotlin
+fun roleLabel(): String
+```
+
+The role to show, e.g. "Campsite owner".
+
+##### companion object Companion
+
+```kotlin
+companion object
+```
+
+Builds profiles from Firestore.
+
+##### fun fromMap
+
+```kotlin
+fun fromMap(uid: String, m: Map<String, Any>): AdminProfile
+```
+
+Builds a profile from a "Users" document. Missing values become "".
+
+
+**Parameters**
+
+- `uid`: the document's id
+- `m`: the document's data
+
+**Returns**
+
+- the profile
+
+</details>
+
+### AdminRemoval.kt
+
+Works out how lotteries change when an admin removes campsites (US 03.01.01, 03.07.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRemoval.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### object AdminRemoval
+
+```kotlin
+object AdminRemoval
+```
+
+Works out how lotteries change when an admin removes campsites (US 03.01.01,
+03.07.01). It has no Firestore code, so it is unit tested; AdminRepository saves
+what it says.
+
+Outstanding issues: none known.
+
+##### fun lotteryChanges
+
+```kotlin
+fun lotteryChanges(lottery: Lottery, removed: Set<String>, now: Long): Map<String, Any>
+```
+
+The fields to change on one lottery when campsites are removed.
+
+A lottery that is already drawn keeps its results. One that still has other
+campsites goes on with those. One with none left is closed: nobody is on its
+waitlist and it is never drawn.
+
+
+**Parameters**
+
+- `lottery`: the lottery
+- `removed`: ids of the campsites being removed
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- field name -> new value, or an empty map if nothing changes
+
+</details>
+
 ### AllCampsites.kt
 
 A list of every campsite in the app, used by `Admin`. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AllCampsites.kt))
@@ -534,6 +689,21 @@ fun BookCampsiteDialog(
 
 US 01.04.02 - Displays the booking details
 before the entrant confirms their reservation.
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `campsite`: the campsite being reserved
+- `reservation`: the reservation that is about to be saved
+- `nights`: how many nights are charged
+- `subtotal`: the price before tax
+- `gst`: the tax
+- `saving`: true while it is being saved; turns the buttons off
+- `error`: shown under the total, or "" for none
+- `onBook`: called when Book now is pressed
+- `onBack`: called when Back is pressed
 
 </details>
 
@@ -1061,7 +1231,7 @@ maps can't be drawn.
 Model for one campsite listing. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteModel.kt))
 
 <details>
-<summary>Show details (23 documented declarations)</summary>
+<summary>Show details (24 documented declarations)</summary>
 
 #### class CampsiteModel
 
@@ -1257,6 +1427,14 @@ fun getRules(): String
 Returns the campsite's custom rules if set by the owner,
 otherwise returns the app's default campsite rules.
 
+##### fun getFinalRules
+
+```kotlin
+fun getFinalRules(): String
+```
+
+Returns the rules the owner typed, or "" if they typed none. Used for saving and editing.
+
 ##### fun hasMapLocation
 
 ```kotlin
@@ -1294,6 +1472,15 @@ fun CampsiteSelectionDialog(
 US 01.04.02 - Allows a lottery winner to view
 all campsites and select one to check availability.
 
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `campsiteIds`: the lottery's campsites
+- `onSelect`: called with the chosen campsite's id
+- `onDismiss`: called when Back is pressed
+
 </details>
 
 ### CancellationConfirmationDialog.kt
@@ -1315,6 +1502,15 @@ fun CancellationConfirmationDialog(
 
 Confirms reservation cancellation (US 01.07.01).
 
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `campsiteName`: the reserved campsite's name
+- `onConfirm`: called when Cancel reservation is pressed
+- `onDismiss`: called when Keep reservation is pressed
+
 </details>
 
 ### DateAvailability.kt
@@ -1322,7 +1518,7 @@ Confirms reservation cancellation (US 01.07.01).
 Checks whether a selected date range is available. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/DateAvailability.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
 #### fun isDateRangeAvailable
 
@@ -1339,6 +1535,60 @@ US 01.04.01
 
 Cancelled and rejected reservations do not block dates.
 Start and end dates are inclusive.
+
+Only looks at reservations; isOfferedByOwner looks at the owner's dates.
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `startDate`: first day of the stay, as YYYY-MM-DD
+- `endDate`: last day of the stay, as YYYY-MM-DD
+- `reservations`: the campsite's reservations
+
+**Returns**
+
+- true if no reservation overlaps the stay; false if it ends before it starts
+
+#### fun isOfferedByOwner
+
+```kotlin
+fun isOfferedByOwner(startDate: String, endDate: String, ranges: List<Map<String, String>>): Boolean
+```
+
+Checks that the owner made the campsite available for every day of a stay (US 01.04.01).
+A campsite whose owner set no dates is available on any day.
+
+
+**Parameters**
+
+- `startDate`: first day of the stay, as YYYY-MM-DD
+- `endDate`: last day of the stay, as YYYY-MM-DD
+- `ranges`: the campsite's available dates, each with "start" and "end"
+
+**Returns**
+
+- true if every day is inside one of the ranges; false if the stay ends before it starts
+
+#### fun isBlockedBy
+
+```kotlin
+fun isBlockedBy(wanted: Reservation, others: List<Reservation>): Boolean
+```
+
+Says whether another reservation stops this one from being made (US 01.04.01).
+Used right before saving and again right after.
+
+
+**Parameters**
+
+- `wanted`: the reservation being made
+- `others`: reservations at the same campsite, or by the same entrant
+
+**Returns**
+
+- true if one that isn't called off overlaps it at the same campsite, or already uses the entrant's win in the same lottery
 
 </details>
 
@@ -1854,7 +2104,38 @@ for decimals, whatever the phone's language is.
 
 ### ImageAdmin.kt
 
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ImageAdmin.kt))
+One uploaded image on the admin's image list (US 03.03.01, 03.06.01), and where the link to it is saved. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ImageAdmin.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### data class ImageAdmin
+
+```kotlin
+data class ImageAdmin (
+    val documentId: String,
+    val imageURL:String,
+    val collection: String,
+    val field:String,
+    val label: String = ""
+)
+```
+
+One uploaded image on the admin's image list (US 03.03.01, 03.06.01), and where
+the link to it is saved.
+
+Outstanding issues: none known.
+
+
+**Properties**
+
+- `documentId`: the campsite's or profile's Firestore id
+- `imageURL`: the image's download link
+- `collection`: "campsites" or "Users"
+- `field`: the field that holds the link
+- `label`: what it belongs to, e.g. "Campsite: Site 56A"
+
+</details>
 
 ### LocationPickerDialog.kt
 
@@ -2480,6 +2761,8 @@ The owner can't read the entrant's messages yet; that is the owner's story.
 Supports campsite selection, date availability, offer decline,
 booking review and reservation confirmation.
 
+Outstanding issues: a winner who cancels can't reserve again for the same win.
+
 #### fun DeclineOfferConfirmationDialog
 
 ```kotlin
@@ -2757,6 +3040,8 @@ reservation, with a Send button (US 01.14.01).
 `entrantId` and `send` have defaults that use Firebase, so tests can pass a
 fake `send` and need no Firebase.
 
+Outstanding issues: Send stays on while a message is being sent.
+
 
 **Parameters**
 
@@ -2769,51 +3054,82 @@ fake `send` and need no Firebase.
 
 ### NotificationSendingServices.kt
 
-Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID of the lottery in question. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationSendingServices.kt))
+Sends an owner's notification to everyone on a lottery's waitlist (US 02.10.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationSendingServices.kt))
 
 <details>
-<summary>Show details (2 documented declarations)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
 #### fun notifyWaitlist
 
 ```kotlin
-fun notifyWaitlist(context: Context, lotteryId: String, title: String, message: String)
+fun notifyWaitlist(lottery: Lottery, title: String, message: String, onDone: (Int?) -> Unit)
 ```
 
-Uses Firebase key to notify all entrants on a waitlist, represented in Firebase as users
-subscribed to the WAITLIST_CAMPSITE_lotteryId topic, where lotteryId is the Document ID
-of the lottery in question. Creates a JSON file with notification content and uses OkHttp3
-to send it to Firebase via HTTP request.
+Sends an owner's notification to everyone on a lottery's waitlist (US 02.10.01).
 
-Created with the assistance of Google, Gemini:
-Prompt: "How do I send a topic notification with FCM API V1 in Kotlin?"
+Each entrant gets a notification saved in "notifications", which their phone pops
+up while the app is open (NotificationWatcher) and lists on their Notifications
+screen. An entrant who turned notifications off is skipped (US 01.10.01). One copy
+is saved in "notification_logs" with who sent it and when. It is all written in
+one batch, so it is either all sent or not at all, and no key file is needed.
+
+Outstanding issues: a phone with the app closed shows it the next time the app is
+opened. A waitlist of more than 499 entrants is too big for one batch.
 
 
 **Parameters**
 
-- `context`: 
-- `lotteryId`: 
-- `title`: 
-- `message`: 
+- `lottery`: the lottery
+- `title`: the notification's title
+- `message`: the notification's text
+- `onDone`: gets how many entrants it was sent to, or null if it failed
 
-#### fun saveNotification
+#### fun ownerNotificationError
 
 ```kotlin
-fun saveNotification(lotteryId: String, title: String, message: String)
+fun ownerNotificationError(title: String, message: String): String?
 ```
 
-Saves every sent notification to notification_logs collection on Firebase.
-
-Created with the assistance of Google, Gemini
-Prompt: "How can I save a sent notification to a Firebase log?"
+Checks what the owner typed.
 
 
 **Parameters**
 
-- `context`: 
-- `lotteryId`: 
-- `title`: 
-- `message`: 
+- `title`: the notification's title
+- `message`: the notification's text
+
+**Returns**
+
+- a message to show, or null if it can be sent
+
+#### fun ownerNotifications
+
+```kotlin
+fun ownerNotifications(
+    lottery: Lottery,
+    optedOut: Set<String>,
+    senderId: String,
+    title: String,
+    message: String,
+    now: Long
+): List<EntrantNotification>
+```
+
+Makes one notification for each entrant on the waitlist who hasn't opted out.
+
+
+**Parameters**
+
+- `lottery`: the lottery
+- `optedOut`: ids of entrants who turned notifications off
+- `senderId`: the owner's id
+- `title`: the notification's title
+- `message`: the notification's text
+- `now`: the current time in milliseconds
+
+**Returns**
+
+- the notifications to save
 
 </details>
 
@@ -2869,6 +3185,135 @@ Adds a campsite to this owner's list.
 **Parameters**
 
 - `newCampsite`: the campsite to add
+
+</details>
+
+### OwnerAccess.kt
+
+Signs campsite owners in and makes their accounts. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerAccess.kt))
+
+<details>
+<summary>Show details (7 documented declarations)</summary>
+
+#### object OwnerAccess
+
+```kotlin
+object OwnerAccess
+```
+
+Signs campsite owners in and makes their accounts. Checks what was typed first,
+because Firebase throws on blank text, and refuses accounts whose profile was removed.
+
+Used for US 02.01.01, and US 03.07.01 (a removed owner can't sign in again).
+
+Outstanding issues: this is checked on the phone only.
+
+##### val ROLE_OWNER
+
+```kotlin
+const val ROLE_OWNER
+```
+
+The role an owner's "Users" document has.
+
+##### fun loginError
+
+```kotlin
+fun loginError(email: String, password: String): String?
+```
+
+Checks what was typed on the login screen.
+
+
+**Parameters**
+
+- `email`: the email
+- `password`: the password
+
+**Returns**
+
+- a message to show, or null if it can be sent
+
+##### fun signUpError
+
+```kotlin
+fun signUpError(firstName: String, lastName: String, email: String, password: String): String?
+```
+
+Checks what was typed on the sign-up screen.
+
+
+**Parameters**
+
+- `firstName`: the first name
+- `lastName`: the last name
+- `email`: the email
+- `password`: the password; Firebase needs at least 6 characters
+
+**Returns**
+
+- a message for the first problem, or null if it can be sent
+
+##### fun profileError
+
+```kotlin
+fun profileError(hasProfile: Boolean): String?
+```
+
+Says whether an account may use the owner screens.
+
+Only accounts made with an email can get this far, because entrants sign in with
+their device. So the role isn't checked: an admin can be an owner too (US 03.11.01),
+and owner accounts made before Nov 2, 2026 were saved with role "entrant". An
+account with no profile was removed by an admin (US 03.07.01).
+
+
+**Parameters**
+
+- `hasProfile`: true if the account has a "Users" document
+
+**Returns**
+
+- a message to show, or null if it may
+
+##### fun signIn
+
+```kotlin
+fun signIn(email: String, password: String, onDone: (String?) -> Unit)
+```
+
+Signs an owner in. An account with no profile is signed out again.
+
+
+**Parameters**
+
+- `email`: the owner's email
+- `password`: the owner's password
+- `onDone`: gets null once they are in, or a message to show
+
+##### fun signUp
+
+```kotlin
+fun signUp(
+    firstName: String,
+    lastName: String,
+    email: String,
+    password: String,
+    onDone: (String?) -> Unit
+)
+```
+
+Makes an owner's account and profile. If the profile can't be saved, the
+account is removed again so the email can be reused.
+
+
+**Parameters**
+
+- `firstName`: the first name
+- `lastName`: the last name
+- `email`: the email
+- `password`: the password
+- `onDone`: gets null once both are made, or a message to show
 
 </details>
 
@@ -3083,7 +3528,7 @@ Checks the entrant's profile details before they are saved.
 
 What it checks:
 - The name is not empty.
-- The email looks like something@something.something, if it is filled in.
+- The email looks like something@something.something with one @, if it is filled in.
 - The phone number has 10 digits, if it is filled in.
 
 Email and phone are optional because a new device sign-in starts with them blank.
@@ -3124,8 +3569,10 @@ fun isValidEmail(email: String): Boolean
 
 Checks that an email looks right.
 
-It needs something before the @, and a dot with something on both sides
-after it, with no spaces. For example a@b.com works but a@b doesn't.
+It needs exactly one @ with something before it, and a dot with something
+on both sides after it, with no spaces. For example a@b.com works but a@b
+and a@@b.ca don't. The parts between dots can't be empty, so a@b..ca and
+a@.b.ca don't work either.
 
 
 **Parameters**
@@ -3234,6 +3681,44 @@ How much to shrink a picture, as a power of two.
 **Returns**
 
 - 1 for no change, 2 for half size, and so on
+
+</details>
+
+### RatingSection.kt
+
+The rating part of the entrant's campsite details (US 01.13.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/RatingSection.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun RatingSection
+
+```kotlin
+fun RatingSection(
+    campsiteId: String,
+    onRated: () -> Unit = {},
+    entrantId: String = FirebaseSecurity.auth.currentUser?.uid ?: "",
+    loadReservations: (String, (List<Reservation>) -> Unit) -> Unit = { id,
+    onResult -> ReservationRepository.getForEntrant(id, onResult) },
+    save: (String, Int, (Boolean) -> Unit) -> Unit = { id,
+    stars,
+    onDone -> RatingRepository.add(id, stars, onDone = onDone) }
+)
+```
+
+The rating part of the entrant's campsite details (US 01.13.01). It only shows
+for an entrant with a past stay at the campsite, and each stay is rated once.
+
+Outstanding issues: which stays were rated is remembered on this phone only.
+
+
+**Parameters**
+
+- `campsiteId`: id of the campsite being rated
+- `onRated`: called after a rating is saved, so the average can be loaded again
+- `entrantId`: id of the signed-in entrant; blank means nobody is signed in
+- `loadReservations`: loads the entrant's reservations; Firestore by default, replaced in tests
+- `save`: saves the stars and says whether it worked; Firestore by default, replaced in tests
 
 </details>
 
@@ -3425,6 +3910,15 @@ fun ReservationConfirmationDialog(
 ```
 
 Displays successful reservation details (US 01.05.01).
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `reservation`: the saved reservation
+- `campsiteName`: the reserved campsite's name
+- `onDismiss`: called when OK is pressed
 
 </details>
 
@@ -3778,7 +4272,17 @@ the list is overwritten.
 fun withoutRating(ratings: List<Double>, index: Int): List<Double>
 ```
 
-Returns the ratings without the one at `index`. A bad index changes nothing.
+Gives the ratings without one of them. A bad index changes nothing.
+
+
+**Parameters**
+
+- `ratings`: the campsite's ratings
+- `index`: which rating to leave out
+
+**Returns**
+
+- the other ratings, in the same order
 
 ##### fun getCampsites
 
@@ -3788,19 +4292,193 @@ fun getCampsites(onResult: (List<CampsiteModel>) -> Unit, onError: (String) -> U
 
 Loads every campsite using the admin database.
 
+
+**Parameters**
+
+- `onResult`: gets every campsite
+- `onError`: gets a message to show if loading failed
+
 ##### fun removeRating
 
 ```kotlin
 fun removeRating(campsite: CampsiteModel, index: Int, onDone: (Boolean) -> Unit)
 ```
 
-Saves the campsite's ratings list again without the rating at `index`.
+Saves the campsite's ratings list again without one rating.
+
+
+**Parameters**
+
+- `campsite`: the campsite whose rating is removed
+- `index`: which of its ratings to remove
+- `onDone`: gets true once it is saved, false if it failed
 
 </details>
 
 ### AdminRepository.kt
 
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRepository.kt))
+Loads and removes campsites, profiles and images for the admin screens, using the admin session (FirebaseSecurity.adminDB and adminStorage). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRepository.kt))
+
+<details>
+<summary>Show details (10 documented declarations)</summary>
+
+#### object AdminRepository
+
+```kotlin
+object AdminRepository
+```
+
+Loads and removes campsites, profiles and images for the admin screens, using
+the admin session (FirebaseSecurity.adminDB and adminStorage).
+
+Used for US 03.01.01 to 03.07.01.
+
+Outstanding issues: removing many things at once is limited to 500 changes, and
+a removed person's Firebase login isn't deleted (that needs a server).
+
+##### fun campsitedelete
+
+```kotlin
+fun campsitedelete(campsiteId: String, onDone: (Boolean) -> Unit)
+```
+
+Deletes one campsite, and closes its lotteries (US 03.01.01, see AdminRemoval).
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `onDone`: gets true once it is all saved, false if it failed
+
+##### fun deleteOwner
+
+```kotlin
+fun deleteOwner(uid: String, onDone: (Boolean) -> Unit)
+```
+
+Deletes a campsite owner with their campsites, and closes those campsites'
+lotteries (US 03.07.01).
+
+
+**Parameters**
+
+- `uid`: the owner's id
+- `onDone`: gets true once it is all saved, false if it failed
+
+##### fun retrieveAllProfiles
+
+```kotlin
+fun retrieveAllProfiles(onList: (List<AdminProfile>) -> Unit): ListenerRegistration
+```
+
+Follows every profile, whatever its role (US 03.05.01).
+
+
+**Parameters**
+
+- `onList`: gets every profile now, and again whenever one changes
+
+**Returns**
+
+- call remove() on it to stop following
+
+##### fun retrieveAllEntrants
+
+```kotlin
+fun retrieveAllEntrants(Output: (List<EntrantProfile>) -> Unit): ListenerRegistration
+```
+
+Follows the list of entrants (US 03.05.01). A loading error gives nothing.
+
+
+**Parameters**
+
+- `Output`: gets every entrant now, and again whenever one changes
+
+**Returns**
+
+- call remove() on it to stop following
+
+##### fun retrieveAllOwners
+
+```kotlin
+fun retrieveAllOwners(output: (List<Owner>) -> Unit): ListenerRegistration
+```
+
+Follows the list of campsite owners (US 03.05.01). A loading error gives nothing.
+
+
+**Parameters**
+
+- `output`: gets every owner now, and again whenever one changes
+
+**Returns**
+
+- call remove() on it to stop following
+
+##### fun deleteUser
+
+```kotlin
+fun deleteUser(uid: String, onDone: (Boolean) -> Unit)
+```
+
+Deletes an entrant's profile and takes them off every waitlist, in one batch (US 03.02.01).
+
+
+**Parameters**
+
+- `uid`: the entrant's id
+- `onDone`: gets true once it is all saved, false if it failed
+
+##### fun gettingAllImages
+
+```kotlin
+fun gettingAllImages(onResult: (List<ImageAdmin>) -> Unit, onError: (String) -> Unit)
+```
+
+Loads every profile picture and campsite image (US 03.06.01).
+
+
+**Parameters**
+
+- `onResult`: gets every image, profile pictures first
+- `onError`: gets a message to show if loading failed
+
+##### fun imageLabel
+
+```kotlin
+fun imageLabel(kind: String, name: String?, id: String): String
+```
+
+What an image belongs to, e.g. "Campsite: Site 56A" (US 03.06.01).
+
+
+**Parameters**
+
+- `kind`: "Campsite" or "Profile"
+- `name`: the campsite's or person's name, if there is one
+- `id`: its Firestore id, shown when there is no name
+
+**Returns**
+
+- the text for the image list
+
+##### fun ImageDelete
+
+```kotlin
+fun ImageDelete(image: ImageAdmin, onSuccess: ()->Unit, onError:(String)->Unit)
+```
+
+Deletes one image from Storage, then clears the link to it (US 03.03.01).
+
+
+**Parameters**
+
+- `image`: the image to delete
+- `onSuccess`: called once both are done
+- `onError`: gets a message to show if either failed
+
+</details>
 
 ### AdminReviewRepository.kt
 
@@ -3821,6 +4499,8 @@ It uses the admin database like the rest of the admin code. Reviews are
 saved by `ReviewRepository` (US 01.13.02), one document per review, so
 removing one review only deletes that one document.
 
+Outstanding issues: none known.
+
 ##### fun getAll
 
 ```kotlin
@@ -3829,13 +4509,25 @@ fun getAll(onResult: (List<Review>) -> Unit, onError: (String) -> Unit)
 
 Loads every review, newest first.
 
+
+**Parameters**
+
+- `onResult`: gets every review
+- `onError`: gets a message to show if loading failed
+
 ##### fun delete
 
 ```kotlin
 fun delete(reviewId: String, onDone: (Boolean) -> Unit)
 ```
 
-Deletes one review by its id.
+Deletes one review.
+
+
+**Parameters**
+
+- `reviewId`: the review's id
+- `onDone`: gets true once it is deleted, false if it failed
 
 </details>
 
@@ -3905,7 +4597,7 @@ Outstanding issues: N/A
 Saves and loads campsites in the Firestore "campsites" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteRepository.kt))
 
 <details>
-<summary>Show details (8 documented declarations)</summary>
+<summary>Show details (9 documented declarations)</summary>
 
 #### object CampsiteRepository
 
@@ -3914,14 +4606,14 @@ object CampsiteRepository
 ```
 
 Saves and loads campsites in the Firestore "campsites" collection.
-Uses the shared connection in FirebaseSecurity.
+Saving, moving the pin and getByOwner use the owner's login (ownerDb), so they
+work on a phone where no entrant has signed in. getAll and getById use the
+entrant's login unless the caller passes another one.
 
 Used for US 02.01.01 (register a campsite), US 02.03.01 (owner's campsites)
 and the entrant browse and search stories.
 
-Outstanding issues: no delete yet, and the only update is updateLocation; only save and getAll report
-failures, the other loads just print them; getById gives no answer if the
-id doesn't exist; not tested against the real database.
+Outstanding issues: not tested against the real database.
 
 ##### fun save
 
@@ -3937,10 +4629,32 @@ Saves one campsite. A campsite with no id gets a new one from Firestore.
 - `campsite`: the campsite to save
 - `onDone`: gets true once Firestore has saved it, or false if it failed. It is optional, so older calls like save(campsite) still work.
 
+##### fun fieldsToSave
+
+```kotlin
+fun fieldsToSave(campsite: CampsiteModel): Map<String, Any>
+```
+
+The fields to write: all of them for a new campsite, and everything but the
+ratings for one that is already saved.
+
+
+**Parameters**
+
+- `campsite`: the campsite to save
+
+**Returns**
+
+- field name -> value
+
 ##### fun getAll
 
 ```kotlin
-fun getAll(onFailure: (String) -> Unit = {}, onResult: (List<CampsiteModel>) -> Unit)
+fun getAll(
+    onFailure: (String) -> Unit = {},
+    db: FirebaseFirestore = FirebaseSecurity.db,
+    onResult: (List<CampsiteModel>) -> Unit
+)
 ```
 
 Loads every campsite. Firestore answers later, so we pass in what to do with the list.
@@ -3953,12 +4667,13 @@ written that way still mean onResult.
 **Parameters**
 
 - `onFailure`: gets Firestore's error message if loading fails; optional
+- `db`: the session to load with; the entrant's by default
 - `onResult`: gets every campsite; not called if loading fails
 
 ##### fun getByOwner
 
 ```kotlin
-fun getByOwner(ownerId: String, onResult: (List<CampsiteModel>) -> Unit)
+fun getByOwner(ownerId: String, onFailure: () -> Unit = {}, onResult: (List<CampsiteModel>) -> Unit)
 ```
 
 Loads only the campsites that belong to one owner (for "my campsites").
@@ -3967,12 +4682,18 @@ Loads only the campsites that belong to one owner (for "my campsites").
 **Parameters**
 
 - `ownerId`: the owner's user id
+- `onFailure`: called if loading fails; optional
 - `onResult`: gets that owner's campsites; not called if loading fails
 
 ##### fun getById
 
 ```kotlin
-fun getById(id: String, onResult: (CampsiteModel) -> Unit)
+fun getById(
+    id: String,
+    db: FirebaseFirestore = FirebaseSecurity.db,
+    onMissing: () -> Unit = {},
+    onResult: (CampsiteModel) -> Unit
+)
 ```
 
 Loads one campsite by its id.
@@ -3981,7 +4702,9 @@ Loads one campsite by its id.
 **Parameters**
 
 - `id`: the campsite's Firestore document id
-- `onResult`: gets the campsite; not called if it doesn't exist or loading fails
+- `db`: the session to load with; the entrant's by default
+- `onMissing`: called if it doesn't exist or loading fails; optional
+- `onResult`: gets the campsite
 
 ##### fun updateLocation
 
@@ -4070,9 +4793,7 @@ was shown his code and helped him modify it. Prompt: "help me with my sigIn,
 create anonymous account and ensure profile functions with the code I have
 already written for them"
 
-Outstanding issues: if the signed-in account's profile exists but its role
-is not "entrant", neither onSuccess nor onFailure is called, so the screen
-keeps showing "Loading...".
+Outstanding issues: none known.
 
 ##### fun signIn
 
@@ -4212,13 +4933,13 @@ What a lottery document looks like:
 
 How two people at once are handled:
 - Join and leave use arrayUnion / arrayRemove, so nobody overwrites anyone else.
-- Joining a lottery with a waiting list limit uses a transaction, so the limit holds.
+- Joining uses a transaction, so nobody joins a closed lottery and a limit holds.
 - The draw uses a transaction too, so two phones can't both draw the same lottery.
 - The draw also writes a "won" or "notSelected" notification for every entrant (LotteryResultNotification).
 
 Which login is used:
-- Entrant side (save, join, leave, getById, removeFromAllWaitingLists) uses FirebaseSecurity.db.
-- Owner side (getLotteriesForCampsite, updateCampsites, drawIfDue, getEntrantNames) uses ownerDb.
+- Entrant side (join, leave, getById, removeFromAllWaitingLists) uses FirebaseSecurity.db.
+- Owner side (save, getLotteriesForCampsite, updateCampsites, drawIfDue, getEntrantNames) uses ownerDb.
 
 Used for US 01.01.06, 01.02.01, 01.02.02, 01.08.01 (entrant side) and
 US 02.04.01, 02.04.02, 02.04.04, 02.04.07, 02.05.01, 02.09.01 (owner side).
@@ -4243,7 +4964,7 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 fun save(lottery: Lottery, onDone: (Boolean) -> Unit = {})
 ```
 
-Saves a lottery (US 02.04.01). If it has no id, Firestore makes a new one.
+Saves a lottery as the owner (US 02.04.01). If it has no id, Firestore makes a new one.
 
 
 **Parameters**
@@ -4275,18 +4996,16 @@ fun joinWaitingList(lotteryId: String, entrantId: String, onDone: (Boolean) -> U
 
 Adds the entrant to the waiting list in Firestore (US 01.02.01).
 
-- No waiting list limit: a plain arrayUnion. This also works offline (sent when the phone reconnects).
-- With a limit (US 02.04.07): a transaction, so the limit holds even if two people press Join at once. This needs a connection.
-
-The phone's saved copy of the lottery tells which kind it is. With no saved
-copy, the transaction is used to be safe.
+It runs in a transaction that reads the lottery again, so nobody can join after
+it closes or is drawn, and a limit (US 02.04.07) holds even if two people press
+Join at once. It needs a connection.
 
 
 **Parameters**
 
 - `lotteryId`: the lottery's id
 - `entrantId`: the entrant's id
-- `onDone`: gets true if they joined, false if it failed or they can't join (closed, already joined, or the list is full)
+- `onDone`: gets true if they joined, false if it failed or they can't join (closed, drawn, already joined, or the list is full)
 
 ##### fun leaveWaitingList
 
@@ -4390,7 +5109,7 @@ the same transaction.
 fun drawDueForOwner(
     ownerId: String,
     loadCampsites: (String, (List<CampsiteModel>) -> Unit) -> Unit = { id,
-    onResult -> CampsiteRepository.getByOwner(id, onResult) },
+    onResult -> CampsiteRepository.getByOwner(id, onResult = onResult) },
     loadLotteries: (String, (List<Lottery>) -> Unit) -> Unit = { id,
     onResult -> getLotteriesForCampsite(id, onResult) },
     draw: (String) -> Unit = { id -> drawIfDue(id) {} }
@@ -4709,6 +5428,15 @@ fun toMap(m: OwnerMessage): Map<String, Any>
 
 Turns a message into name -> value pairs. The id is the document's name, so it is left out.
 
+
+**Parameters**
+
+- `m`: the message
+
+**Returns**
+
+- the message's fields as a map
+
 ##### fun fromMap
 
 ```kotlin
@@ -4716,6 +5444,83 @@ fun fromMap(id: String, m: Map<String, Any>): OwnerMessage
 ```
 
 Builds a message back from a Firestore document's data. Missing values become blanks or zero.
+
+
+**Parameters**
+
+- `id`: the Firestore document's name
+- `m`: the document's data
+
+**Returns**
+
+- the message
+
+</details>
+
+### RatingRepository.kt
+
+Lets an entrant rate a campsite they stayed at (US 01.13.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/RatingRepository.kt))
+
+<details>
+<summary>Show details (3 documented declarations)</summary>
+
+#### object RatingRepository
+
+```kotlin
+object RatingRepository
+```
+
+Lets an entrant rate a campsite they stayed at (US 01.13.01). Ratings are kept
+as a list of numbers on the campsite, which its average is worked out from.
+
+Outstanding issues: ratings don't record who gave them, so only this phone
+remembers that a stay was already rated (see RatingSection).
+
+##### fun stayToRate
+
+```kotlin
+fun stayToRate(
+    reservations: List<Reservation>,
+    campsiteId: String,
+    today: String,
+    alreadyRated: Set<String>
+): Reservation?
+```
+
+Finds a stay the entrant may rate: at this campsite, over, and not called off.
+
+
+**Parameters**
+
+- `reservations`: the entrant's reservations
+- `campsiteId`: the campsite's id
+- `today`: today's date as YYYY-MM-DD
+- `alreadyRated`: ids of reservations that were rated before
+
+**Returns**
+
+- the latest such reservation, or null if there is none
+
+##### fun add
+
+```kotlin
+fun add(
+    campsiteId: String,
+    stars: Int,
+    db: FirebaseFirestore = FirebaseSecurity.db,
+    onDone: (Boolean) -> Unit
+)
+```
+
+Adds a rating in a transaction, so two at once are both kept.
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `stars`: from 1 to 5
+- `db`: the session to save with; the entrant's by default
+- `onDone`: gets true once it is saved, false if it failed or stars is out of range
 
 </details>
 
@@ -4740,7 +5545,8 @@ Uses the entrant's login (FirebaseSecurity.db).
 The owner loads the reservations for their campsites with getForCampsites
 (US 02.06.01, 02.07.01, 02.07.02, 02.07.03).
 
-Outstanding issues: no cancel or delete yet (US 01.07.01).
+Outstanding issues: if the phone loses its connection between saving a
+reservation and checking it again, an overlapping one could stay.
 
 ##### fun declineOffer
 
@@ -4769,19 +5575,28 @@ fun cancelReservation(reservationId: String, entrantId: String, onDone: (Boolean
 Cancels an entrant's active reservation (US 01.07.01).
 Only the signed-in entrant can cancel their own reservation.
 
+
+**Parameters**
+
+- `reservationId`: the reservation's id
+- `entrantId`: the signed in entrant's id
+- `onDone`: gets true once it is cancelled, false if it failed or isn't allowed
+
 ##### fun save
 
 ```kotlin
 fun save(reservation: Reservation, onDone: (Reservation?) -> Unit)
 ```
 
-Saves a new reservation.
+Saves a new reservation. The dates are checked on the server before and after
+saving, so two winners can't keep the same dates, and a win is used only once.
+If two save at the same moment, at least one of them is removed again.
 
 
 **Parameters**
 
 - `reservation`: the reservation to save
-- `onDone`: gets the saved reservation (with its id), or null if saving failed
+- `onDone`: gets the saved reservation (with its id), or null if it is blocked or saving failed
 
 ##### fun getForEntrant
 
@@ -4836,6 +5651,12 @@ fun getForCampsite(campsiteId: String, onResult: (List<Reservation>?) -> Unit)
 Loads reservations for a campsite so entrants can
 see which dates are already booked (US 01.04.01).
 
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `onResult`: gets its reservations that aren't called off, or null if loading failed
+
 ##### fun listenForCampsiteReservations
 
 ```kotlin
@@ -4857,6 +5678,16 @@ Returns null if Firestore cannot load availability.
 
  OpenAI. (2026). ChatGPT [Large language model].
  https://chatgpt.com/
+
+
+**Parameters**
+
+- `campsiteId`: the campsite's id
+- `onResult`: gets its reservations that aren't called off now and after every change, or null if loading failed
+
+**Returns**
+
+- call remove() on it to stop listening; null if campsiteId is blank
 
 ##### fun getForCampsites
 
@@ -5154,6 +5985,35 @@ A lottery's status for the admin's list.
 
 </details>
 
+### AdminProfilesScreen.kt
+
+Admin screen that lists every profile with its role; pressing one opens its details (US 03.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminProfilesScreen.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun AdminProfilesScreen
+
+```kotlin
+fun AdminProfilesScreen(
+    toback: () -> Unit,
+    listen: ((List<AdminProfile>) -> Unit) -> (() -> Unit) = { onList -> val listener = AdminRepository.retrieveAllProfiles(onList); { listener.remove() } }
+)
+```
+
+Admin screen that lists every profile with its role; pressing one opens its
+details (US 03.05.01). Removing is on the entrant and owner lists.
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `toback`: called to return to the admin home
+- `listen`: follows the list and gives back what stops it; Firestore by default, replaced in tests
+
+</details>
+
 ### AdminRatingsScreen.kt
 
 Admin screen that shows the ratings of every campsite and lets the admin remove one rating (US 03.09.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/AdminRatingsScreen.kt))
@@ -5171,6 +6031,8 @@ Admin screen that shows the ratings of every campsite and lets the admin
 remove one rating (US 03.09.01). Loads from `AdminRatingRepository`; the
 drawing is in `AdminRatingsList`.
 
+Outstanding issues: removing a rating doesn't ask first.
+
 
 **Parameters**
 
@@ -5187,6 +6049,13 @@ fun AdminRatingsList(
 ```
 
 Only draws the campsites that have ratings, so tests can use fake data.
+
+
+**Parameters**
+
+- `campsites`: every campsite; ones with no ratings are left out
+- `message`: shown above the list, or "" for none
+- `onRemove`: called with the campsite and which of its ratings to remove
 
 </details>
 
@@ -5206,6 +6075,9 @@ fun AdminReviewsScreen(toback: () -> Unit = {})
 Admin screen that lists every review and lets the admin remove one (US 03.10.01).
 Loads from `AdminReviewRepository`; the drawing is in `AdminReviewsList`.
 
+Outstanding issues: removing a review doesn't ask first, and a review doesn't
+show its campsite or who wrote it.
+
 
 **Parameters**
 
@@ -5218,6 +6090,13 @@ fun AdminReviewsList(reviews: List<Review>, message: String, onRemove: (Review) 
 ```
 
 Only draws the reviews, so tests can use fake data.
+
+
+**Parameters**
+
+- `reviews`: the reviews, in the order to show them
+- `message`: shown above the list, or "" for none
+- `onRemove`: called with the review to remove
 
 </details>
 
@@ -5386,7 +6265,13 @@ Displays campsite listings with search and filtering. ([source](https://github.c
 #### fun BrowseCampsitesScreenUI
 
 ```kotlin
-fun BrowseCampsitesScreenUI(onBackClick: () -> Unit = {}, onFilterClick: () -> Unit = {})
+fun BrowseCampsitesScreenUI(
+    onBackClick: () -> Unit = {},
+    onFilterClick: () -> Unit = {},
+    loadCampsites: ((String) -> Unit, (List<CampsiteModel>) -> Unit) -> Unit = { onFailure,
+    onResult -> CampsiteRepository.getAll(onFailure = onFailure, onResult = onResult) },
+    loadLottery: (String, (Lottery?) -> Unit) -> Unit = LotteryRepository::getActiveLottery
+)
 ```
 
 Displays campsite listings with search and filtering.
@@ -5410,6 +6295,8 @@ but is not handled on the list itself.
 
 - `onBackClick`: Returns to Entrant Home.
 - `onFilterClick`: Optional callback when filters are opened.
+- `loadCampsites`: loads every campsite, or gives an error; Firestore by default, replaced in tests
+- `loadLottery`: loads a campsite's open lottery, or null; Firestore by default, replaced in tests
 
 </details>
 
@@ -5423,7 +6310,12 @@ One campsite on the admin's campsite list, with a delete button that asks first.
 #### fun CampsiteCardUI
 
 ```kotlin
-fun CampsiteCardUI (currentcampsite: CampsiteModel, onDelete: ()-> Unit)
+fun CampsiteCardUI (
+    currentcampsite: CampsiteModel,
+    ownerName: String = "",
+    onClick: () -> Unit = {},
+    onDelete: ()-> Unit
+)
 ```
 
 One campsite on the admin's campsite list, with a delete button that asks first.
@@ -5434,6 +6326,8 @@ Outstanding issues: none known.
 **Parameters**
 
 - `currentcampsite`: the campsite to show
+- `ownerName`: the owner's name, or "" to show none
+- `onClick`: called when the card is pressed, to open its details
 - `onDelete`: called once the admin confirms
 
 </details>
@@ -5575,17 +6469,25 @@ The admin's list of every campsite, where one can be deleted. ([source](https://
 #### fun CampsiteListUI
 
 ```kotlin
-fun CampsiteListUI (toback: ()->Unit)
+fun CampsiteListUI (
+    toback: ()->Unit,
+    load: ((List<CampsiteModel>) -> Unit) -> Unit = { CampsiteRepository.getAll(db = FirebaseSecurity.adminDB, onResult = it) },
+    delete: (String, (Boolean) -> Unit) -> Unit = AdminRepository::campsitedelete,
+    loadNames: ((Map<String, String>) -> Unit) -> Unit = NotificationRepository::loadNamesForAdmin
+)
 ```
 
 The admin's list of every campsite, where one can be deleted.
 
-Outstanding issues: a failed delete shows no message.
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `toback`: called to return to the admin home
+- `load`: loads every campsite; Firestore by default, replaced in tests
+- `delete`: deletes a campsite by id and says whether it worked; Firestore by default, replaced in tests
+- `loadNames`: loads user id -> name, to show owners; Firestore by default, replaced in tests
 
 </details>
 
@@ -6205,7 +7107,7 @@ AuthGate).
 Displays the entrant home screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantHomeScreenUI.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (4 documented declarations)</summary>
 
 #### fun EntrantHomeScreenUI
 
@@ -6239,6 +7141,43 @@ Outstanding issues: none known.
 - `onExit`: called when SIGNOUT is pressed
 - `onBrowseClick`: called when the Browse Campsites card is pressed
 - `adminActing`: true when an admin uses this screen with their admin account (US 03.11.01): Delete Profile is hidden, because it would delete the admin account, and Signout becomes Back to Admin
+
+#### fun profileImageEntrant
+
+```kotlin
+fun profileImageEntrant(uid:String)
+```
+
+The entrant's profile picture, with buttons to add, change or remove it
+(US 01.08.02). Pictures are kept in Storage and the link is saved in "Users".
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `uid`: the signed in entrant's id
+
+#### fun ProfileImage
+
+```kotlin
+fun ProfileImage(URL:String)
+```
+
+A profile picture loaded from its link.
+
+
+**Parameters**
+
+- `URL`: the picture's download link
+
+#### fun defaultIcon
+
+```kotlin
+fun defaultIcon()
+```
+
+The icon shown when an entrant has no profile picture.
 
 </details>
 
@@ -6344,19 +7283,24 @@ The admin's list of every uploaded campsite and profile image, where one can be 
 #### fun ImagesListUI
 
 ```kotlin
-fun ImagesListUI (toback: ()->Unit)
+fun ImagesListUI (
+    toback: ()->Unit,
+    load: ((List<ImageAdmin>) -> Unit, (String) -> Unit) -> Unit = AdminRepository::gettingAllImages,
+    delete: (ImageAdmin, () -> Unit, (String) -> Unit) -> Unit = AdminRepository::ImageDelete
+)
 ```
 
 The admin's list of every uploaded campsite and profile image, where one can
 be deleted.
 
-Outstanding issues: deleting doesn't ask first, an image doesn't say what it
-belongs to, and a loading error isn't shown.
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `toback`: called to return to the admin home
+- `load`: loads every image, or gives an error; Firestore by default, replaced in tests
+- `delete`: deletes one image; Storage and Firestore by default, replaced in tests
 
 </details>
 
@@ -6370,12 +7314,16 @@ The campsite owner login screen: the CamperMax logo, then a white panel with ema
 #### fun LoginScreenUI
 
 ```kotlin
-fun LoginScreenUI (onLoginSuccess: () -> Unit = {}, onBackClick: () -> Unit = {})
+fun LoginScreenUI (
+    onLoginSuccess: () -> Unit = {},
+    onBackClick: () -> Unit = {},
+    signIn: (String, String, (String?) -> Unit) -> Unit = OwnerAccess::signIn
+)
 ```
 
 The campsite owner login screen: the CamperMax logo, then a white panel with
 email and password, SIGN IN and Create Account, on the app's green (the same
-look as Browse Campsites). Signs in through FirebaseSecurity.ownerAuth.
+look as Browse Campsites). Signs in through OwnerAccess.
 
 **AI assistance (Varun Talwar):**
 - The title text style was made with OpenAI ChatGPT on 2026-10-21.
@@ -6396,7 +7344,8 @@ sign-up screen) as a separate activity instead of going through AuthGate.
 **Parameters**
 
 - `onLoginSuccess`: called after the owner signs in successfully
-- `onBackClick`: called when the back arrow (or the phone's back button) is pressed, to return to the welcome screen
+- `onBackClick`: called when the back arrow (or the phone's back button)
+- `signIn`: signs in and gives null or a message; OwnerAccess.signIn by default, replaced in tests is pressed, to return to the welcome screen
 
 </details>
 
@@ -6450,6 +7399,7 @@ Does not talk to Firestore, so it can be tested on its own.
 - `registrationStarted`: true once registration has opened; Remove is turned off then
 - `message`: what to show under the list ("Saving...", errors)
 - `onRemove`: called with the campsite's id when the owner presses Remove
+- `otherOwnerIds`: ids of campsites that belong to another owner (US 02.04.08); they can't be removed
 
 </details>
 
@@ -6549,9 +7499,11 @@ Does not talk to Firestore, so it can be tested on its own.
 
 **Parameters**
 
+- `lottery`: the lottery being shown
 - `waitlistNames`: names of everyone who joined the waitlist
 - `winnerNames`: names of the entrants the draw picked
 - `isDrawn`: true once the draw has happened
+- `winnerStatuses`: each winner's offer status, in the same order as winnerNames (US 01.04.03)
 
 </details>
 
@@ -6560,7 +7512,7 @@ Does not talk to Firestore, so it can be tested on its own.
 The lottery part of the entrant's campsite details screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryUI.kt))
 
 <details>
-<summary>Show details (2 documented declarations)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
 #### fun LotterySection
 
@@ -6623,6 +7575,14 @@ if they have. It has no Firestore code, so it is tested on its own (LotteryButto
 - `onJoin`: called when Join is pressed
 - `onLeave`: called when Leave is pressed
 - `lotteryName`: the owner's name for the lottery, or "" to show none (US 02.04.06)
+
+#### fun LotteryButtonPreview
+
+```kotlin
+fun LotteryButtonPreview()
+```
+
+Android Studio preview of an open lottery the entrant hasn't joined.
 
 </details>
 
@@ -6703,8 +7663,9 @@ The Lottery tab (LotteryResultsTab) shows the entrant's draw results, and
 lets a winner reserve dates inside the booking period (US 02.05.01,
 US 02.04.04).
 
-Outstanding issues: the Reservations tab (US 01.06.01, 01.06.02, 01.07.01)
-is not done yet, it just shows a message for now.
+The Reservations tab (ActiveReservationsTab) shows the active reservations.
+
+Outstanding issues: past reservations aren't shown yet (US 01.06.02).
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -6794,7 +7755,8 @@ The booking period as text, e.g. "2026-11-10 to 2026-11-24", or
 fun reservedText(reservation: Reservation): String
 ```
 
-Text for a winner's reservation, e.g. "Reserved: 2026-11-10 to 2026-11-12".
+Text for a winner's reservation, e.g. "Reserved: 2026-11-10 to 2026-11-12",
+or that it was cancelled or rejected.
 
 
 **Parameters**
@@ -7070,7 +8032,34 @@ cards still open the right screens.
 
 ### OwnerNotifyEntrantsScreen.kt
 
-_No KDoc yet._ ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotifyEntrantsScreen.kt))
+Screen where the owner writes a notification to everyone on a lottery's waitlist (US 02.10.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotifyEntrantsScreen.kt))
+
+<details>
+<summary>Show details (1 documented declaration)</summary>
+
+#### fun OwnerNotifyEntrantsScreen
+
+```kotlin
+fun OwnerNotifyEntrantsScreen(
+    onBackClick: () -> (Unit),
+    lottery: Lottery,
+    send: (Lottery, String, String, (Int?) -> Unit) -> Unit = ::notifyWaitlist
+)
+```
+
+Screen where the owner writes a notification to everyone on a lottery's
+waitlist (US 02.10.01). notifyWaitlist sends it.
+
+Outstanding issues: none known.
+
+
+**Parameters**
+
+- `onBackClick`: called when the back arrow is pressed
+- `lottery`: the lottery whose waitlist gets the message
+- `send`: sends it and gives how many entrants got it, or null if it failed; replaced in tests
+
+</details>
 
 ### OwnerProfileListUI.kt
 
@@ -7082,18 +8071,23 @@ The admin's list of campsite owners, where one can be deleted. ([source](https:/
 #### fun OwnerProfileListUI
 
 ```kotlin
-fun OwnerProfileListUI(toback:()->Unit)
+fun OwnerProfileListUI(
+    toback:()->Unit,
+    listen: ((List<Owner>) -> Unit) -> (() -> Unit) = { onList -> val listener = AdminRepository.retrieveAllOwners(onList); { listener.remove() } },
+    delete: (String, (Boolean) -> Unit) -> Unit = AdminRepository::deleteOwner
+)
 ```
 
 The admin's list of campsite owners, where one can be deleted.
 
-Outstanding issues: a failed delete still says it worked, because
-AdminRepository.deleteUser reports success on failure.
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `toback`: called to return to the admin home
+- `listen`: follows the list and gives back what stops it; Firestore by default, replaced in tests
+- `delete`: deletes a profile by id and says whether it worked; Firestore by default, replaced in tests
 
 </details>
 
@@ -7247,7 +8241,7 @@ tested on its own (OwnerReservationsScreenTest).
 - `loading`: true until Firestore has answered
 - `onBackClick`: called when the back arrow is pressed
 - `today`: today's date as YYYY-MM-DD; tests pass a fixed date
-- `onReject`: called with the reservation, entrant and campsite ids when Reject is pressed
+- `onReject`: called with the reservation, entrant and campsite ids once the owner confirms
 - `message`: an error to show under the tabs, or "" for none
 
 #### fun loadOwnerReservations
@@ -7372,18 +8366,23 @@ The admin's list of entrants, where one can be deleted. ([source](https://github
 #### fun ProfilesListUI
 
 ```kotlin
-fun ProfilesListUI(toback:()->Unit)
+fun ProfilesListUI(
+    toback:()->Unit,
+    listen: ((List<EntrantProfile>) -> Unit) -> (() -> Unit) = { onList -> val listener = AdminRepository.retrieveAllEntrants(onList); { listener.remove() } },
+    delete: (String, (Boolean) -> Unit) -> Unit = AdminRepository::deleteUser
+)
 ```
 
 The admin's list of entrants, where one can be deleted.
 
-Outstanding issues: a failed delete still says it worked, because
-AdminRepository.deleteUser reports success on failure.
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `toback`: called to return to the admin home
+- `listen`: follows the list and gives back what stops it; Firestore by default, replaced in tests
+- `delete`: deletes a profile by id and says whether it worked; Firestore by default, replaced in tests
 
 </details>
 
@@ -7401,7 +8400,8 @@ fun RegisterCampsiteScreen(
     ownerId: String = "",
     onBackClick: (() -> Unit)? = null,
     existing: CampsiteModel? = null,
-    onSaved: (CampsiteModel) -> Unit = {}
+    onSaved: (CampsiteModel) -> Unit = {},
+    save: (CampsiteModel, (Boolean) -> Unit) -> Unit = CampsiteRepository::save
 )
 ```
 
@@ -7443,6 +8443,7 @@ and the boxes start filled in with its details, the title says
 - `onBackClick`: called when the back arrow is pressed; null shows no arrow
 - `existing`: the campsite to edit, or null to register a new one
 - `onSaved`: called with the saved campsite after an edit is saved
+- `save`: saves a campsite and says whether it worked; Firestore by default, replaced in tests
 
 </details>
 
@@ -7456,15 +8457,20 @@ Registered Campsites screen for the campsite owner (US 02.03.01). ([source](http
 #### fun RegisteredCampsitesScreen
 
 ```kotlin
-fun RegisteredCampsitesScreen(ownerId: String = "", onCampsiteClick: (CampsiteModel) -> Unit = {})
+fun RegisteredCampsitesScreen(
+    ownerId: String = "",
+    onCampsiteClick: (CampsiteModel) -> Unit = {},
+    loadCampsites: (String, () -> Unit, (List<CampsiteModel>) -> Unit) -> Unit = { id,
+    onFailure,
+    onResult -> CampsiteRepository.getByOwner(id, onFailure, onResult) }
+)
 ```
 
 Registered Campsites screen for the campsite owner (US 02.03.01).
 Loads the owner's campsites from Firestore with CampsiteRepository and
 shows them with RegisteredCampsitesList.
 
-Outstanding issues: there is no loading message, so the screen looks empty
-until Firestore answers. The + button from the mockup is not built yet.
+Outstanding issues: the + button from the mockup is not built yet.
 The ownerId has to be passed in by the screen that opens this one.
 
 
@@ -7472,6 +8478,7 @@ The ownerId has to be passed in by the screen that opens this one.
 
 - `ownerId`: user id of the signed in campsite owner
 - `onCampsiteClick`: called with the campsite the owner taps; the screen that shows this list decides what opens (OwnerScreens opens its details)
+- `loadCampsites`: loads the owner's campsites, or says it failed; Firestore by default, replaced in tests
 
 #### fun RegisteredCampsitesList
 
@@ -7651,6 +8658,15 @@ fun hasCameraPermission(context: Context): Boolean
 
 Says whether the app may use the camera.
 
+
+**Parameters**
+
+- `context`: the screen that wants to scan
+
+**Returns**
+
+- true if the entrant has allowed it
+
 #### fun scanWithCamera
 
 ```kotlin
@@ -7691,12 +8707,16 @@ The campsite owner sign-up screen: the CamperMax logo, then a white panel with f
 #### fun SignUpScreen
 
 ```kotlin
-fun SignUpScreen (onSignUpSuccess: () -> Unit = {}, onBackClick: (() -> Unit)? = null)
+fun SignUpScreen (
+    onSignUpSuccess: () -> Unit = {},
+    onBackClick: (() -> Unit)? = null,
+    signUp: (String, String, String, String, (String?) -> Unit) -> Unit = OwnerAccess::signUp
+)
 ```
 
 The campsite owner sign-up screen: the CamperMax logo, then a white panel
 with first name, last name, email and password, on the app's green (the
-same look as Browse Campsites). Creates the owner's account through FirebaseSecurity.ownerAuth
+same look as Browse Campsites). Creates the owner's account through OwnerAccess
 and saves an Owner profile (role "owner") in the Firestore "Users"
 collection.
 
@@ -7711,20 +8731,20 @@ collection.
   creating a user and aslo how to add listeners"
 ```
 
-Outstanding issues: the boxes are not checked before sending (e.g. blank
-names), and if saving the profile to Firestore fails no message is shown.
+Outstanding issues: none known.
 
 
 **Parameters**
 
 - `onSignUpSuccess`: called once the account and profile are saved
 - `onBackClick`: called when the back arrow is pressed; null shows no arrow
+- `signUp`: makes the account and gives null or a message; OwnerAccess.signUp by default, replaced in tests
 
 </details>
 
 ### WelcomeScreen.kt
 
-The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant or as a Campsite Owner. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/WelcomeScreen.kt))
+The first screen of the app: the CamperMax logo, then a choice to continue as an Entrant, a Campsite Owner or an Admin. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/WelcomeScreen.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -7736,7 +8756,7 @@ fun WelcomeScreen(onEntrantClick: () -> Unit, onOwnerClick: () -> Unit, onAdminC
 ```
 
 The first screen of the app: the CamperMax logo, then a choice to continue
-as an Entrant or as a Campsite Owner. AuthGate decides what each button does.
+as an Entrant, a Campsite Owner or an Admin. AuthGate decides what each button does.
 
 **AI assistance (Varun Talwar):** OpenAI ChatGPT was used for the button click
 handling on 2026-10-24. Prompt: "how can improve my code to have click"
@@ -7748,6 +8768,7 @@ Outstanding issues: none known.
 
 - `onEntrantClick`: called when Entrant is pressed (signs in with the device)
 - `onOwnerClick`: called when Campsite Owner is pressed (opens the owner login)
+- `onAdminClick`: called when Admin is pressed (opens the admin login)
 
 </details>
 
@@ -7864,6 +8885,8 @@ val Typography
 
 The app's text styles, used by Project_halfwayTheme. Only bodyLarge is
 changed; every other style is the Material 3 default (Android Studio template).
+
+Outstanding issues: none known.
 
 </details>
 
