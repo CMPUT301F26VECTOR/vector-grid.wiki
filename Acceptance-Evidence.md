@@ -2,7 +2,7 @@
 
 Updated November 30, 2026.
 
-From `main` at `d918f5a`. Pass (test): a passing test whose name matches the criterion. Met (code): found by reading the code; no test covers all of it. Met (note): met in the way the note in the Notes section explains. Not checked: neither settles it. This table does not record checks in the running app. Test files marked * use live Firebase and were left out of the test runs.
+From `main` at `d918f5a`. Pass (test): a passing test whose name matches the criterion. Met (code): found by reading the code; no test covers all of it. Met (note): met in the way the note in the Notes section explains. Checked in the app: confirmed by the team. Test files marked * use live Firebase and were left out of the test runs.
 
 Last full run, on `d918f5a`: all 370 unit tests and all 265 UI tests passed. AdminAccessScreenTest.anAccountThatIsNotAnAdminIsRefused passed, but failed at times in earlier runs.
 
@@ -12,9 +12,9 @@ Last full run, on `d918f5a`: all 370 unit tests and all 265 UI tests passed. Adm
 |---|---|
 | Pass (test) | 141 |
 | Met (code) | 40 |
-| Met (note) | 3 |
+| Met (note) | 2 |
+| Checked in the app | 1 |
 | Not met | 0 |
-| Not checked | 0 |
 | **Total** | **184** |
 
 US 01.08.02, 01.13.02, 01.14.01, 02.04.08, 03.09.01 and 03.10.01 have no checklist in their issues, so they have no rows.
@@ -130,9 +130,9 @@ Issue [#9](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/9) (closed). 
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant receives a notification when they are drawn as a winner. | unticked | Pass (test) | HalfwayFixesTest.forDraw_notifiesEveryWinnerAndNonWinner |
-| 2 | The notification names the campsite. | unticked | Pass (test) | NotificationsUITest.winNotification_showsTitleCampsiteAndText (the Notifications screen; the phone pop-up does not name it) |
-| 3 | Tapping the notification opens the lottery offer. | unticked | Pass (test) | LotteryOfferScreenTest.aWinsPopUpOpensItsOffer, aWinsCardOpensItsOffer, theLotteryTabOpensFirst; LotteryOfferTest.theTappedOfferIsFirst |
+| 1 | Entrant receives a notification when they are drawn as a winner. | ticked | Pass (test) | HalfwayFixesTest.forDraw_notifiesEveryWinnerAndNonWinner |
+| 2 | The notification names the campsite. | ticked | Pass (test) | NotificationsUITest.winNotification_showsTitleCampsiteAndText (the Notifications screen; the phone pop-up does not name it) |
+| 3 | Tapping the notification opens the lottery offer. | ticked | Pass (test) | LotteryOfferScreenTest.aWinsPopUpOpensItsOffer, aWinsCardOpensItsOffer, theLotteryTabOpensFirst; LotteryOfferTest.theTappedOfferIsFirst |
 
 ## US 01.03.02
 As an entrant, I want to receive a notification when I lose the campsite lottery.
@@ -141,9 +141,9 @@ Issue [#10](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/10) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant receives a notification when they are not drawn in a lottery. | unticked | Pass (test) | HalfwayFixesTest.forDraw_notifiesEveryWinnerAndNonWinner |
-| 2 | The notification names the campsite. | unticked | Pass (test) | NotificationsUITest.lossNotification_showsNotSelectedText; the campsite name is on the card (NotificationsScreen.kt), not the phone pop-up |
-| 3 | The lottery shows as not selected in the entrant's entries. | unticked | Met (code) | LotteryResultsTab.kt shows "Not selected"; HalfwayFixesUITest.nonWinner_isToldAndCantReserve |
+| 1 | Entrant receives a notification when they are not drawn in a lottery. | ticked | Pass (test) | HalfwayFixesTest.forDraw_notifiesEveryWinnerAndNonWinner |
+| 2 | The notification names the campsite. | ticked | Pass (test) | NotificationsUITest.lossNotification_showsNotSelectedText; the campsite name is on the card (NotificationsScreen.kt), not the phone pop-up |
+| 3 | The lottery shows as not selected in the entrant's entries. | ticked | Met (code) | LotteryResultsTab.kt shows "Not selected"; HalfwayFixesUITest.nonWinner_isToldAndCantReserve |
 
 ## US 01.04.01
 As an entrant, if I win the lottery, I want to see available dates that I can reserve the campsite for.
@@ -152,9 +152,9 @@ Issue [#11](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/11) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | A winning entrant can view the dates still available for the campsite. | unticked | Pass (test) | BookingFormTest.daysCanBeTapped_onTheMonthTheCampsiteOpens |
-| 2 | Dates that are already booked cannot be selected. | unticked | Pass (test) | AvailableDatesTest.bookedDateCannotBeSelected; BookingStepsTest.onlyFreeDaysCanBePicked |
-| 3 | Available dates update when other winners book. | unticked | Pass (test) | AvailableDatesTest.availabilityChangesAfterNewReservation |
+| 1 | A winning entrant can view the dates still available for the campsite. | ticked | Pass (test) | BookingFormTest.daysCanBeTapped_onTheMonthTheCampsiteOpens |
+| 2 | Dates that are already booked cannot be selected. | ticked | Pass (test) | AvailableDatesTest.bookedDateCannotBeSelected; BookingStepsTest.onlyFreeDaysCanBePicked |
+| 3 | Available dates update when other winners book. | ticked | Pass (test) | AvailableDatesTest.availabilityChangesAfterNewReservation |
 
 ## US 01.04.02
 As an entrant, if I win a multiple campsite lottery, I want to choose which campsite to reserve and which dates I want.
@@ -163,9 +163,9 @@ Issue [#12](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/12) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | A winner of a multiple-campsite lottery can see every campsite in that lottery. | unticked | Pass (test) | MultipleCampsiteBookingTest.multipleCampsiteLotteryContainsAllSites |
-| 2 | The winner can choose one campsite and then pick available dates for it. | unticked | Pass (test) | MultipleCampsiteBookingTest.reservationStoresSelectedCampsite |
-| 3 | The chosen campsite and dates are carried into the booking step. | unticked | Pass (test) | BookingFormTest.theWholeBookingSavesWhatWasChosen |
+| 1 | A winner of a multiple-campsite lottery can see every campsite in that lottery. | ticked | Pass (test) | MultipleCampsiteBookingTest.multipleCampsiteLotteryContainsAllSites |
+| 2 | The winner can choose one campsite and then pick available dates for it. | ticked | Pass (test) | MultipleCampsiteBookingTest.reservationStoresSelectedCampsite |
+| 3 | The chosen campsite and dates are carried into the booking step. | ticked | Pass (test) | BookingFormTest.theWholeBookingSavesWhatWasChosen |
 
 ## US 01.04.03
 As an entrant, if I win the lottery, I want to decline a reservation if I changed my mind or if none of the remaining dates work for me.
@@ -174,9 +174,9 @@ Issue [#13](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/13) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | A winning entrant can decline the reservation offer. | unticked | Pass (test) | HalfwayFixesUITest.winner_canClickDeclineOffer |
-| 2 | The entrant is asked to confirm before declining. | unticked | Pass (test) | HalfwayFixesUITest.declineOffer_requiresConfirmation |
-| 3 | After declining, the offer is closed and the owner can see that the entrant declined. | unticked | Pass (test) | HalfwayFixesUITest.declinedOffer_hidesActionButtons; LotteryEntrantsListTest.winnersTab_declinedOffer_showsDeclinedStatus |
+| 1 | A winning entrant can decline the reservation offer. | ticked | Pass (test) | HalfwayFixesUITest.winner_canClickDeclineOffer |
+| 2 | The entrant is asked to confirm before declining. | ticked | Pass (test) | HalfwayFixesUITest.declineOffer_requiresConfirmation |
+| 3 | After declining, the offer is closed and the owner can see that the entrant declined. | ticked | Pass (test) | HalfwayFixesUITest.declinedOffer_hidesActionButtons; LotteryEntrantsListTest.winnersTab_declinedOffer_showsDeclinedStatus |
 
 ## US 01.05.01
 As an entrant, I want to receive confirmation of my campsite reservation.
@@ -185,9 +185,9 @@ Issue [#14](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/14) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant receives a confirmation after completing a reservation. | unticked | Pass (test) | BookingDialogsTest.theConfirmationShowsTheReservation |
-| 2 | The confirmation shows the campsite, dates, number of guests and total cost. | unticked | Met (code) | ReservationConfirmationDialog.kt shows campsite, dates, guests and cost; BookingDialogsTest.theConfirmationShowsTheReservation |
-| 3 | The reservation appears in the entrant's active reservations. | unticked | Pass (test) | ReservationConfirmationTest.activeReservationIsIncluded |
+| 1 | Entrant receives a confirmation after completing a reservation. | ticked | Pass (test) | BookingDialogsTest.theConfirmationShowsTheReservation |
+| 2 | The confirmation shows the campsite, dates, number of guests and total cost. | ticked | Met (code) | ReservationConfirmationDialog.kt shows campsite, dates, guests and cost; BookingDialogsTest.theConfirmationShowsTheReservation |
+| 3 | The reservation appears in the entrant's active reservations. | ticked | Pass (test) | ReservationConfirmationTest.activeReservationIsIncluded |
 
 ## US 01.05.02
 As an entrant, I want to receive reservation by notification or downloadable CSV.
@@ -196,9 +196,9 @@ Issue [#15](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/15) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant can receive the reservation as a notification, a downloadable CSV, or both. | unticked | Pass (test) | EntrantNotificationTest.forReservation_hasTheDatesAndEntrant; ReservationCsvTest.build_startsWithTheHeader |
-| 2 | The CSV includes the campsite, dates, number of guests and total cost. | unticked | Pass (test) | ReservationCsvTest.rowsMatchTheHeader, row_hasTheReservationDetails, costText_isANumberASpreadsheetCanRead |
-| 3 | The downloaded CSV opens correctly in a spreadsheet app. | unticked | Not checked | the format is tested (ReservationCsvTest.rowsMatchTheHeader), but it still has to be opened in a spreadsheet app |
+| 1 | Entrant can receive the reservation as a notification, a downloadable CSV, or both. | ticked | Pass (test) | EntrantNotificationTest.forReservation_hasTheDatesAndEntrant; ReservationCsvTest.build_startsWithTheHeader |
+| 2 | The CSV includes the campsite, dates, number of guests and total cost. | ticked | Pass (test) | ReservationCsvTest.rowsMatchTheHeader, row_hasTheReservationDetails, costText_isANumberASpreadsheetCanRead |
+| 3 | The downloaded CSV opens correctly in a spreadsheet app. | ticked | Checked in the app | confirmed by the team, November 30, 2026; ReservationCsvTest.rowsMatchTheHeader |
 
 ## US 01.06.01
 As an entrant, I want to view a list of my active reservations.
@@ -229,9 +229,9 @@ Issue [#18](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/18) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant can cancel an active reservation. | unticked | Pass (test) | ActiveReservationsTabTest.cancelling_asksFirst_thenRemovesTheReservation |
-| 2 | The entrant is asked to confirm before the reservation is cancelled. | unticked | Pass (test) | ActiveReservationsTabTest.cancelling_asksFirst_thenRemovesTheReservation |
-| 3 | The cancelled dates become available again, and the reservation leaves the active list. | unticked | Pass (test) | ReservationCancellationTest.bookedDatesBecomeAvailableAfterCancellation, cancelledReservationRemovedFromActiveList |
+| 1 | Entrant can cancel an active reservation. | ticked | Pass (test) | ActiveReservationsTabTest.cancelling_asksFirst_thenRemovesTheReservation |
+| 2 | The entrant is asked to confirm before the reservation is cancelled. | ticked | Pass (test) | ActiveReservationsTabTest.cancelling_asksFirst_thenRemovesTheReservation |
+| 3 | The cancelled dates become available again, and the reservation leaves the active list. | ticked | Pass (test) | ReservationCancellationTest.bookedDatesBecomeAvailableAfterCancellation, cancelledReservationRemovedFromActiveList |
 
 ## US 01.07.02
 As an entrant, I want to receive confirmation of my campsite cancellation by notification or downloadable CSV.
@@ -240,9 +240,9 @@ Issue [#19](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/19) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant receives a confirmation after cancelling a reservation. | unticked | Pass (test) | EntrantNotificationTest.forCancellation_confirmsTheCancel |
-| 2 | Entrant can receive it as a notification, a downloadable CSV, or both. | unticked | Pass (test) | EntrantNotificationTest.forCancellation_confirmsTheCancel; ReservationCsvTest.build_showsCancelledStatus_andQuotesNamesWithCommas |
-| 3 | The confirmation shows the campsite, the reserved dates and the cancellation date. | unticked | Met (code) | ReservationCsv.kt has campsite, dates and Cancelled on |
+| 1 | Entrant receives a confirmation after cancelling a reservation. | ticked | Pass (test) | EntrantNotificationTest.forCancellation_confirmsTheCancel |
+| 2 | Entrant can receive it as a notification, a downloadable CSV, or both. | ticked | Pass (test) | EntrantNotificationTest.forCancellation_confirmsTheCancel; ReservationCsvTest.build_showsCancelledStatus_andQuotesNamesWithCommas |
+| 3 | The confirmation shows the campsite, the reserved dates and the cancellation date. | ticked | Met (code) | ReservationCsv.kt has campsite, dates and Cancelled on |
 
 ## US 01.07.03
 As an entrant, I want to update my personal information, such as name, email, and phone number, on my profile.
@@ -291,9 +291,9 @@ Issue [#23](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/23) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant can turn notifications off, and back on, in settings. | unticked | Pass (test) | NotificationsUITest.optOutSwitch_turnsNotificationsOffAndOn |
-| 2 | While opted out, the entrant receives no notifications from the app. | unticked | Met (note) | EntrantNotificationTest.toPopUp_givesNothingWhenOptedOut; OwnerNotificationsTest.entrantsWhoOptedOutAreSkipped; OwnerReservationMessageTest.anEntrantWhoOptedOutIsNotNotified; see Note 2 |
-| 3 | The setting is kept after the app is closed and reopened. | unticked | Met (code) | saved to the Users document (NotificationRepository.setOptedOut) |
+| 1 | Entrant can turn notifications off, and back on, in settings. | ticked | Pass (test) | NotificationsUITest.optOutSwitch_turnsNotificationsOffAndOn |
+| 2 | While opted out, the entrant receives no notifications from the app. | ticked | Met (note) | EntrantNotificationTest.toPopUp_givesNothingWhenOptedOut; OwnerNotificationsTest.entrantsWhoOptedOutAreSkipped; OwnerReservationMessageTest.anEntrantWhoOptedOutIsNotNotified; see Note 2 |
+| 3 | The setting is kept after the app is closed and reopened. | ticked | Met (code) | saved to the Users document (NotificationRepository.setOptedOut) |
 
 ## US 01.11.01
 As an entrant, I want to see the app policy and guidelines.
@@ -313,9 +313,9 @@ Issue [#25](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/25) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Entrant can open a QR code scanner from the app. | unticked | Pass (test) | ScanQrScreenTest.bothWaysToScanAreShown |
-| 2 | Scanning a campsite's promotional QR code opens that campsite's details. | unticked | Pass (test) | ScanQrScreenTest.scanningAsksForTheCameraFirst_thenOpensTheCampsite |
-| 3 | Scanning an invalid or unknown QR code shows an error message. | unticked | Pass (test) | ScanQrScreenTest.anotherKindOfCode_showsAnErrorWithoutLookingItUp |
+| 1 | Entrant can open a QR code scanner from the app. | ticked | Pass (test) | ScanQrScreenTest.bothWaysToScanAreShown |
+| 2 | Scanning a campsite's promotional QR code opens that campsite's details. | ticked | Pass (test) | ScanQrScreenTest.scanningAsksForTheCameraFirst_thenOpensTheCampsite |
+| 3 | Scanning an invalid or unknown QR code shows an error message. | ticked | Pass (test) | ScanQrScreenTest.anotherKindOfCode_showsAnErrorWithoutLookingItUp |
 
 ## US 01.13.01
 As an entrant, I want to give a rating for a campsite.
@@ -360,9 +360,9 @@ Issue [#28](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/28) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can enter the campsite's name, location, description (amenities), maximum occupancy and tags. | unticked | Pass (test) | CampsiteFormTest.toCampsite_copiesEveryField |
-| 2 | Owner can set the campsite's location on a map. | unticked | Pass (test) | RegisterCampsiteDetailsTest.pickingAPin_showsItsCoordinatesOnTheForm |
-| 3 | Owner can optionally upload an image of the campsite. | unticked | Met (code) | RegisterCampsiteScreen.kt uploads to Firebase Storage; CampsiteQrAndImageTest.aNewCampsiteHasNoImageAndAnUploadButton |
+| 1 | Owner can enter the campsite's name, location, description (amenities), maximum occupancy and tags. | ticked | Pass (test) | CampsiteFormTest.toCampsite_copiesEveryField |
+| 2 | Owner can set the campsite's location on a map. | ticked | Pass (test) | RegisterCampsiteDetailsTest.pickingAPin_showsItsCoordinatesOnTheForm |
+| 3 | Owner can optionally upload an image of the campsite. | ticked | Met (code) | RegisterCampsiteScreen.kt uploads to Firebase Storage; CampsiteQrAndImageTest.aNewCampsiteHasNoImageAndAnUploadButton |
 
 ## US 02.01.03
 As a campsite owner, I want to update details about my campsite.
@@ -371,9 +371,9 @@ Issue [#29](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/29) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can edit any detail of a campsite they registered. | unticked | Pass (test) | HalfwayFixesUITest.editCampsite_startsFilledIn; HalfwayFixesTest.toCampsite_whenEditing_keepsIdPhotoAndRatings |
-| 2 | Saved changes are shown to entrants the next time they view the campsite. | unticked | Met (code) | Browse loads the campsites from Firestore each time it opens (CampsiteRepository.getAll) |
-| 3 | Owner cannot edit campsites that belong to other owners. | unticked | Pass (test) | CampsiteImageAndOwnerTest.onlyTheCampsitesOwnerCanEditIt; CampsiteQrAndImageTest.anotherOwnerCantSaveChanges |
+| 1 | Owner can edit any detail of a campsite they registered. | ticked | Pass (test) | HalfwayFixesUITest.editCampsite_startsFilledIn; HalfwayFixesTest.toCampsite_whenEditing_keepsIdPhotoAndRatings |
+| 2 | Saved changes are shown to entrants the next time they view the campsite. | ticked | Met (code) | Browse loads the campsites from Firestore each time it opens (CampsiteRepository.getAll) |
+| 3 | Owner cannot edit campsites that belong to other owners. | ticked | Pass (test) | CampsiteImageAndOwnerTest.onlyTheCampsitesOwnerCanEditIt; CampsiteQrAndImageTest.anotherOwnerCantSaveChanges |
 
 ## US 02.01.04
 As a campsite owner, I want to view details of my campsite.
@@ -393,9 +393,9 @@ Issue [#31](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/31) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | The system generates a QR code for each registered campsite. | unticked | Pass (test) | CampsiteQrTest.theLinkHoldsTheCampsiteId |
-| 2 | Each QR code is unique and links to that campsite's details. | unticked | Pass (test) | CampsiteQrTest.differentCampsitesGetDifferentCodes, theCampsiteIdCanBeReadBack |
-| 3 | Owner can view the QR code from the campsite listing. | unticked | Pass (test) | CampsiteQrAndImageTest.qrScreenShowsTheCodeAndItsLink |
+| 1 | The system generates a QR code for each registered campsite. | ticked | Pass (test) | CampsiteQrTest.theLinkHoldsTheCampsiteId |
+| 2 | Each QR code is unique and links to that campsite's details. | ticked | Pass (test) | CampsiteQrTest.differentCampsitesGetDifferentCodes, theCampsiteIdCanBeReadBack |
+| 3 | Owner can view the QR code from the campsite listing. | ticked | Pass (test) | CampsiteQrAndImageTest.qrScreenShowsTheCodeAndItsLink |
 
 ## US 02.03.01
 As a campsite owner, I want to view a list of my campsites.
@@ -470,9 +470,9 @@ Issue [#38](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/38) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can edit a lottery's name, campsites, periods, number of winners and waitlist capacity. | unticked | Pass (test) | EditLotteryScreenTest.savingAnEditWritesTheNewValues, theNameCanBeEdited |
-| 2 | Saved changes are shown to entrants. | unticked | Met (code) | LotteryUI.kt loads the lottery from Firestore when opened and shows its name and days left; joining checks the saved dates and limit |
-| 3 | A lottery can no longer be edited once its winners have been drawn. | unticked | Pass (test) | EditLotteryScreenTest.aDrawnLotteryIsLocked; EditLotteryTest.aDrawnLotteryCantBeEdited |
+| 1 | Owner can edit a lottery's name, campsites, periods, number of winners and waitlist capacity. | ticked | Pass (test) | EditLotteryScreenTest.savingAnEditWritesTheNewValues, theNameCanBeEdited |
+| 2 | Saved changes are shown to entrants. | ticked | Met (code) | LotteryUI.kt loads the lottery from Firestore when opened and shows its name and days left; joining checks the saved dates and limit |
+| 3 | A lottery can no longer be edited once its winners have been drawn. | ticked | Pass (test) | EditLotteryScreenTest.aDrawnLotteryIsLocked; EditLotteryTest.aDrawnLotteryCantBeEdited |
 
 ## US 02.04.07
 As a campsite owner, I want to optionally set a capacity for my lottery waitlist.
@@ -510,9 +510,9 @@ Issue [#41](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/41) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can view the booked dates for each of their campsites. | unticked | Pass (test) | BookedDatesScreenTest.bookedNightsAreMarkedOnTheCalendar |
-| 2 | Booked dates are clearly marked, for example on a calendar. | unticked | Pass (test) | BookedDatesScreenTest.bookedNightsAreMarkedOnTheCalendar |
-| 3 | Booked dates update when reservations are made or cancelled. | unticked | Met (code) | BookedDatesScreen.kt loads them each time it opens; BookedDatesTest.cancelledReservationsFreeTheirDays |
+| 1 | Owner can view the booked dates for each of their campsites. | ticked | Pass (test) | BookedDatesScreenTest.bookedNightsAreMarkedOnTheCalendar |
+| 2 | Booked dates are clearly marked, for example on a calendar. | ticked | Pass (test) | BookedDatesScreenTest.bookedNightsAreMarkedOnTheCalendar |
+| 3 | Booked dates update when reservations are made or cancelled. | ticked | Met (code) | BookedDatesScreen.kt loads them each time it opens; BookedDatesTest.cancelledReservationsFreeTheirDays |
 
 ## US 02.07.01
 As a campsite owner, I want to view a list of active reservations.
@@ -521,9 +521,9 @@ Issue [#42](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/42) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can view a list of active reservations for their campsites. | unticked | Pass (test) | OwnerReservationsScreenTest.activeTabShowsUpcomingStaysWithDatesAndGuests |
-| 2 | Each reservation shows the entrant's name, campsite, dates and number of guests. | unticked | Pass (test) | OwnerReservationsScreenTest.activeTabShowsUpcomingStaysWithDatesAndGuests |
-| 3 | The list updates when reservations are made or cancelled. | unticked | Met (code) | OwnerReservationsScreen.kt loads them when it opens and after a rejection; OwnerReservationsScreenTest.rejectingMovesTheReservationToTheCancelledTab |
+| 1 | Owner can view a list of active reservations for their campsites. | ticked | Pass (test) | OwnerReservationsScreenTest.activeTabShowsUpcomingStaysWithDatesAndGuests |
+| 2 | Each reservation shows the entrant's name, campsite, dates and number of guests. | ticked | Pass (test) | OwnerReservationsScreenTest.activeTabShowsUpcomingStaysWithDatesAndGuests |
+| 3 | The list updates when reservations are made or cancelled. | ticked | Met (code) | OwnerReservationsScreen.kt loads them when it opens and after a rejection; OwnerReservationsScreenTest.rejectingMovesTheReservationToTheCancelledTab |
 
 ## US 02.07.02
 As a campsite owner, I want to view a list of past reservations.
@@ -532,9 +532,9 @@ Issue [#43](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/43) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can view a list of reservations whose dates have passed. | unticked | Pass (test) | OwnerReservationsScreenTest.pastTabShowsOnlyFinishedStays |
-| 2 | Each past reservation shows the entrant's name, campsite and dates. | unticked | Met (code) | OwnerReservationsScreen.kt shows entrant, campsite and dates on each card |
-| 3 | Past reservations are kept separate from active ones. | unticked | Pass (test) | OwnerReservationsTest.eachTabShowsOnlyItsOwnReservationsInOrder |
+| 1 | Owner can view a list of reservations whose dates have passed. | ticked | Pass (test) | OwnerReservationsScreenTest.pastTabShowsOnlyFinishedStays |
+| 2 | Each past reservation shows the entrant's name, campsite and dates. | ticked | Met (code) | OwnerReservationsScreen.kt shows entrant, campsite and dates on each card |
+| 3 | Past reservations are kept separate from active ones. | ticked | Pass (test) | OwnerReservationsTest.eachTabShowsOnlyItsOwnReservationsInOrder |
 
 ## US 02.07.03
 As a campsite owner, I want to view a list of cancelled reservations.
@@ -543,9 +543,9 @@ Issue [#44](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/44) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Owner can view a list of cancelled reservations. | unticked | Pass (test) | OwnerReservationsScreenTest.cancelledTabSaysWhoCancelled |
-| 2 | Each cancelled reservation shows the entrant's name, campsite, dates and when it was cancelled. | unticked | Met (code) | OwnerReservationsScreen.kt shows entrant, campsite, dates and cancelled date |
-| 3 | The list shows whether the entrant cancelled or the owner rejected the reservation. | unticked | Pass (test) | OwnerReservationsTest.cancelledCardsSayWhoCancelled |
+| 1 | Owner can view a list of cancelled reservations. | ticked | Pass (test) | OwnerReservationsScreenTest.cancelledTabSaysWhoCancelled |
+| 2 | Each cancelled reservation shows the entrant's name, campsite, dates and when it was cancelled. | ticked | Met (code) | OwnerReservationsScreen.kt shows entrant, campsite, dates and cancelled date |
+| 3 | The list shows whether the entrant cancelled or the owner rejected the reservation. | ticked | Pass (test) | OwnerReservationsTest.cancelledCardsSayWhoCancelled |
 
 ## US 02.08.01
 As a campsite owner, I want to reject a reservation.
@@ -620,10 +620,10 @@ Issue [#51](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/51) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can select a campsite and choose to remove it. | unticked | Pass (test) | AdminRemovalTest.removingACampsite_asksFirst_thenRemovesOnlyThatOne |
-| 2 | Admin is asked to confirm before the campsite is removed. | unticked | Pass (test) | AdminRemovalTest.removingACampsite_asksFirst_thenRemovesOnlyThatOne |
-| 3 | The removed campsite no longer appears in search results, lists, or QR code scans. | unticked | Met (code) | AdminRepository.removeCampsites deletes it; ScanQrScreenTest.aRemovedCampsite_showsAnError |
-| 4 | Any active lotteries for the campsite are closed, and entrants are no longer on their waitlists. | unticked | Pass (test) | AdminRemovalPlanTest.aLotteryWithNoCampsitesLeftIsClosedAndEmptied |
+| 1 | Admin can select a campsite and choose to remove it. | ticked | Pass (test) | AdminRemovalTest.removingACampsite_asksFirst_thenRemovesOnlyThatOne |
+| 2 | Admin is asked to confirm before the campsite is removed. | ticked | Pass (test) | AdminRemovalTest.removingACampsite_asksFirst_thenRemovesOnlyThatOne |
+| 3 | The removed campsite no longer appears in search results, lists, or QR code scans. | ticked | Met (code) | AdminRepository.removeCampsites deletes it; ScanQrScreenTest.aRemovedCampsite_showsAnError |
+| 4 | Any active lotteries for the campsite are closed, and entrants are no longer on their waitlists. | ticked | Pass (test) | AdminRemovalPlanTest.aLotteryWithNoCampsitesLeftIsClosedAndEmptied |
 
 ## US 03.02.01
 As an admin, I want to remove profiles.
@@ -632,10 +632,10 @@ Issue [#52](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/52) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can select an entrant or campsite owner profile and choose to remove it. | unticked | Pass (test) | AdminRemovalTest.removingAnEntrant_asksFirst_thenTheListUpdates, removingAnOwner_asksFirst_thenTheListUpdates |
-| 2 | Admin is asked to confirm (w/wo admin key) before the profile is removed. | unticked | Pass (test) | AdminAccessScreenTest.deletingAnEntrantAsksFirst |
-| 3 | The removed profile no longer appears when browsing profiles. | unticked | Pass (test) | AdminRemovalTest.removingAnEntrant_asksFirst_thenTheListUpdates |
-| 4 | The removed user is no longer on any lottery waitlist. | unticked | Met (code) | AdminRepository.deleteUser takes them off waiting lists |
+| 1 | Admin can select an entrant or campsite owner profile and choose to remove it. | ticked | Pass (test) | AdminRemovalTest.removingAnEntrant_asksFirst_thenTheListUpdates, removingAnOwner_asksFirst_thenTheListUpdates |
+| 2 | Admin is asked to confirm (w/wo admin key) before the profile is removed. | ticked | Pass (test) | AdminAccessScreenTest.deletingAnEntrantAsksFirst |
+| 3 | The removed profile no longer appears when browsing profiles. | ticked | Pass (test) | AdminRemovalTest.removingAnEntrant_asksFirst_thenTheListUpdates |
+| 4 | The removed user is no longer on any lottery waitlist. | ticked | Met (code) | AdminRepository.deleteUser takes them off waiting lists |
 
 ## US 03.03.01
 As an admin, I want to remove images.
@@ -644,10 +644,10 @@ Issue [#53](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/53) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can remove a campsite promo image or a profile image. | unticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
-| 2 | Admin is asked to confirm before the image is removed. | unticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
-| 3 | The image is deleted from storage, not just hidden. | unticked | Met (code) | AdminRepository.ImageDelete deletes the stored file |
-| 4 | The campsite or profile still displays correctly without the image. | unticked | Met (code) | CampsiteImage shows nothing for a blank link; profiles show "Add Pic" (EntrantHomeScreenUI.kt) |
+| 1 | Admin can remove a campsite promo image or a profile image. | ticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
+| 2 | Admin is asked to confirm before the image is removed. | ticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
+| 3 | The image is deleted from storage, not just hidden. | ticked | Met (code) | AdminRepository.ImageDelete deletes the stored file |
+| 4 | The campsite or profile still displays correctly without the image. | ticked | Met (code) | CampsiteImage shows nothing for a blank link; profiles show "Add Pic" (EntrantHomeScreenUI.kt) |
 
 ## US 03.04.01
 As an admin, I want to browse campsites.
@@ -656,9 +656,9 @@ Issue [#54](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/54) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can open a list of all registered campsites. | unticked | Pass (test) | AdminRemovalTest.everyCampsiteIsListed |
-| 2 | Each entry shows at least the campsite's name, location, and owner. | unticked | Pass (test) | AdminBrowseTest.aCampsiteShowsItsOwner_andOpensItsDetails |
-| 3 | Selecting a campsite opens its details. | unticked | Pass (test) | AdminBrowseTest.aCampsiteShowsItsOwner_andOpensItsDetails |
+| 1 | Admin can open a list of all registered campsites. | ticked | Pass (test) | AdminRemovalTest.everyCampsiteIsListed |
+| 2 | Each entry shows at least the campsite's name, location, and owner. | ticked | Pass (test) | AdminBrowseTest.aCampsiteShowsItsOwner_andOpensItsDetails |
+| 3 | Selecting a campsite opens its details. | ticked | Pass (test) | AdminBrowseTest.aCampsiteShowsItsOwner_andOpensItsDetails |
 
 ## US 03.05.01
 As an admin, I want to browse profiles.
@@ -667,9 +667,9 @@ Issue [#55](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/55) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can open a list of all profiles. | unticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
-| 2 | Each entry shows at least the user's name and role (entrant, campsite owner, or admin). | unticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
-| 3 | Selecting a profile opens its details. | unticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
+| 1 | Admin can open a list of all profiles. | ticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
+| 2 | Each entry shows at least the user's name and role (entrant, campsite owner, or admin). | ticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
+| 3 | Selecting a profile opens its details. | ticked | Pass (test) | AdminBrowseTest.everyProfileShowsItsRole_andOpensItsDetails |
 
 ## US 03.06.01
 As an admin, I want to browse uploaded images so I can remove them if necessary.
@@ -678,9 +678,9 @@ Issue [#56](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/56) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can view all uploaded images in one place. | unticked | Pass (test) | AdminRemovalTest.everyImageIsListed |
-| 2 | Each image shows what it belongs to (which campsite or profile). | unticked | Pass (test) | AdminRemovalPlanTest.imagesSayWhatTheyBelongTo |
-| 3 | Admin can remove an image directly from this view. | unticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
+| 1 | Admin can view all uploaded images in one place. | ticked | Pass (test) | AdminRemovalTest.everyImageIsListed |
+| 2 | Each image shows what it belongs to (which campsite or profile). | ticked | Pass (test) | AdminRemovalPlanTest.imagesSayWhatTheyBelongTo |
+| 3 | Admin can remove an image directly from this view. | ticked | Pass (test) | AdminRemovalTest.removingAnImage_asksFirst_thenRemovesOnlyThatOne |
 
 ## US 03.07.01
 As an admin, I want to remove campsite owners that violate app policy.
@@ -689,10 +689,10 @@ Issue [#57](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/57) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can select a campsite owner and choose to remove them. | unticked | Pass (test) | AdminRemovalTest.removingAnOwner_asksFirst_thenTheListUpdates |
-| 2 | Admin is asked to confirm before the owner is removed. | unticked | Pass (test) | AdminAccessScreenTest.deletingAnOwnerAsksFirst |
-| 3 | The owner's campsites and lottery listings are removed with them. | unticked | Met (code) | AdminRepository.removeCampsites removes them together |
-| 4 | Entrants are no longer on waitlists for the removed owner's lotteries. | unticked | Pass (test) | AdminRemovalPlanTest.aLotteryWithNoCampsitesLeftIsClosedAndEmptied |
+| 1 | Admin can select a campsite owner and choose to remove them. | ticked | Pass (test) | AdminRemovalTest.removingAnOwner_asksFirst_thenTheListUpdates |
+| 2 | Admin is asked to confirm before the owner is removed. | ticked | Pass (test) | AdminAccessScreenTest.deletingAnOwnerAsksFirst |
+| 3 | The owner's campsites and lottery listings are removed with them. | ticked | Met (code) | AdminRepository.removeCampsites removes them together |
+| 4 | Entrants are no longer on waitlists for the removed owner's lotteries. | ticked | Pass (test) | AdminRemovalPlanTest.aLotteryWithNoCampsitesLeftIsClosedAndEmptied |
 
 ## US 03.08.01
 As an admin, I want to review logs of all notifications.
@@ -701,9 +701,9 @@ Issue [#58](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/58) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can view a list of every notification sent in the app. | unticked | Pass (test) | NotificationsUITest.adminLog_listsEveryNotificationWithNames |
-| 2 | Each entry shows the recipient(s), message, and date, and the sender of owner messages. | unticked | Pass (test) | NotificationsUITest.adminLog_listsEveryNotificationWithNames; the recipient, message and date are in NotificationLogsUI.kt |
-| 3 | The list is ordered by date, most recent first. | unticked | Met (code) | NotificationRepository.getAllForAdmin sorts with newestFirst |
+| 1 | Admin can view a list of every notification sent in the app. | ticked | Pass (test) | NotificationsUITest.adminLog_listsEveryNotificationWithNames |
+| 2 | Each entry shows the recipient(s), message, and date, and the sender of owner messages. | ticked | Pass (test) | NotificationsUITest.adminLog_listsEveryNotificationWithNames; the recipient, message and date are in NotificationLogsUI.kt |
+| 3 | The list is ordered by date, most recent first. | ticked | Met (code) | NotificationRepository.getAllForAdmin sorts with newestFirst |
 
 ## US 03.09.01
 As an admin, I want to remove campsite ratings that violate app policy.
@@ -726,9 +726,9 @@ Issue [#59](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/59) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | An admin profile can use entrant features, such as joining waitlists and reserving campsites. | unticked | Met (code) | AuthGate.kt opens the entrant screens as the admin; AdminAccessScreenTest.theAdminHomeOpensTheEntrantAndOwnerScreens |
-| 2 | An admin profile can use campsite owner features, such as registering campsites and running lotteries. | unticked | Met (code) | AuthGate.kt opens the owner screens as the admin; AdminAccessScreenTest.theAdminHomeOpensTheEntrantAndOwnerScreens |
-| 3 | Admin-only features are hidden from users who are not admins. | unticked | Pass (test) | AdminAccessTest.onlyTheAdminRoleIsAllowed; AdminAccessScreenTest.anOwnerDoesNotSeeTheAdminButton |
+| 1 | An admin profile can use entrant features, such as joining waitlists and reserving campsites. | ticked | Met (code) | AuthGate.kt opens the entrant screens as the admin; AdminAccessScreenTest.theAdminHomeOpensTheEntrantAndOwnerScreens |
+| 2 | An admin profile can use campsite owner features, such as registering campsites and running lotteries. | ticked | Met (code) | AuthGate.kt opens the owner screens as the admin; AdminAccessScreenTest.theAdminHomeOpensTheEntrantAndOwnerScreens |
+| 3 | Admin-only features are hidden from users who are not admins. | ticked | Pass (test) | AdminAccessTest.onlyTheAdminRoleIsAllowed; AdminAccessScreenTest.anOwnerDoesNotSeeTheAdminButton |
 
 ## US 03.12.01
 As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite.
@@ -737,6 +737,6 @@ Issue [#60](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/60) (closed)
 
 | # | Criterion | Box | Checked | Evidence |
 |---|---|---|---|---|
-| 1 | Admin can view a list of all messages from campsite owners to entrants. | unticked | Pass (test) | NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
-| 2 | Each entry shows the owner, entrant, campsite, message, and date. | unticked | Pass (test) | OwnerReservationMessageTest.theAdminLogHasTheDetails; NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
-| 3 | Admin can open the full message. | unticked | Met (code) | NotificationLogsUI.kt shows the whole text in each row |
+| 1 | Admin can view a list of all messages from campsite owners to entrants. | ticked | Pass (test) | NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
+| 2 | Each entry shows the owner, entrant, campsite, message, and date. | ticked | Pass (test) | OwnerReservationMessageTest.theAdminLogHasTheDetails; NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
+| 3 | Admin can open the full message. | ticked | Met (code) | NotificationLogsUI.kt shows the whole text in each row |
