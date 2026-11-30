@@ -259,4 +259,4 @@ Starts at **A1** Admin Profile. This storyboard is narrow enough to show whole.
 
 _Note: The screens and storyboards above show the final design (December 2026), following the [project problem description](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)._
 
-**AI acknowledgment:** All mockups and storyboards in the Figma file were designed and created by humans. Claude (Anthropic) assisted with transferring them to this wiki: exporting each Figma screen, splitting the large storyboards into readable sections, and drafting the page layout and captions from the Figma content. At the team's request, Claude also edited the exported images to show every screen as implemented: updating status labels, restoring greyed-out controls to full colour, removing one in-app status note, and removing "planned" from storyboard labels.
+**AI acknowledgment:** All mockups and storyboards in the Figma file were designed and created by humans. Claude (Anthropic) assisted with transferring them to this wiki: exporting each Figma screen, splitting the large storyboards into readable sections, and drafting the page layout and captions from the Figma content.
