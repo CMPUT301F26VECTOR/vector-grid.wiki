@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 115 Kotlin source files in the app (492 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 115 Kotlin source files in the app (494 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -109,7 +109,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): One owner on the admin's list, with a delete button that asks first.
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
-  - [OwnerNotificationLogScreen.kt](#ownernotificationlogscreenkt): The owner's log screens, opened from the owner home screen.
+  - [OwnerNotificationLogScreen.kt](#ownernotificationlogscreenkt): The list of notifications an owner has sent, opened from the owner home screen (US 02.10.02).
   - [OwnerNotifyEntrantsScreen.kt](#ownernotifyentrantsscreenkt): Screen where the owner writes a notification to everyone on a lottery's waitlist (US 02.10.01).
   - [OwnerProfileListUI.kt](#ownerprofilelistuikt): The admin's list of campsite owners, where one can be deleted.
   - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
@@ -5444,7 +5444,7 @@ Storage, signed in as the campsite owner, or as the admin while an admin acts as
 Saves and loads lotteries in the Firestore "lotteries" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryRepository.kt))
 
 <details>
-<summary>Show details (17 documented declarations)</summary>
+<summary>Show details (18 documented declarations)</summary>
 
 #### object LotteryRepository
 
@@ -5704,6 +5704,21 @@ registration is still open, it also closes at this moment.
 - `lotteryId`: the lottery's id
 - `db`: the database session to draw with (the admin's)
 - `onDone`: gets the lottery after this (its isDrawn says whether it was drawn), or null if it couldn't be loaded or saved
+
+##### fun getByIdsForOwner
+
+```kotlin
+fun getByIdsForOwner(lotteryIds: List<String>, onResult: (Map<String, Lottery?>) -> Unit)
+```
+
+Loads lotteries by id as the owner, so the owner's sent notifications can
+say which lottery each one went to (US 02.10.02).
+
+
+**Parameters**
+
+- `lotteryIds`: the lotteries to load; blank and repeated ids are skipped
+- `onResult`: gets lottery id to lottery once every lookup is back. A deleted lottery is null, and one that failed to load is left out.
 
 ##### fun getEntrantNames
 
@@ -6058,7 +6073,7 @@ fun getSentNotificationsForOwner(
 )
 ```
 
-Loads the messages campsite owners sent to entrants (US 02.10.02).
+Loads the messages one campsite owner sent to entrants (US 02.10.02).
 Owners' messages are saved in the "notification_logs" collection
 (US 02.10.01), so each one is changed into an EntrantNotification
 with type "ownerMessage".
@@ -6068,6 +6083,7 @@ with type "ownerMessage".
 
 - `onResult`: gets the owner messages, newest first
 - `onError`: gets an error message if loading failed
+- `ownerId`: the owner whose messages to load
 
 ##### fun loadNamesForOwner
 
@@ -8885,27 +8901,38 @@ cards still open the right screens.
 
 ### OwnerNotificationLogScreen.kt
 
-The owner's log screens, opened from the owner home screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotificationLogScreen.kt))
+The list of notifications an owner has sent, opened from the owner home screen (US 02.10.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotificationLogScreen.kt))
 
 <details>
-<summary>Show details (2 documented declarations)</summary>
+<summary>Show details (3 documented declarations)</summary>
 
 #### fun OwnerNotificationLogScreen
 
 ```kotlin
-fun OwnerNotificationLogScreen(onBack: () -> Unit, ownerId: String)
+fun OwnerNotificationLogScreen(
+    onBack: () -> Unit,
+    ownerId: String,
+    loadLogs: (String, (List<EntrantNotification>) -> Unit, (String) -> Unit) -> Unit = { id,
+    onResult,
+    onError -> NotificationRepository.getSentNotificationsForOwner(onResult = onResult, onError = onError, ownerId = id) },
+    loadNames: ((Map<String, String>) -> Unit) -> Unit = NotificationRepository::loadNamesForOwner,
+    loadLotteries: (List<String>, (Map<String, Lottery?>) -> Unit) -> Unit = LotteryRepository::getByIdsForOwner
+)
 ```
 
-The owner's log screens, opened from the owner home screen.
+The list of notifications an owner has sent, opened from the owner home screen
+(US 02.10.02).
 
 Adapted from NotificationLogsUI in NotificationLogsUI.kt
-
 
 
 **Parameters**
 
 - `onBack`: called when the back arrow or "Go Back" is pressed
 - `ownerId`: owner's Firestore ID
+- `loadLogs`: loads the owner's sent notifications, with a callback for the list and one for an error; replaced in tests
+- `loadNames`: loads a map of id to name; replaced in tests
+- `loadLotteries`: loads the lotteries the notifications went to; replaced in tests
 
 #### fun OwnerNotificationLogList
 
@@ -8914,6 +8941,7 @@ fun OwnerNotificationLogList(
     title: String,
     logs: List<EntrantNotification>,
     names: Map<String, String>,
+    lotteries: Map<String, Lottery?>,
     loading: Boolean,
     message: String,
     onBack: () -> Unit
@@ -8928,9 +8956,38 @@ The list part of the log screen. Adapted from NotificationLogList in Notificatio
 - `title`: the screen's title
 - `logs`: the notifications to show, newest first
 - `names`: a map of id to name for users and campsites
+- `lotteries`: lottery id to lottery, or null for a deleted one; see lotterySentTo
 - `loading`: true while the logs are loading
 - `message`: an error message, or ""
 - `onBack`: called when the back arrow or "Go Back" is pressed
+
+#### fun lotterySentTo
+
+```kotlin
+fun lotterySentTo(
+    lotteryId: String,
+    lotteries: Map<String, Lottery?>,
+    names: Map<String, String>,
+    zone: ZoneId = ZoneId.systemDefault()
+): String
+```
+
+Says which lottery a notification was sent to, in words an owner can recognise
+instead of its Firestore id (US 02.10.02): the campsites, the lottery's name if it
+has one, and its registration period. For example
+"Lake Site, Summer draw (registration Nov 1 to Nov 21, 2026)".
+
+
+**Parameters**
+
+- `lotteryId`: the lottery's id
+- `lotteries`: lottery id to lottery; null for a deleted lottery, and missing while it is loading or if it failed to load
+- `names`: campsite id to campsite name; campsites that aren't in it are left out
+- `zone`: the time zone to show the dates in; the phone's by default
+
+**Returns**
+
+- the text to show after "To: "
 
 </details>
 
