@@ -225,4 +225,20 @@ All ideas and ways to separate the classes and designs were from the user and LL
 >4. Help me to update the database rules and storage bucket rules on firebase console, how can I make them not expire, 2026-11-20
 
   
+#### AI Assistance – Deepali Ladhar
 
+**Tool:**
+> OpenAI. (2026). ChatGPT [Large language model]. Used by Deepali Ladhar in November 2026. https://chatgpt.com
+
+**Human credit:**
+> Feature implementation and test cases were reviewed, executed and verified manually. Sprint documentation was reviewed and corrected to accurately reflect individual contributions and team progress.
+
+**Role of the AI tool:**
+> 1. **Code and Testing:** Assisted with debugging and drafting test cases for reservation functionality.
+> 2. **Sprint Planning and Reviews:** Assisted with organizing and formatting documentation based on team discussions and GitHub records.
+
+**Prompts given (summarized):**
+> 1. Help troubleshoot implementation and testing errors.
+> 2. Suggest test cases for reservation functionality.
+> 3. Organize and format sprint documentation using the provided information and GitHub records.
+> 4. Review sprint documentation for accuracy and consistency.
