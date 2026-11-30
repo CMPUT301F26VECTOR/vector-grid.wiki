@@ -188,7 +188,7 @@ This page records who worked on each project deliverable and how AI tools were u
 > Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. Used through Claude Code and Claude in Chrome in November 2026 (up to November 30, 2026) by Samarth Sathya Karthik. https://claude.ai
 
 **Human credit:**
-> All feature, scope and design decisions were made by humans. Samarth Sathya Karthik directed the work, chose the WOW factor (Map view) and how it should behave, decided how lotteries are drawn and which acceptance criteria to keep, reviewed plans and results. Samarth found and reported bugs by using the app, managed the Firebase and Google Maps setup and the APK, gathered feedback from the TA and teammates, and coordinated merges with the team. The lab demonstration was prepared and presented by the team.
+> All feature, scope and design decisions were made by humans. Samarth Sathya Karthik directed the work, chose the WOW factor (Map view) and how it should behave, decided how lotteries are drawn and which acceptance criteria to keep, reviewed plans and results. Samarth found and reported bugs by using the app, managed the Firebase and Google Maps setup and the APK, gathered feedback from the TA and teammates, and coordinated merges with the team.
 
 **Role of the AI tool:**
 > 1. **Code:** wrote and fixed parts of the Part 4 code, including admin access, owner screens, booking, messaging, notifications, the reservations CSV and Map view, and helped merge branches and fix builds.
