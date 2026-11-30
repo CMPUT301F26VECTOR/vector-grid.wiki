@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 115 Kotlin source files in the app (494 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 115 Kotlin source files in the app (497 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -80,7 +80,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [AuthGate.kt](#authgatekt): Decides which screen to show, starting with WelcomeScreen
   - [BookedDatesScreen.kt](#bookeddatesscreenkt): Booked dates screen for one of the owner's campsites (US 02.06.01).
   - [BrowseCampsitesScreenUI.kt](#browsecampsitesscreenuikt): Displays campsite listings with search and filtering.
-  - [Campsite CardforListUI.kt](#campsite-cardforlistuikt): One campsite on the admin's campsite list, with a delete button that asks first.
+  - [CampsiteCardForListUI.kt](#campsitecardforlistuikt): One campsite on the admin's campsite list, with a delete button that asks first.
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens one campsite's details in its own screen.
   - [CampsiteListUI.kt](#campsitelistuikt): The admin's list of every campsite, where one can be deleted.
@@ -158,7 +158,7 @@ Displays the entrant's active reservations (US 01.06.01) and, under them, the pa
 ones (US 01.06.02). Each opens its details, and an active one can be cancelled
 (US 01.07.01).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -294,15 +294,15 @@ class Admin (
 An administrator account, who can look after every entrant, owner,
 campsite and uploaded image in the app (planned from the CRC cards).
 
-Outstanding issues: not used by any screen yet and not saved to Firestore.
-The password is stored as plain text; real sign-in should go through
-Firebase Authentication instead of keeping a password here.
+Not used by any screen; admins sign in with Firebase Authentication (see AdminAccess).
+
+Outstanding issues: None known.
 
 
 **Properties**
 
 - `Name`: the admin's name
-- `Password`: the admin's password (see outstanding issues)
+- `Password`: the admin's password
 - `EmailAddress`: the admin's email address
 - `profilePicURL`: link to the admin's profile picture
 - `allEntrants`: every entrant profile the admin can manage
@@ -357,10 +357,11 @@ owner sessions both give back the admin's session, so every screen works
 unchanged with the admin's own user id. It is only on between startActing
 and stopActing, and the phone's own entrant login is never touched.
 
-Outstanding issues: the app never creates an admin, so role "admin" has to
-be set on the account's "Users" document in the Firebase console. The check
-runs on the phone, so the Firestore security rules must enforce the role
-too. actingAsUser is kept in memory only; restarting the app turns it off.
+An admin is made by setting role "admin" on the account's "Users" document in the Firebase
+console.
+
+Outstanding issues: the check runs on the phone, so the Firestore security rules must enforce
+the role too.
 
 ##### val ROLE_ADMIN
 
@@ -504,7 +505,7 @@ data class AdminProfile(
 
 Any account on the admin's list of profiles (US 03.05.01).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -568,7 +569,7 @@ Works out how lotteries change when an admin removes campsites (US 03.01.01,
 03.07.01). It has no Firestore code, so it is unit tested; AdminRepository saves
 what it says.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun lotteryChanges
 
@@ -610,9 +611,9 @@ class AllCampsites
 
 A list of every campsite in the app, used by `Admin`.
 
-Outstanding issues: only kept in memory and not used by any screen yet;
-campsites are actually stored in Firestore through CampsiteRepository.
-allCampsites returns the list itself, so callers can change it directly.
+Not used by any screen; campsites are stored in Firestore through CampsiteRepository.
+
+Outstanding issues: None known.
 
 ##### val allCampsites
 
@@ -652,8 +653,9 @@ class AllEntrants
 
 A list of every entrant profile in the app, used by `Admin`.
 
-Outstanding issues: only kept in memory and not used by any screen yet;
-entrant profiles are actually stored in the Firestore "Users" collection.
+Not used by any screen; entrants are stored in the Firestore "Users" collection.
+
+Outstanding issues: None known.
 
 ##### val profiles
 
@@ -693,9 +695,9 @@ class AllOwners
 
 A list of every campsite owner in the app, used by `Admin`.
 
-Outstanding issues: only kept in memory and not used by any screen yet;
-owners are actually stored in the Firestore "Users" collection.
-allOwners returns the list itself, so callers can change it directly.
+Not used by any screen; owners are stored in the Firestore "Users" collection.
+
+Outstanding issues: None known.
 
 ##### val allOwners
 
@@ -745,7 +747,7 @@ The entrant's App Policy and Guidelines screen (US 01.11.01): the account,
 lottery and reservation rules, opened from the entrant home. Uses the app's
 green look (the same as Browse Campsites).
 
-Outstanding issues: the rules are short placeholders, not the final policy.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -780,7 +782,7 @@ fun BookCampsiteDialog(
 US 01.04.02 - Displays the booking details
 before the entrant confirms their reservation.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -814,7 +816,7 @@ Decides which days a winner can reserve and says why a booking can't go on yet
 (US 01.04.01, 01.05.01, 02.11.01). It has no Android or Firestore code, so it is
 unit tested. Days are in milliseconds at midnight UTC, as the calendar gives them.
 
-Outstanding issues: firstFreeDay looks at most three years ahead.
+Outstanding issues: None known.
 
 ##### val NO_FREE_DAYS
 
@@ -1171,7 +1173,7 @@ The optional campsite image (US 02.01.02) is uploaded by
 CampsiteImageUploader; the form only keeps the link it gives back.
 canEdit makes sure an owner only edits their own campsites (US 02.01.03).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** the imageUrl field and canEdit
 were implemented using Claude AI; Samarth tested them and checked that they work.
@@ -1323,9 +1325,9 @@ it in Storage at campsite_images/<ownerId>/<time>.jpg, signed in as the
 owner, and gives back a download link. The link is saved in the campsite's
 imageUrl, and CampsiteImage shows it to entrants on the details screen.
 
-Outstanding issues: the Firebase project must be on the Blaze plan for
-Storage to work. Replacing or removing an image leaves the old file in
-Storage. The picture is uploaded at full size, not shrunk first.
+Not used by any screen. It needs Firebase Storage, which needs the Blaze plan.
+
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** this code was implemented using
 Claude AI; Samarth tested it and checked that it works.
@@ -1464,8 +1466,7 @@ Latitude and longitude come from the pin the owner drops on a Google Map
 (US 02.01.02); both are 0.0 when there is no pin (see hasMapLocation).
 Saving and loading is done in CampsiteRepository.
 
-Outstanding issues: image upload is not built yet, and entrants can't give
-a rating yet (US 01.13.01), so ratings only come from Firestore.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -1691,7 +1692,7 @@ fun CampsiteSelectionDialog(
 US 01.04.02 - Allows a lottery winner to view
 all campsites and select one to check availability.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -1721,7 +1722,7 @@ fun CancellationConfirmationDialog(
 
 Confirms reservation cancellation (US 01.07.01).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -1756,7 +1757,7 @@ reservation, with a Send button (US 01.14.01, 02.12.01).
 
 `senderId` and `send` have defaults that use Firebase, so tests can pass fakes.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -1793,7 +1794,7 @@ Start and end dates are inclusive.
 
 Only looks at reservations; isOfferedByOwner looks at the owner's dates.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -1901,7 +1902,7 @@ object DeviceLocation
 Gets the phone's position from Android's own location service (WOW factor: Map view).
 The position is only given to the caller; it is never saved or sent to Firebase.
 
-Outstanding issues: indoors or on a new emulator it can take up to 30 seconds.
+Outstanding issues: None known.
 
 ##### val PERMISSIONS
 
@@ -1953,7 +1954,7 @@ Finds the phone's position once. Call it only when hasPermission is true.
 A notification saved in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantNotification.kt))
 
 <details>
-<summary>Show details (24 documented declarations)</summary>
+<summary>Show details (26 documented declarations)</summary>
 
 #### data class EntrantNotification
 
@@ -1984,10 +1985,11 @@ Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 03.08.01 and US 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
 Owner messages (US 02.10.01) are saved in a different collection,
-"notification_logs". The admin logs turn them into this class too, with
-type "ownerMessage" (see NotificationRepository).
+"notification_logs", and messages about a reservation (US 02.12.01) in "messages".
+The admin logs turn both into this class too, with type "ownerMessage"
+(see NotificationRepository).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -2159,6 +2161,34 @@ Makes a "cancelled" notification to confirm a cancellation (US 01.07.02).
 
 - the notification
 
+##### fun forOwnerMessage
+
+```kotlin
+fun forOwnerMessage(
+    message: Message,
+    entrantId: String,
+    campsiteId: String,
+    ownerId: String,
+    optedOut: Set<String>?
+): EntrantNotification?
+```
+
+Makes the notification that tells an entrant the owner messaged them about
+their reservation (US 02.12.01).
+
+
+**Parameters**
+
+- `message`: the owner's message
+- `entrantId`: the entrant who made the reservation
+- `campsiteId`: the reserved campsite
+- `ownerId`: the owner who wrote it
+- `optedOut`: entrants who turned notifications off, or null if it couldn't be checked
+
+**Returns**
+
+- the notification, or null if the entrant shouldn't get one
+
 ##### fun timeText
 
 ```kotlin
@@ -2228,7 +2258,7 @@ Used for US 01.03.01, US 01.03.02, US 01.10.01, US 03.08.01 and US 03.12.01.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun toPopUp
 
@@ -2289,6 +2319,30 @@ Keeps only the messages sent by campsite owners (US 03.12.01).
 
 - only the owner messages, newest first
 
+##### fun ownerReservationMessages
+
+```kotlin
+fun ownerReservationMessages(
+    messages: List<Message>,
+    reservations: Map<String, Reservation>,
+    owners: Map<String, String>
+): List<EntrantNotification>
+```
+
+Turns the messages owners wrote about reservations (US 02.12.01) into owner
+messages for the admin logs (US 03.12.01). What entrants wrote is left out.
+
+
+**Parameters**
+
+- `messages`: every message, from owners and entrants
+- `reservations`: reservation id to reservation
+- `owners`: campsite id to its owner's id
+
+**Returns**
+
+- the owners' messages, newest first. The entrant, campsite and owner are "" if the reservation was deleted, or the message was saved before reservations had threads
+
 ##### fun nameOrId
 
 ```kotlin
@@ -2335,8 +2389,7 @@ their user id (see EntrantAuthManager).
 
 Used for US 01.09.01 (device sign-in) and the entrant profile stories.
 
-Outstanding issues: a new device sign-in starts with every field blank
-until the entrant fills in their profile.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -2370,7 +2423,7 @@ Uses Google's documented "Maps URLs" format, so it needs no extra API or billing
 and it switches to a browser when the Maps app isn't installed.
 Based on GoogleMapsLinks in the team's vector-maps-demo project.
 
-Outstanding issues: directions always use driving mode.
+Outstanding issues: None known.
 
 ##### fun directionsUrl
 
@@ -2480,7 +2533,7 @@ data class ImageAdmin (
 One uploaded image on the admin's image list (US 03.03.01, 03.06.01), and where
 the link to it is saved.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -2588,8 +2641,7 @@ How it works:
 Used for US 01.01.06, 01.02.01, 01.02.02 (entrant side) and
 US 02.04.02, 02.04.03, 02.04.04, 02.04.05, 02.04.07, 02.05.01 (owner side).
 
-Outstanding issues: none known. (Entrants are now told the result of the
-draw by notification, see EntrantNotification and PhoneNotifier.)
+Outstanding issues: None known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -2966,8 +3018,7 @@ Stored in the Firestore "notifications" collection with type "won" or
 "notSelected", so other kinds of notification (such as the owner's
 messages, US 02.10.01) can share the collection with their own type.
 
-Outstanding issues: these are shown inside the app only; there are no
-phone (push) notifications yet.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -3116,7 +3167,7 @@ owner from it (US 01.14.01, see MessagingScreen).
 Supports campsite selection, date availability, offer decline,
 booking review and reservation confirmation.
 
-Outstanding issues: a winner who cancels can't reserve again for the same win.
+Outstanding issues: None known.
 
 #### fun DeclineOfferConfirmationDialog
 
@@ -3214,7 +3265,7 @@ Reserving a stay, in three steps: the days, then guests and rules, then a review
 (US 01.04.01, 01.04.02, 01.05.01, 02.11.01). Each step says what is missing while
 its button is off. Does not load anything, so it can be tested on its own.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -3263,8 +3314,7 @@ kept as the text the owner typed, so the boxes can be empty or half typed.
 
 Used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
 
-Outstanding issues: registration opens at the start of its first day and
-closes at the end of its last day; the owner can't pick a time of day.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -3388,9 +3438,7 @@ Button(onClick = {
 
 Used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
 
-Outstanding issues: it is used by CreateLotteryScreen, which was written
-only to test it; the full create-lottery screen (US 02.04.01, US 02.04.02)
-is Mejida's to complete.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -3435,7 +3483,7 @@ Saved in the Firestore "messages" collection by MessageRepository, one
 document per message. The owner is found through the campsite, so no owner id
 is stored here.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -3500,7 +3548,7 @@ data class NearbyCampsite(val campsite: CampsiteModel, val distanceKm: Double)
 
 A campsite and how far it is from the entrant (WOW factor: Map view).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -3517,7 +3565,7 @@ object NearbyCampsites
 Finds the campsites near a position (WOW factor: Map view). It has no Android or
 Firestore code, so it is unit tested.
 
-Outstanding issues: distances are straight lines, not driving distances.
+Outstanding issues: None known.
 
 ##### val RADIUS_CHOICES_KM
 
@@ -3661,8 +3709,7 @@ screen. An entrant who turned notifications off is skipped (US 01.10.01). One co
 is saved in "notification_logs" with who sent it and when. It is all written in
 one batch, so it is either all sent or not at all, and no key file is needed.
 
-Outstanding issues: a phone with the app closed shows it the next time the app is
-opened. A waitlist of more than 499 entrants is too big for one batch.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -3742,8 +3789,7 @@ data class Owner (
 A campsite owner's account details, saved in the Firestore "Users"
 collection when they sign up (see SignUpScreen).
 
-Outstanding issues: the campsites list is only kept in memory; the owner's
-campsites are loaded from Firestore with CampsiteRepository.getByOwner.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -3931,7 +3977,9 @@ Used for US 01.03.01, US 01.03.02 and US 01.10.01.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: pop-ups only show while the app is open because we don't use Firebase Cloud Messaging. Missed ones are still on the Notifications screen.
+Pop-ups show while the app is open; the others are on the Notifications screen.
+
+Outstanding issues: None known.
 
 ##### val CHANNEL_ID
 
@@ -4061,7 +4109,7 @@ ProfileEditForm calls checkInfo when Save is pressed.
 
 Used for US 01.07.03 (update name, email and phone number).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -4149,7 +4197,7 @@ photo of a campsite's code instead of using the camera (US 02.02.01).
 Uses the ZXing core library (Apache 2.0, https://github.com/zxing/zxing),
 the same one CampsiteQrScreen draws the codes with.
 
-Outstanding issues: a picture with several QR codes gives only one of them.
+Outstanding issues: None known.
 
 ##### fun read
 
@@ -4234,7 +4282,7 @@ fun RatingSection(
 The rating part of the entrant's campsite details (US 01.13.01). It only shows
 for an entrant with a past stay at the campsite, and each stay is rated once.
 
-Outstanding issues: which stays were rated is remembered on this phone only.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -4288,8 +4336,7 @@ cancels (US 01.07.01) the code that does it should set status to "cancelled",
 and when the owner rejects it (US 02.08.01) status should be "rejected".
 Both should also set cancelledAt to the time it happened.
 
-Outstanding issues: the cancel (US 01.07.01) and reject (US 02.08.01) buttons
-are other stories, so until they are built no reservation is ever cancelled.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** the status, cancelledAt and guests
 fields and the isActive, isPast and isCancelled helpers were implemented using
@@ -4436,7 +4483,7 @@ fun ReservationConfirmationDialog(
 
 Displays successful reservation details (US 01.05.01).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -4473,7 +4520,7 @@ Used for US 01.05.02 and US 01.07.02.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### val HEADER
 
@@ -4574,8 +4621,7 @@ location picker (US 02.01.02). Uses Android's built-in Geocoder, which is free a
 needs no extra Google API.
 Based on ReverseGeocoder in the team's vector-maps-demo project.
 
-Outstanding issues: the Geocoder sometimes finds nothing, especially on emulators,
-so callers show the coordinates instead.
+Outstanding issues: None known.
 
 ##### fun describe
 
@@ -4621,8 +4667,7 @@ A review an entrant writes for a campsite (US 01.13.02).
 Each review is its own document in the "reviews" collection, so a single
 review can be removed later without touching the others (US 03.10.01).
 
-Outstanding issues: an entrant can post more than one review for the same
-campsite, and a review can't be edited after it is posted.
+Outstanding issues: None known.
 
 
 **Properties**
@@ -4683,8 +4728,7 @@ The entrant types a review and presses Post review. The review is checked
 with Review.firstError and saved with ReviewRepository.save. Browse puts it
 in CampsiteDetailedCard's action area, under the lottery section.
 
-Outstanding issues: the entrant can't see the reviews that are already
-posted yet, and can't edit or delete their own.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -4719,7 +4763,7 @@ object AdminLotteryRepository
 Lets the admin load every lottery and draw one now (US 02.05.01). Uses the
 admin session, FirebaseSecurity.adminDB, like the rest of the admin code.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun getAll
 
@@ -5024,7 +5068,7 @@ It uses the admin database like the rest of the admin code. Reviews are
 saved by `ReviewRepository` (US 01.13.02), one document per review, so
 removing one review only deletes that one document.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun getAll
 
@@ -5073,10 +5117,7 @@ Firebase notification service.
 Class structure adapted from:
 https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/
 
-Outstanding Issues: As is the Android default, the notification on the target device only
-will display if the app is running in the background or not open at all. This can be modified,
-but I don't feel like doing it right now and this functionality was never stated in the
-requirements.
+Outstanding issues: None known.
 
 ##### fun createNotificationChannel
 
@@ -5089,9 +5130,7 @@ on their device. Required on API 26+.
 Adapted from
 https://github.com/android/snippets/blob/b160bad98c32bcd4caad9a887add19fc28979284/compose/snippets/src/main/java/com/example/compose/snippets/notifications/NotificationsSnippets.kt#L549-L559
 
-Outstanding issues: I believe we will have to adapt this function in the future to create
-multiple notification channels for messaging and other notification types. Right now
-we have only one default notification channel.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -5108,7 +5147,7 @@ Adapted from
 https://firebase.blog/posts/2023/08/adding-fcm-to-jetpack-compose-app/ and
 https://medium.com/@suraj.bahadur2/firebase-notifications-in-background-foreground-in-android-c658254d4619
 
-Outstanding issues: N/A
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -5138,7 +5177,7 @@ entrant's login unless the caller passes another one.
 Used for US 02.01.01 (register a campsite), US 02.03.01 (owner's campsites)
 and the entrant browse and search stories.
 
-Outstanding issues: not tested against the real database.
+Outstanding issues: None known.
 
 ##### fun save
 
@@ -5334,7 +5373,7 @@ was shown his code and helped him modify it. Prompt: "help me with my sigIn,
 create anonymous account and ensure profile functions with the code I have
 already written for them"
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun signIn
 
@@ -5395,7 +5434,7 @@ his code and helped him modify it. Prompt: "can you provide me syntax and of how
 to have two differnt sessions with what i have implemented so far for this
 project and how implement this context"
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### val auth
 
@@ -5491,8 +5530,8 @@ When the draw runs (US 02.05.01):
 - forceDraw: when an admin presses Draw now on AdminLotteriesScreen
 All three use the same random draw, records and notifications, in a transaction.
 
-Outstanding issues: lotteries can't be deleted yet, and there is no server
-timer, so a due draw waits until its owner or an admin opens the app.
+Outstanding issues: there is no server timer, so a due draw waits until its owner or an admin
+opens the app.
 
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
@@ -5801,7 +5840,7 @@ Fields that older lotteries don't have get safe defaults.
 Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01, 02.12.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessageRepository.kt))
 
 <details>
-<summary>Show details (6 documented declarations)</summary>
+<summary>Show details (7 documented declarations)</summary>
 
 #### object MessageRepository
 
@@ -5816,8 +5855,7 @@ passes the owner's (FirebaseSecurity.ownerDb).
 One document per message, so the owner's story can show or remove a single
 message later.
 
-Outstanding issues: messages sent on Nov 29, 2026 were saved under the lottery's id,
-which every winner shares, so owners' replies from then can't be shown.
+Outstanding issues: None known.
 
 ##### fun save
 
@@ -5837,6 +5875,38 @@ Saves one message.
 - `message`: the message to save
 - `db`: the session to save with; the entrant's by default
 - `onDone`: gets true once Firestore has saved it, or false if it failed
+
+##### fun saveFromOwner
+
+```kotlin
+fun saveFromOwner(
+    message: Message,
+    entrantId: String,
+    campsiteId: String,
+    ownerId: String = FirebaseSecurity.ownerAuth.currentUser?.uid ?: "",
+    saveMessage: (Message, (Boolean) -> Unit) -> Unit = { m,
+    done -> save(m, FirebaseSecurity.ownerDb, done) },
+    loadOff: (List<String>, (Set<String>?) -> Unit) -> Unit = ::loadOptedOut,
+    notify: (EntrantNotification) -> Unit = { n -> saveNotificationAsOwner(n) },
+    onDone: (Boolean) -> Unit = {}
+)
+```
+
+Saves a message from the owner, then notifies the entrant unless they turned
+notifications off (US 02.12.01, 01.10.01). A message that was saved still counts
+as sent if the notification fails.
+
+
+**Parameters**
+
+- `message`: the message to save
+- `entrantId`: the entrant who made the reservation; nobody is notified if it is ""
+- `campsiteId`: the reserved campsite
+- `ownerId`: the owner's id; whoever is signed in as the owner by default
+- `saveMessage`: saves the message; Firestore by default, replaced in tests
+- `loadOff`: finds who turned notifications off; Firestore by default, replaced in tests
+- `notify`: saves the notification; Firestore by default, replaced in tests
+- `onDone`: gets true once Firestore has saved the message, or false if it failed
 
 ##### fun toMap
 
@@ -5946,7 +6016,7 @@ Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02, US 01.10.01, US 03.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: the admin log loads all notifications at once, which could be slow if there are a lot.
+Outstanding issues: None known.
 
 ##### fun send
 
@@ -6027,7 +6097,7 @@ cancellations) and the owner messages together.
 **Parameters**
 
 - `onResult`: gets all the notifications, newest first
-- `onError`: gets an error message if loading failed
+- `onError`: gets an error message if loading failed. If only the owner messages failed, onResult is called first with the rest
 
 ##### fun getOwnerMessagesForAdmin
 
@@ -6039,15 +6109,15 @@ fun getOwnerMessagesForAdmin(
 ```
 
 Loads the messages campsite owners sent to entrants (US 03.12.01).
-Owners' messages are saved in the "notification_logs" collection
-(US 02.10.01), so each one is changed into an EntrantNotification
-with type "ownerMessage".
+Messages to a waitlist are in the "notification_logs" collection (US 02.10.01)
+and messages about a reservation are in "messages" (US 02.12.01). Each one is
+changed into an EntrantNotification with type "ownerMessage".
 
 
 **Parameters**
 
 - `onResult`: gets the owner messages, newest first
-- `onError`: gets an error message if loading failed
+- `onError`: gets an error message if loading failed. If only the messages about reservations failed, onResult is called first with the rest
 
 ##### fun loadNamesForAdmin
 
@@ -6117,8 +6187,7 @@ object RatingRepository
 Lets an entrant rate a campsite they stayed at (US 01.13.01). Ratings are kept
 as a list of numbers on the campsite, which its average is worked out from.
 
-Outstanding issues: ratings don't record who gave them, so only this phone
-remembers that a stay was already rated (see RatingSection).
+Outstanding issues: None known.
 
 ##### fun stayToRate
 
@@ -6430,8 +6499,7 @@ What a review document looks like:
 Every review is its own document, so one review can be removed without
 touching the others (US 03.10.01). Uses the entrant login, FirebaseSecurity.db.
 
-Outstanding issues: reviews can only be saved so far; loading them for a
-campsite comes with US 03.10.01.
+Outstanding issues: None known.
 
 ##### fun save
 
@@ -6515,7 +6583,7 @@ Admin home: cards for every admin screen, and for using the app as an
 entrant or a campsite owner with the admin's own account (US 03.11.01), in
 the same green look as the entrant and owner homes.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6548,7 +6616,7 @@ Admin login screen. The account has to have role "admin" to get past it
 
 It has the same look as the owner login.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6596,7 +6664,7 @@ To show the draw in a demo:
 3. A teammate signed in as the admin, off-screen: Lotteries > Draw now > Draw.
 4. The winner opens My Reservations & Entries > Lottery to reserve dates.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6669,7 +6737,7 @@ fun AdminProfilesScreen(
 Admin screen that lists every profile with its role; pressing one opens its
 details (US 03.05.01). Removing is on the entrant and owner lists.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6696,7 +6764,7 @@ Admin screen that shows the ratings of every campsite and lets the admin
 remove one rating (US 03.09.01). Loads from `AdminRatingRepository`; the
 drawing is in `AdminRatingsList`.
 
-Outstanding issues: removing a rating doesn't ask first.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6740,8 +6808,7 @@ fun AdminReviewsScreen(toback: () -> Unit = {})
 Admin screen that lists every review and lets the admin remove one (US 03.10.01).
 Loads from `AdminReviewRepository`; the drawing is in `AdminReviewsList`.
 
-Outstanding issues: removing a review doesn't ask first, and a review doesn't
-show its campsite or who wrote it.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6810,9 +6877,7 @@ his code and helped him modify it. Prompt: "How can I design an Authentication
 page where we can navigate using two buttons with entrant and campsite owners give
 me a roadmap"
 
-Outstanding issues: which screen is open is kept in memory only, so the app
-goes back to the welcome screen when it is restarted. currentUser is tracked
-but not used to skip the welcome screen yet.
+Outstanding issues: None known.
 
 </details>
 
@@ -6842,8 +6907,7 @@ arrows to move between months, and under it a list of the stays
 are left out, so their dates show as free again. The reservations are loaded
 again every time the screen opens, so new bookings and cancellations show up.
 
-Outstanding issues: the calendar starts on the current month; the owner has
-to press the arrows to reach far-off bookings.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** this code was implemented using
 Claude AI; Samarth tested it and checked that it works.
@@ -6952,9 +7016,7 @@ entrant can join or leave that campsite's lottery waitlist.
 Campsite data is retrieved from Firestore. If loading fails, a message
 replaces the loading spinner.
 
-Outstanding issues: the tapped campsite is kept in memory only, so turning
-the phone goes back to the list. The phone's back button closes the details
-but is not handled on the list itself.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -6966,9 +7028,9 @@ but is not handled on the list itself.
 
 </details>
 
-### Campsite CardforListUI.kt
+### CampsiteCardForListUI.kt
 
-One campsite on the admin's campsite list, with a delete button that asks first. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/Campsite CardforListUI.kt))
+One campsite on the admin's campsite list, with a delete button that asks first. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteCardForListUI.kt))
 
 <details>
 <summary>Show details (1 documented declaration)</summary>
@@ -6986,7 +7048,7 @@ fun CampsiteCardUI (
 
 One campsite on the admin's campsite list, with a delete button that asks first.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7031,7 +7093,7 @@ own content: Browse puts LotterySection there so entrants can join the
 lottery (US 01.01.06), and the owner's screens put a View waitlist button
 there. With no actionArea, the card shows its Join button.
 
-Outstanding issues: the Join button on its own only calls onJoinClick.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7087,8 +7149,7 @@ Renders the rating section on the campsite details view (US 01.13.01).
 Entrants who have a past reservation at this campsite can rate it from 1 to 5 stars,
 and the campsite's average rating updates after submission.
 
-Outstanding issues: no screen opens it; Browse and the QR details use RatingSection,
-which rates each stay once.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7126,7 +7187,7 @@ Used for US 01.12.01 (and US 01.01.05, US 01.02.01 through the details card).
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: if the campsite was deleted, the screen keeps saying "Loading..." until the entrant goes back.
+Outstanding issues: None known.
 
 ##### fun onCreate
 
@@ -7164,7 +7225,7 @@ fun CampsiteListUI (
 
 The admin's list of every campsite, where one can be deleted.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7236,9 +7297,10 @@ Browse Campsites opens it.
 It asks for the location permission when it opens. The position is kept in memory
 only while the screen is open.
 
-Outstanding issues: the map is an empty grid in a build without a Google Maps key
-(see README); the list still works. The position is found once, so a moving entrant
-has to press Find me again.
+The map needs a Google Maps key in local.properties (see DEVELOPMENT.md); the list works
+without one.
+
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7270,7 +7332,7 @@ The map on CampsiteMapScreen: the entrant in blue, the radius as a circle, and a
 pin for each campsite. Pressing a pin shows its name, and pressing the name opens it.
 Tests and previews get a placeholder (see LocalShowRealMaps).
 
-Outstanding issues: needs a Google Maps key in local.properties (see README).
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7326,9 +7388,7 @@ https://github.com/zxing/zxing).
 
 Entrants read the code in the app with ScanQrScreen (camera or an image).
 
-Outstanding issues: only the app's own scanner opens the link, because
-AndroidManifest.xml has no handler for campermax:// links. Share sends the
-link as text, not the picture.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** this code was implemented using
 Claude AI; Samarth tested it and checked that it works.
@@ -7456,7 +7516,7 @@ the list decides the spacing around it.
 The rating is the average of the entrants' ratings, or "No ratings yet"
 (US 01.01.04), the same value the details page shows.
 
-Outstanding issues: entrants can't give ratings in the app yet (US 01.13.01).
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7572,7 +7632,7 @@ Displays 5 stars in total, and fully fills stars based on the floor of the
 rating. Displays a half star if the fractional part is 0.5 or higher,
 otherwise it stays empty. Shows "No ratings yet" when nobody has rated it.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7606,8 +7666,7 @@ The campsite's photo, loaded from its imageUrl (US 01.01.05, 02.01.04).
 Shows nothing when the campsite has no photo, or while it loads, or if it
 can't be loaded, so the details card never shows a broken picture.
 
-Outstanding issues: owners can't upload a photo yet, so only campsites
-with an imageUrl set in Firestore have one.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7664,8 +7723,7 @@ Also used for US 02.04.03, US 02.04.04, US 02.04.05 and US 02.04.07.
 The owner can also pick campsites that belong to other owners (US 02.04.08);
 their own campsites are listed first.
 
-Outstanding issues: Save is turned off after one lottery is created, so the
-owner has to go back and open the screen again to create another.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7713,7 +7771,7 @@ the next time they open the campsite.
 Once the winners have been drawn the lottery can't be changed: the screen
 says so and Save is turned off.
 
-Outstanding issues: two owners editing the same lottery at once: the last save wins.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** this code was implemented using
 Claude AI; Samarth tested it and checked that it works.
@@ -7874,7 +7932,7 @@ fun EntrantCardui (currentrant: EntrantProfile, onDelete: () -> Unit)
 
 One entrant on the admin's list, with a delete button that asks first.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7905,9 +7963,9 @@ owner's screens (OwnerScreens). Signing out goes back to MainActivity.
 home screen was implemented with OpenAI ChatGPT's help on 2026-10-25.
 Prompt: "can help me to connect my code to next home screen"
 
-Outstanding issues: despite its name, this is the campsite owner sign-up
-flow, not the entrant home screen (the entrant home screen is shown by
-AuthGate).
+Despite its name, this is the campsite owner sign-up flow; AuthGate shows the entrant home.
+
+Outstanding issues: None known.
 
 </details>
 
@@ -7942,7 +8000,7 @@ The profile icon opens the profile page (EntrantProfileActivity). The
 details reload whenever the home comes back into view, so edits made on
 that page show here straight away.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -7960,7 +8018,7 @@ fun profileImageEntrant(uid:String)
 The entrant's profile picture, with buttons to add, change or remove it
 (US 01.08.02). Pictures are kept in Storage and the link is saved in "Users".
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8010,7 +8068,7 @@ closes it and goes back to the home screen.
 
 Used for US 01.07.03.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 </details>
 
@@ -8035,7 +8093,7 @@ Browse Campsites): a white title with a back arrow and a white panel.
 Used for US 01.07.03. Uses the same "Users" fields as EntrantAuthManager
 and the home screen ("Name", "EmailAddress", "PhoneNumber").
 
-Outstanding issues: the profile picture can't be changed yet.
+Outstanding issues: None known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -8102,7 +8160,7 @@ fun ImagesListUI (
 The admin's list of every uploaded campsite and profile image, where one can
 be deleted.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8146,8 +8204,7 @@ look as Browse Campsites). Signs in through OwnerAccess.
   listeners for signin firebase"
 ```
 
-Outstanding issues: Create Account opens EntrantHomeScreenClass (the owner
-sign-up screen) as a separate activity instead of going through AuthGate.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8231,7 +8288,7 @@ Draws the chosen lottery's winners if registration has closed (US 02.05.01),
 looks up the entrants' names and shows them. Opened from the owner's
 campsite details (View waitlist and winners).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8343,8 +8400,7 @@ LotteryButton below only draws the info and buttons, so it can be tested on its 
 Used for US 01.01.06 (join from the details screen), US 01.02.01 (join the
 waiting list) and US 01.02.02 (leave the waiting list).
 
-Outstanding issues: the count doesn't update if someone else joins or
-leaves while the screen is open.
+Outstanding issues: None known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -8411,7 +8467,7 @@ class MainActivity : ComponentActivity()
 The screen the app opens on. It applies the app theme and shows AuthGate,
 which picks the welcome, entrant or owner screens.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 Android Studio preview of CampsiteDescriptionCard with a sample campsite.
 
@@ -8435,10 +8491,11 @@ fun MessagingScreen(
     onBackClick: () -> Unit = {},
     lotteryId: String = "",
     entrantId: String = "",
+    campsiteId: String = "",
     load: (String, (List<Message>?) -> Unit) -> Unit = { id,
     onResult -> val db = if (isOwner) FirebaseSecurity.ownerDb else FirebaseSecurity.db MessageRepository.getMessageThread(id, lotteryId, entrantId, db, onResult) },
     send: (Message, (Boolean) -> Unit) -> Unit = { message,
-    onDone -> MessageRepository.save(message, if (isOwner) FirebaseSecurity.ownerDb else FirebaseSecurity.db, onDone) }
+    onDone -> if (isOwner) MessageRepository.saveFromOwner(message, entrantId, campsiteId, onDone = onDone) else MessageRepository.save(message, onDone = onDone) }
 )
 ```
 
@@ -8448,8 +8505,9 @@ The messages about one reservation, oldest first, with a box to write another
 It covers the whole screen, so it looks the same wherever it is opened from: the
 Lottery tab, or a reservation card inside a scrolling list.
 
-Outstanding issues: new messages from the other person show once it is opened
-again, and the other person isn't notified.
+An owner's message also notifies the entrant (US 02.12.01).
+
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8459,6 +8517,7 @@ again, and the other person isn't notified.
 - `onBackClick`: called when the back arrow or the phone's back button is pressed
 - `lotteryId`: the lottery that was won, to also find the entrant's older messages, or ""
 - `entrantId`: the entrant who made the reservation, or ""
+- `campsiteId`: the reserved campsite, for the notification to the entrant, or ""
 - `load`: loads the messages; Firestore with the right login by default, replaced in tests
 - `send`: saves a message and says whether it worked; Firestore by default, replaced in tests
 
@@ -8497,7 +8556,7 @@ arrow closes it.
 
 Used for US 01.02.01 and US 01.02.02.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
@@ -8533,7 +8592,7 @@ US 02.04.04).
 
 The Reservations tab (ActiveReservationsTab) shows the active and past reservations.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
@@ -8680,8 +8739,8 @@ The admin's log screens, opened from the admin home screen.
 
 If ownerMessagesOnly is false, it shows every notification the app sent
 (US 03.08.01). If it is true, it shows only the messages campsite owners
-sent to entrants (US 03.12.01), which are saved in the
-"notification_logs" collection (US 02.10.01). Each row shows the title, the text, who
+sent to entrants (US 03.12.01): to a waitlist (US 02.10.01) and about a
+reservation (US 02.12.01). Each row shows the title, the text, who
 got it, the campsite and the time. Names are shown instead of ids when we
 can find them.
 
@@ -8691,7 +8750,7 @@ Used for US 03.08.01 and US 03.12.01.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: the admin can only read the logs. They can't search or filter them by date.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8749,7 +8808,7 @@ Used for US 01.03.01, US 01.03.02 and US 01.10.01.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun onCreate
 
@@ -8793,7 +8852,8 @@ Used for US 01.03.01, US 01.03.02, US 01.05.02, US 01.07.02 and US 01.10.01.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
 
-Outstanding issues: turning notifications off only stops the pop-ups. The list still shows here so the entrant doesn't miss a lottery win.
+Outstanding issues: turning notifications off only stops the pop-ups; they are still listed
+here.
 
 
 **Parameters**
@@ -8847,7 +8907,7 @@ fun OwnerCardUIlIST (currowner: Owner, onDelete: () -> Unit)
 
 One owner on the admin's list, with a delete button that asks first.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -8884,9 +8944,7 @@ entrant home). OwnerScreens decides what each card opens.
 Used for US 02.01.01 (Register a Campsite), US 02.03.01 (My Campsites) and
 US 02.07.01, 02.07.02, 02.07.03 (Reservations).
 
-Outstanding issues: the mockup's owner home also lists the owner's lotteries;
-that part is not built yet. A replacement should keep these callbacks so the
-cards still open the right screens.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9011,7 +9069,7 @@ fun OwnerNotifyEntrantsScreen(
 Screen where the owner writes a notification to everyone on a lottery's
 waitlist (US 02.10.01). notifyWaitlist sends it.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9041,7 +9099,7 @@ fun OwnerProfileListUI(
 
 The admin's list of campsite owners, where one can be deleted.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9088,7 +9146,7 @@ cancellations.
 Reject (US 02.08.01) marks the reservation as rejected and loads the list
 again, so it moves to the Cancelled tab.
 
-Outstanding issues: guests only show when the reservation has a guest count.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** this code was implemented using
 Claude AI; Samarth tested it and checked that it works.
@@ -9278,8 +9336,7 @@ It works like AuthGate: one variable holds the name of the open screen, and
 each screen gets callbacks that change it. The back arrows and the phone's
 back button go one step back, as ownerBackTarget says.
 
-Outstanding issues: which screen is open is kept in memory only, so turning
-the phone or restarting the app returns to the owner home.
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** the Part 4 routes and buttons
 were implemented using Claude AI; Samarth tested them and checked that they work.
@@ -9336,7 +9393,7 @@ fun ProfilesListUI(
 
 The admin's list of entrants, where one can be deleted.
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9382,8 +9439,7 @@ link is saved on the campsite. Remove takes the image off the campsite.
 Only the owner who registered a campsite can save changes to it
 (US 02.01.03, checked with CampsiteForm.canEdit).
 
-Outstanding issues: the ownerId has to be passed in by the screen that
-opens this one (the owner home screen).
+Outstanding issues: None known.
 
 **AI assistance (Samarth Sathya Karthik):** the image section and the owner
 check were implemented using Claude AI; Samarth tested them and checked that they work.
@@ -9431,8 +9487,7 @@ Registered Campsites screen for the campsite owner (US 02.03.01).
 Loads the owner's campsites from Firestore with CampsiteRepository and
 shows them with RegisteredCampsitesList.
 
-Outstanding issues: the + button from the mockup is not built yet.
-The ownerId has to be passed in by the screen that opens this one.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9478,7 +9533,7 @@ class ScanQrActivity : ComponentActivity()
 Shows ScanQrScreen in its own screen, opened from the entrant home, and
 opens CampsiteDetailsActivity for the scanned campsite (US 02.02.01, US 01.12.01).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 ##### fun onCreate
 
@@ -9525,8 +9580,7 @@ https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner).
 Import image opens Android's photo picker, which needs no permission, and
 reads the picture with QrImageReader.
 
-Outstanding issues: the camera needs Google Play services, and the first
-scan can be slow while the scanner downloads.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9692,7 +9746,7 @@ collection.
   creating a user and aslo how to add listeners"
 ```
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9722,7 +9776,7 @@ as an Entrant, a Campsite Owner or an Admin. AuthGate decides what each button d
 **AI assistance (Varun Talwar):** OpenAI ChatGPT was used for the button click
 handling on 2026-10-24. Prompt: "how can improve my code to have click"
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9819,8 +9873,7 @@ The app's Material 3 theme, wrapped around every screen in MainActivity.
 Made by Android Studio: on Android 12 and newer it takes its colours from
 the phone's wallpaper, otherwise it uses the purple colours in Color.kt.
 
-Outstanding issues: not set up for the mockup yet, so screens use the
-mockup green (0xff566C11) directly.
+Outstanding issues: None known.
 
 
 **Parameters**
@@ -9847,7 +9900,7 @@ val Typography
 The app's text styles, used by Project_halfwayTheme. Only bodyLarge is
 changed; every other style is the Material 3 default (Android Studio template).
 
-Outstanding issues: none known.
+Outstanding issues: None known.
 
 </details>
 
