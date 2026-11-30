@@ -10,7 +10,7 @@ The mockups show every screen for each role, labelled with the screen ID used in
 > **Figma page:** Vector UI – Final (Dec 2026)<br>
 > **Vector PDF (Oct 2026):** [Previous design (Oct 2026) as a PDF](https://github.com/user-attachments/files/33733692/CMPUT301-Vector-UI-Mockups-and-Storyboards.pdf) (16 MB)<br>
 > **Vector PDF (Nov 2026):** [Previous design (Nov 2026) as a PDF](https://github.com/user-attachments/files/34498525/CMPUT301-Vector-UI-Mockups-and-Storyboards-Nov-2026.pdf) (20 MB)<br>
-> **Vector PDF (Dec 2026):** [Download the full-resolution design as a PDF](https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/CMPUT301-Vector-UI-Mockups-and-Storyboards-Dec-2026.pdf) (8 MB, one page per screen, then the three storyboards)
+> **Vector PDF (Dec 2026):** [Download the full-resolution design as a PDF](https://github.com/user-attachments/files/35609200/CMPUT301-Vector-UI-Mockups-and-Storyboards-Dec-2026.pdf) (22.7 MB, one page per screen, then the three storyboards)
 
 **Implementation status** (also shown in the top corner of each screen): 🟢 All screens are implemented
 
@@ -157,29 +157,29 @@ Starts at **S1** Welcome: entrants go straight in, with no login.
 <details>
 <summary>Overview of the whole Entrant storyboard (click the image for full size)</summary>
 <br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%20storyboard%20overview.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%20storyboard%20overview.png" width="440" alt="Entrant storyboard overview"></a>
+<a href="https://github.com/user-attachments/assets/58fe422f-715c-4657-b31f-1954de310661"><img src="https://github.com/user-attachments/assets/58fe422f-715c-4657-b31f-1954de310661" width="440" alt="Entrant storyboard overview"></a>
 </details>
 
 **1. Opening the app** · Start → S1 Welcome → E7 Entrant Home<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%201.%20Opening%20the%20app.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%201.%20Opening%20the%20app.png" width="818" alt="1. Opening the app"></a>
+<a href="https://github.com/user-attachments/assets/39f37ae5-6aef-4617-9bff-5a56f99303c2"><img src="https://github.com/user-attachments/assets/39f37ae5-6aef-4617-9bff-5a56f99303c2" width="818" alt="1. Opening the app"></a>
 
-**2. My Profile and browsing campsites** · E7 → E17 My Profile; E7 → E4 Browse Campsites → E5 Add Search Filters, E6 Campsite Details, E12 Details (upcoming lottery)<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%202.%20My%20Profile%20and%20browsing%20campsites.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%202.%20My%20Profile%20and%20browsing%20campsites.png" width="817" alt="2. My Profile and browsing campsites"></a>
+**2. My Profile and browsing campsites** · E7 → E17 My Profile; E7 → E4 Browse Campsites → E5 Add Search Filters, E6 Campsite Details, E12 Details (upcoming lottery), E19 Campsites Near You (Map view) → E6<br>
+<a href="https://github.com/user-attachments/assets/60791446-acac-49ea-9801-0a9a47e1eae1"><img src="https://github.com/user-attachments/assets/60791446-acac-49ea-9801-0a9a47e1eae1" width="817" alt="2. My Profile and browsing campsites"></a>
 
 **3. My Reservations & Entries** · E7 → E8 Reservations tab → E9 Waitlisted tab, E10 Lottery tab<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%203.%20My%20Reservations%20%26%20Entries.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%203.%20My%20Reservations%20%26%20Entries.png" width="817" alt="3. My Reservations & Entries"></a>
+<a href="https://github.com/user-attachments/assets/1ce80dac-5484-4c4c-b5a3-5cd8ceb52373"><img src="https://github.com/user-attachments/assets/1ce80dac-5484-4c4c-b5a3-5cd8ceb52373" width="817" alt="3. My Reservations & Entries"></a>
 
-**4. Winning a lottery** · E10 Lottery tab → E13 View Lottery Offer → E13b Dates Reserved<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%204.%20Winning%20a%20lottery.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%204.%20Winning%20a%20lottery.png" width="815" alt="4. Winning a lottery"></a>
+**4. Winning a lottery** · E10 Lottery tab → E13 View Lottery Offer → E13c Guests and Rules<br>
+<a href="https://github.com/user-attachments/assets/8693cd89-41cb-44c2-a352-2e20a5b52618"><img src="https://github.com/user-attachments/assets/8693cd89-41cb-44c2-a352-2e20a5b52618" width="815" alt="4. Winning a lottery"></a>
 
-**5. Booking** · E13b Dates Reserved → E14 Check Out<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%205.%20Booking.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%205.%20Booking.png" width="426" alt="5. Booking"></a>
+**5. Booking** · E13c Guests and Rules → E14 Check Out → E13b Dates Reserved<br>
+<a href="https://github.com/user-attachments/assets/adff2701-c4f8-4306-a7cc-9e22659a2671"><img src="https://github.com/user-attachments/assets/adff2701-c4f8-4306-a7cc-9e22659a2671" width="426" alt="5. Booking"></a>
 
-**6. Policy, settings, notifications and QR** · E7 → E16b App Policy and Guidelines, E16 App Settings, E3 Notifications → E11 Notifications (examples), E18 Scan QR Code<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%206.%20Policy%2C%20settings%2C%20notifications%20and%20QR.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%206.%20Policy%2C%20settings%2C%20notifications%20and%20QR.png" width="817" alt="6. Policy, settings, notifications and QR"></a>
+**6. Policy, notifications and QR** · E7 → E16b App Policy and Guidelines, E3 Notifications → E11 Notifications (examples), E18 Scan QR Code<br>
+<a href="https://github.com/user-attachments/assets/57477940-7478-4053-8279-dda9098bb4c3"><img src="https://github.com/user-attachments/assets/57477940-7478-4053-8279-dda9098bb4c3" width="817" alt="6. Policy, notifications and QR"></a>
 
-**7. Winning several sites** · E11 Notifications (examples) → E15 View Lottery Offer (multiple sites)<br>
-<a href="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%207.%20Winning%20several%20sites.png"><img src="https://raw.githubusercontent.com/wiki/CMPUT301F26VECTOR/vector-grid/images/dec-2026-final/Entrant%207.%20Winning%20several%20sites.png" width="424" alt="7. Winning several sites"></a>
+**7. Winning several sites** · E10 Lottery tab → E15 View Lottery Offer (multiple sites) → E13 View Lottery Offer<br>
+<a href="https://github.com/user-attachments/assets/1612293d-9db2-4b28-9e4d-c70e493ddc2e"><img src="https://github.com/user-attachments/assets/1612293d-9db2-4b28-9e4d-c70e493ddc2e" width="424" alt="7. Winning several sites"></a>
 
 </details>
 
