@@ -13,7 +13,7 @@ Each user story is also a GitHub issue as directed by the TA. Click [here](https
 | Admin | 12 | 29 | 0 | 0 |
 | **Total** | **66** | **180** | **22** | **51** |
 
-A story is marked **Done** when its GitHub issue is closed, which means every acceptance criterion in the issue is met in the code on `main`. At the half-way checkpoint, all 22 half-way stories are done.
+A story is marked **Done** when its GitHub issue is closed, which means every acceptance criterion in the issue is met in the code on `main`. At the half-way checkpoint, all 22 half-way stories are done. The evidence for each criterion is on the [Acceptance Evidence](Acceptance-Evidence) page.
 
 ## Entrant
 
