@@ -10,14 +10,14 @@ Last full run, on `d918f5a`: all 370 unit tests and all 265 UI tests passed. Adm
 
 | Result | Criteria |
 |---|---|
-| Pass (test) | 145 |
+| Pass (test) | 151 |
 | Met (code) | 41 |
 | Met (note) | 2 |
 | Checked in the app | 1 |
 | Not met | 0 |
-| **Total** | **189** |
+| **Total** | **195** |
 
-The total is 184 criteria from the project's user stories and 5 from our WOW factor, [WOW 01](#wow-01).
+The total is 184 criteria from the project's user stories, 5 from [WOW 01](#wow-01) and 6 from [WOW 02](#wow-02).
 
 US 01.08.02, 01.13.02, 01.14.01, 02.04.08, 03.09.01 and 03.10.01 have no checklist in their issues, so they have no rows.
 
@@ -755,3 +755,17 @@ Issue [#131](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/131) (close
 | 3 | Entrant can choose a radius, and only campsites inside it are shown, on the map and in a list with the nearest first. | ticked | Pass (test) | CampsiteMapScreenTest.aLargerRadiusFindsMore_andASmallerOneNone, nearbyCampsitesAreOnTheMapAndInTheList; NearbyCampsitesTest.onlyCampsitesInsideTheRadiusAreKept_nearestFirst |
 | 4 | The list shows each campsite's distance, and tapping a campsite opens its details. | ticked | Pass (test) | NearbyCampsitesTest.distancesAndCountsReadWell; CampsiteMapScreenTest.pressingACampsiteOpensIt |
 | 5 | The entrant's location is not saved. | ticked | Met (code) | CampsiteMapScreen.kt keeps the position in memory only while the screen is open |
+
+## WOW 02
+As an entrant or campsite owner, I want to exchange messages about a reservation, so we can sort out details.
+
+Issue [#132](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/132) (closed). Our second WOW factor, the messaging system. It builds on US 01.14.01, 02.12.01 and 03.12.01. Automated tests: `MessagingScreenTest` (UI), `NotificationsUITest` (UI), `OwnerMessageRepositoryTest` (unit), `OwnerMessageTest` (unit), `OwnerReservationMessageTest` (unit)
+
+| # | Criterion | Box | Checked | Evidence |
+|---|---|---|---|---|
+| 1 | An entrant can message the owner about a reservation. | ticked | Pass (test) | MessagingScreenTest.anActiveReservationCardOpensItsMessages, theFirstMessageCanBeWritten_andThenShows |
+| 2 | The owner can answer in the same conversation, which says who wrote each message. | ticked | Pass (test) | MessagingScreenTest.anOwnersReservationCardOpensItsMessages, itSaysWhoWroteEachMessage |
+| 3 | Earlier messages are kept, and it opens on the newest. | ticked | Pass (test) | OwnerMessageRepositoryTest.aThreadIsOldestFirst_withTheEntrantsOlderMessages; MessagingScreenTest.aLongThreadOpensOnTheNewestMessage |
+| 4 | The entrant is notified of the owner's message, unless they opted out. | ticked | Pass (test) | OwnerReservationMessageTest.sendingNotifiesTheEntrantOnce, anEntrantWhoOptedOutIsNotNotified |
+| 5 | Blank messages and ones over 500 characters are refused. | ticked | Pass (test) | OwnerMessageTest.blankMessage_isRejected, messageOver500Characters_isRejected |
+| 6 | Admins can see owners' messages in the logs. | ticked | Pass (test) | OwnerReservationMessageTest.theAdminLogHasTheDetails; NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |

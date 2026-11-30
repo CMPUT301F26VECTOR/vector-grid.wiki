@@ -223,6 +223,9 @@ The team continued communicating through Discord to coordinate the remaining imp
 ### WOW Factor – Additional Enhancement
 
 During the final sprint, Samarth and Marissa implemented an interactive map that allows entrants to discover campsites near their current location. Entrants can select a radius between 10 and 1000 km, view nearby campsites on the map and browse them in order of distance. Unit tests and UI tests were also added for this enhancement.
+
+Khadijah and Marissa implemented the second WOW factor, a messaging system between entrants and campsite owners.
+
 ### Testing and Integration
 
 Team members added unit tests and UI tests for their implemented functionality and worked together to resolve integration issues.
@@ -234,9 +237,9 @@ Additional regression tests and fixes were added during final integration.
 | Halfway checkpoint | 22 | 22 |
 | Final checkpoint, including additional stories | 44 | 44 |
 | **Total required user stories** | **66** | **66** |
-| WOW Factor (optional enhancement) | 1 | 1 |
+| WOW Factors (optional enhancements) | 2 | 2 |
 
-All 66 required user story issues and the additional WOW Factor enhancement were marked closed by the final checkpoint.
+All 66 required user story issues and the two additional WOW Factor enhancements were marked closed by the final checkpoint.
 
 The team integrated its contributions into the main branch and prepared the application for the final checkpoint and live demonstration.
 

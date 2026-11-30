@@ -167,14 +167,15 @@ This page records who worked on each project deliverable and how AI tools were u
 | Demonstration | Deepali Ladhar, Khadijah Abubakari Mejida, Marissa Jackson, Mirah Sayed, Parneet Kaur, Samarth Sathya Karthik, Varun Talwar [confirm after the demo] |
 | Tool Use ([Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues), [PRs](https://github.com/CMPUT301F26VECTOR/vector-grid/pulls), [Commits](https://github.com/CMPUT301F26VECTOR/vector-grid/commits/main), [Contributors](https://github.com/CMPUT301F26VECTOR/vector-grid/graphs/contributors)) | Deepali Ladhar, Khadijah Abubakari Mejida, Marissa Jackson, Mirah Sayed, Parneet Kaur, Samarth Sathya Karthik, Varun Talwar |
 | WOW factor: Map view ([WOW 01](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/131)) | Samarth Sathya Karthik, Marissa Jackson |
+| WOW factor: Messaging system ([WOW 02](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/132)) | Khadijah Abubakari Mejida, Marissa Jackson |
 
 ### Work by member
 
 | Team member | User stories and other work |
 |---|---|
 | Deepali Ladhar | 01.04.01, 01.04.02, 01.04.03, 01.05.01, 01.06.01 (shared), 01.07.01; unit and UI tests for booking, confirmation and cancellation; Sprint Planning and Reviews |
-| Khadijah Abubakari Mejida | 01.13.02, 01.14.01, 02.04.08, 03.09.01 (shared), 03.10.01 (shared); created the six additional user story issues; unit and UI tests for reviews, ratings and messages |
-| Marissa Jackson | 02.05.01 (shared), 02.10.01, 02.10.02, 02.12.01; messaging screens for entrants and owners; message tests |
+| Khadijah Abubakari Mejida | 01.13.02, 01.14.01, 02.04.08, 03.09.01 (shared), 03.10.01 (shared), WOW 02 (shared); created the six additional user story issues; unit and UI tests for reviews, ratings and messages |
+| Marissa Jackson | 02.05.01 (shared), 02.10.01, 02.10.02, 02.12.01, WOW 02 (shared); messaging screens for entrants and owners; message tests |
 | Mirah Sayed | 01.06.01 (shared), 01.06.02, 01.13.01, 02.08.01, 02.11.01; integrated reservation and review features (PRs 110, 114, 122 and 127); tests for ratings, rejection and campsite rules |
 | Parneet Kaur | 01.03.01, 01.03.02, 01.05.02, 01.07.02, 01.10.01, 01.12.01, 03.08.01 (shared), 03.12.01 (shared); unit and UI tests for notifications, CSV and QR codes; CRC cards and UML updates |
 | Samarth Sathya Karthik | 02.01.02, 02.01.03, 02.02.01, 02.04.06, 02.05.01 (shared), 02.06.01, 02.07.01, 02.07.02, 02.07.03, 03.11.01 (shared), WOW 01; integration fixes and regression tests; README and developer guide; UML; wiki pages |

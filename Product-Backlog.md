@@ -98,11 +98,12 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 
 ## WOW Factor
 
-This is our team's own feature (Project Part 4, optional), so it is not counted in the Summary above, which covers the stories in the project problem description.
+These are our team's WOW factors (Project Part 4, optional). Both are on the list of sample ideas in the project problem description. They are not counted in the Summary above, which covers the stories in the project problem description. WOW 02 builds on US 01.14.01, 02.12.01 and 03.12.01.
 
 | ID | User story | Done | Story points | Risk | Half-way |
 |---|---|---|---|---|---|
 | WOW 01 | As an entrant, I want to see the campsites within a radius of my location on a map, so I can find ones near me. ([issue #131](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/131)) | Yes | 5 | Medium | No |
+| WOW 02 | As an entrant or campsite owner, I want to exchange messages about a reservation, so we can sort out details. ([issue #132](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/132)) | Yes | 5 | High | No |
 
 ---
 
