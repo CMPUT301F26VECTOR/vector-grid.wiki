@@ -242,3 +242,18 @@ All ideas and ways to separate the classes and designs were from the user and LL
 > 2. Suggest test cases for reservation functionality.
 > 3. Organize and format sprint documentation using the provided information and GitHub records.
 > 4. Review sprint documentation for accuracy and consistency.
+
+
+#### Khadijah Abubakari Mejida
+
+**Tool:**
+> Anthropic. (2026). Claude (Sonnet 5.5) [Large language model]. Used by Khadijah Abubakari Mejida in November 2026. https://claude.ai/
+
+**Human credit:**
+> I designed, implemented and tested my five Part 4 user stories: US 02.04.08 (multiple campsites in one lottery), US 03.09.01 (admin removes ratings), US 03.10.01 (admin removes reviews), US 01.13.02 (entrant posts a review) and US 01.14.01 (entrant messages the owner). I decided how each screen should look and behave, tested the functionality on the emulator, manually verified Firestore data and cleaned up test data. I also wrote my own test cases, managed pull requests and contributed to updating the Product Backlog.
+
+**Role of the AI tool:**
+> 1. **Debugging:** Assisted with understanding build errors.
+
+**Prompts given (summarized):**
+> 1. Why is the build failing?
