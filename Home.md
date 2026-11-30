@@ -51,7 +51,7 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 3. [Code Documentation](Code-Documentation) (generated from KDoc on every push to `main`; full site: [Dokka](https://cmput301f26vector.github.io/vector-grid/))
 4. Test Cases ([unit tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/test/java/com/example/project_halfway), [intent tests](https://github.com/CMPUT301F26VECTOR/vector-grid/tree/main/Project_halfway/app/src/androidTest/java/com/example/project_halfway))
 5. [Object-Oriented Design](UML-Class-Diagrams) (UML class diagrams and design patterns)
-6. [Product Backlog](Product-Backlog) ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues?q=is%3Aissue))
+6. [Product Backlog](Product-Backlog) ([GitHub Issues](https://github.com/CMPUT301F26VECTOR/vector-grid/issues?q=is%3Aissue), [Acceptance Evidence](Acceptance-Evidence))
 7. [User Interface Mockups and Storyboards](UI-Mockups-and-Storyboards)
 8. [Sprint Planning and Reviews](Sprint-Planning-and-Reviews)
 9. [Demonstration](https://github.com/CMPUT301F26VECTOR/vector-grid#install) (live in the lab; how to install the app)
@@ -75,3 +75,4 @@ A lottery means you don't have to be first to get a chance to go. You only have 
 - The [UML class diagrams](UML-Class-Diagrams) were redrawn from the code, and show that a lottery can cover several campsites.
 - The [mockups and storyboards](UI-Mockups-and-Storyboards) were updated to match the final app.
 - Commits on `main` name their user stories, and fixes come with tests.
+- The [Acceptance Evidence](Acceptance-Evidence) page gives the evidence for each acceptance criterion of the stories marked Done.
