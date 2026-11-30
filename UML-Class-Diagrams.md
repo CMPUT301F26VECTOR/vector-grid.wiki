@@ -1,24 +1,24 @@
 Project Part 4 deliverable: the object-oriented design of vector-grid as a UML class diagram, with key attributes, methods and notes. The diagram has three pages (Model, Control and Data, UI) and is labelled with the commit it was drawn from.
 
-**Current snapshot:** `main` @ `c8e46e6`, 29 November 2026
+**Current snapshot:** `main` @ `f5f334e`, 29 November 2026
 
 ## 1. Model classes
 
-![UML class diagram: model classes](https://github.com/user-attachments/assets/cf83e10c-c9ff-4434-9748-309f87e1beec)
+![UML class diagram: model classes](https://github.com/user-attachments/assets/2b19f680-5b01-4f27-bdba-cd9c8c839b8c)
 
-**[⬇ Download the full-size diagram: model classes (PNG, 11968 × 9260 px)](https://github.com/user-attachments/assets/cf83e10c-c9ff-4434-9748-309f87e1beec)**
+**[⬇ Download the full-size diagram: model classes (PNG, 8000 × 6270 px)](https://github.com/user-attachments/assets/2b19f680-5b01-4f27-bdba-cd9c8c839b8c)**
 
 ## 2. Control and data classes
 
-![UML class diagram: control and data classes](https://github.com/user-attachments/assets/db9d09f3-35a2-4181-b1bc-c5d6a0c3a8c8)
+![UML class diagram: control and data classes](https://github.com/user-attachments/assets/a4472ff6-ef39-4e9e-b074-5a782e437ea2)
 
-**[⬇ Download the full-size diagram: control and data classes (PNG, 13024 × 8804 px)](https://github.com/user-attachments/assets/db9d09f3-35a2-4181-b1bc-c5d6a0c3a8c8)**
+**[⬇ Download the full-size diagram: control and data classes (PNG, 8000 × 5508 px)](https://github.com/user-attachments/assets/a4472ff6-ef39-4e9e-b074-5a782e437ea2)**
 
 ## 3. Activities and screens
 
-![UML class diagram: activities and screens](https://github.com/user-attachments/assets/2e3eb5d2-e852-4c27-9e8b-d9b45dc30695)
+![UML class diagram: activities and screens](https://github.com/user-attachments/assets/2c99fe09-a79f-4753-ba11-3d18725c3e84)
 
-**[⬇ Download the full-size diagram: activities and screens (PNG, 14128 × 3816 px)](https://github.com/user-attachments/assets/2e3eb5d2-e852-4c27-9e8b-d9b45dc30695)**
+**[⬇ Download the full-size diagram: activities and screens (PNG, 8000 × 2159 px)](https://github.com/user-attachments/assets/2c99fe09-a79f-4753-ba11-3d18725c3e84)**
 
 ## Legend
 
@@ -44,7 +44,7 @@ Page 2 shows public members only. On that page, an arrow from a group's border m
 - **Lotteries.** A lottery covers one or more campsites, which may belong to different owners (US 02.04.02, 02.04.08); `campsiteId` is the main one. A campsite can be in many lotteries.
 - **Draws.** `drawWinners()` picks `numberOfWinners` entrants at random. It runs when an owner signs in or opens the waitlist, or when an admin presses Draw now (`forceDraw`). There is no server timer (US 02.05.01).
 - **Reservations.** The status is `"active"`, `"cancelled"` (by the entrant) or `"rejected"` (by the owner). A reservation is past when its end date is before today (US 01.04.01 to 01.07.01, 02.07.01 to 02.08.01, 02.11.01).
-- **Ratings and messages.** Ratings are kept in `CampsiteModel.ratings` (US 01.13.01). A message's `senderId` is the entrant's id, or the reservation's id when the owner wrote it (US 01.14.01, 02.12.01).
+- **Ratings and messages.** Ratings are kept in `CampsiteModel.ratings` (US 01.13.01). A message's `senderId` is the entrant's id, or the reservation's id when the owner wrote it. An owner's message also makes an `EntrantNotification`, and the admin logs list it (US 01.14.01, 02.12.01, 03.12.01).
 - **Notifications.** Two classes read the `notifications` collection: `LotteryResultNotification` for draw results and offer status, and `EntrantNotification` for everything the entrant is shown.
 - **Unused classes.** `Admin`, `AllEntrants`, `AllOwners` and `AllCampsites` are not used by any screen. Admin data comes from Firestore through `AdminRepository`.
 
@@ -57,6 +57,7 @@ Page 2 shows public members only. On that page, an arrow from a group's border m
 - **Sessions.** Every repository gets its session from `FirebaseSecurity`: `db` (entrant), `ownerDb` (owner) or `adminDB` (admin). `AdminAccess.actingAsUser` makes the first two give the admin's session (US 03.11.01).
 - **Rules without Firebase.** The classes in the rules and forms group have no Android or Firestore code, so they are unit tested directly.
 - **Admin removal.** `AdminRemoval` works out how lotteries change and `AdminRepository` saves the changes (US 03.01.01, 03.07.01).
+- **File-level functions.** `lotterySentTo` names the lottery loaded by `LotteryRepository.getByIdsForOwner` (US 02.10.02). `loadOptedOut` is used by `MessageRepository.saveFromOwner`, so entrants who opted out are not notified (US 02.12.01).
 
 ### UI
 
