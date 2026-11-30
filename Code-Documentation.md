@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 111 Kotlin source files in the app (459 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 111 Kotlin source files in the app (464 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -133,7 +133,7 @@ _Classes that hold the app's data and rules. They have no screens._
 Displays the entrant's active reservations (US 01.06.01) and lets them cancel one (US 01.07.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
 
 <details>
-<summary>Show details (2 documented declarations)</summary>
+<summary>Show details (4 documented declarations)</summary>
 
 #### fun ActiveReservationsTab
 
@@ -167,18 +167,102 @@ opened for more details (US 01.06.01), and past stays aren't listed (US 01.06.02
 #### fun ActiveReservationCard
 
 ```kotlin
-fun ActiveReservationCard(reservation: Reservation, campsiteName: String, onCancel: () -> Unit)
+fun ActiveReservationCard(
+    reservation: Reservation,
+    campsiteName: String,
+    campsiteLocation: String = "",
+    onCancel: () -> Unit,
+    onViewDetails: () -> Unit = {}
+)
 ```
 
-One active reservation: the campsite, dates, guests, cost and a Cancel button
-(US 01.06.01, 01.07.01).
+Card displaying an active reservation with quick actions to view details or cancel.
+
+- Shows the campsite name, optional location, start/end dates, guest count, and
+```
+  formatted total cost (when greater than zero).
+```
+- Provides a "View details" outlined button and a "Cancel" button, and opens
+```
+  reservation details when the card itself is tapped.
+```
 
 
 **Parameters**
 
-- `reservation`: the reservation to show
-- `campsiteName`: the campsite's name
-- `onCancel`: called when Cancel reservation is pressed
+- `reservation`: the active Reservation to display
+- `campsiteName`: the display name of the reserved campsite
+- `campsiteLocation`: optional location text for the campsite
+- `onCancel`: called when the user taps the "Cancel" button
+- `onViewDetails`: called when the card or "View details" button is pressed
+
+#### fun PastReservationCard
+
+```kotlin
+fun PastReservationCard(
+    reservation: Reservation,
+    campsiteName: String,
+    campsiteLocation: String,
+    onViewDetails: () -> Unit = {}
+)
+```
+
+Card displaying a past reservation for an entrant.
+
+- Shows the campsite name, location, stay date range, optional guest count, and
+```
+  formatted total cost (when greater than zero).
+```
+- Includes a "View details" button and supports tapping the card to inspect full
+```
+  reservation and campsite information.
+```
+
+
+**Parameters**
+
+- `reservation`: the completed Reservation to display
+- `campsiteName`: the display name of the reserved campsite
+- `campsiteLocation`: the location text for the campsite
+- `onViewDetails`: called when the card or "View details" button is pressed
+
+#### fun ReservationDetails
+
+```kotlin
+fun ReservationDetails(
+    reservation: Reservation,
+    campsiteName: String,
+    campsiteLocation: String,
+    campsite: CampsiteModel? = null,
+    onDismiss: () -> Unit,
+    onCancel: (() -> Unit)? = null
+)
+```
+
+Dialog displaying full details of a reservation and its associated campsite.
+
+- Shows campsite name, optional location, and campground name (when available),
+```
+  followed by check-in/check-out dates, guest count, total cost, and rules agreement.
+```
+- Also displays site type, amenities/services,
+```
+  nightly price, description, and campsite rules in a scrollable container.
+```
+- Always provides a "Close" button, and optionally shows a "Cancel reservation"
+```
+  action when onCancel.
+```
+
+
+**Parameters**
+
+- `reservation`: the Reservation whose booking details are shown
+- `campsiteName`: the display name of the reserved campsite
+- `campsiteLocation`: location string for the campsite
+- `campsite`: optional CampsiteModel supplying extra site specs, pricing, and rules
+- `onDismiss`: called when the dialog is dismissed or "Close" is pressed
+- `onCancel`: optional callback shown as "Cancel reservation" when cancellation is available
 
 </details>
 
@@ -4779,7 +4863,7 @@ Outstanding issues: N/A
 Saves and loads campsites in the Firestore "campsites" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteRepository.kt))
 
 <details>
-<summary>Show details (9 documented declarations)</summary>
+<summary>Show details (10 documented declarations)</summary>
 
 #### object CampsiteRepository
 
@@ -4941,6 +5025,27 @@ blanks or zeros.
 **Returns**
 
 - the campsite
+
+##### fun addRating
+
+```kotlin
+fun addRating(
+    campsiteId: String,
+    rating: Double,
+    currentRatings: List<Double>,
+    onDone: (Boolean) -> Unit
+)
+```
+
+Adds a new rating (1-5 stars) to a campsite's ratings list and updates Firestore.
+
+
+**Parameters**
+
+- `campsiteId`: the campsite document id
+- `rating`: the rating score (1 to 5)
+- `currentRatings`: the current list of ratings
+- `onDone`: called with true if successful, false otherwise
 
 </details>
 
@@ -5726,7 +5831,7 @@ Adds a rating in a transaction, so two at once are both kept.
 Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationRepository.kt))
 
 <details>
-<summary>Show details (11 documented declarations)</summary>
+<summary>Show details (12 documented declarations)</summary>
 
 #### object ReservationRepository
 
@@ -5885,6 +5990,27 @@ Returns null if Firestore cannot load availability.
 **Returns**
 
 - call remove() on it to stop listening; null if campsiteId is blank
+
+##### fun hasPastReservation
+
+```kotlin
+fun hasPastReservation(
+    entrantId: String,
+    campsiteId: String,
+    today: String = java.time.LocalDate.now().toString(),
+    onResult: (Boolean) -> Unit
+)
+```
+
+Checks if an entrant has at least one past reservation at a given campsite.
+
+
+**Parameters**
+
+- `entrantId`: the entrant's user id
+- `campsiteId`: the campsite id
+- `today`: today's date as YYYY-MM-DD
+- `onResult`: called with true if a past reservation exists, false otherwise
 
 ##### fun getForCampsites
 
@@ -6534,7 +6660,7 @@ Outstanding issues: none known.
 The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteDetailedView.kt))
 
 <details>
-<summary>Show details (3 documented declarations)</summary>
+<summary>Show details (4 documented declarations)</summary>
 
 #### fun CampsiteDetailedCard
 
@@ -6607,6 +6733,22 @@ with no map location shows "No location yet" and no buttons.
 **Parameters**
 
 - `campsite`: the campsite whose location to show
+
+#### fun CampsiteRatingSection
+
+```kotlin
+fun CampsiteRatingSection(campsite: CampsiteModel, entrantId: String?)
+```
+
+Renders the rating section on the campsite details view (US 01.13.01).
+Entrants who have a past reservation at this campsite can rate it from 1 to 5 stars,
+and the campsite's average rating updates after submission.
+
+
+**Parameters**
+
+- `campsite`: the campsite being viewed
+- `entrantId`: the ID of the signed-in entrant, or null if none
 
 </details>
 
