@@ -96,6 +96,14 @@ A story is marked **Done** when its GitHub issue is closed, which means every ac
 | US 03.11.01 | As an admin, I should be able to be a campsite owner and/or entrant with my admin profile. | Yes | 3 | Medium | No |
 | US 03.12.01 | As an admin, I want to review logs of all messages from campsite owners to entrants who reserved their campsite. | Yes | 3 | Medium | No |
 
+## WOW Factor
+
+This is our team's own feature (Project Part 4, optional), so it is not counted in the Summary above, which covers the stories in the project problem description.
+
+| ID | User story | Done | Story points | Risk | Half-way |
+|---|---|---|---|---|---|
+| WOW 01 | As an entrant, I want to see the campsites within a radius of my location on a map, so I can find ones near me. ([issue #131](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/131)) | Yes | 5 | Medium | No |
+
 ---
 
 _Note: The story points, risk levels and half-way choices above are only estimates. They were somewhat arbitrary, even to us, and future versions of the project will refine them as we go; only progress will show how precise they are._

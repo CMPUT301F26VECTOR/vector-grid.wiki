@@ -10,12 +10,14 @@ Last full run, on `d918f5a`: all 370 unit tests and all 265 UI tests passed. Adm
 
 | Result | Criteria |
 |---|---|
-| Pass (test) | 141 |
-| Met (code) | 40 |
+| Pass (test) | 145 |
+| Met (code) | 41 |
 | Met (note) | 2 |
 | Checked in the app | 1 |
 | Not met | 0 |
-| **Total** | **184** |
+| **Total** | **189** |
+
+The total is 184 criteria from the project's user stories and 5 from our WOW factor, [WOW 01](#wow-01).
 
 US 01.08.02, 01.13.02, 01.14.01, 02.04.08, 03.09.01 and 03.10.01 have no checklist in their issues, so they have no rows.
 
@@ -740,3 +742,16 @@ Issue [#60](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/60) (closed)
 | 1 | Admin can view a list of all messages from campsite owners to entrants. | ticked | Pass (test) | NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
 | 2 | Each entry shows the owner, entrant, campsite, message, and date. | ticked | Pass (test) | OwnerReservationMessageTest.theAdminLogHasTheDetails; NotificationsUITest.ownerMessageLog_showsWhoAReservationMessageWentTo |
 | 3 | Admin can open the full message. | ticked | Met (code) | NotificationLogsUI.kt shows the whole text in each row |
+
+## WOW 01
+As an entrant, I want to see the campsites within a radius of my location on a map, so I can find ones near me.
+
+Issue [#131](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/131) (closed). Our WOW factor, Map view. Automated tests: `CampsiteMapScreenTest` (UI), `NearbyCampsitesTest` (unit)
+
+| # | Criterion | Box | Checked | Evidence |
+|---|---|---|---|---|
+| 1 | Entrant can open Map view from Browse Campsites. | ticked | Pass (test) | CampsiteMapScreenTest.browseHasAMapViewButton |
+| 2 | The app asks for the location permission, and explains what to do if it is refused, location is off, or the position is not found. | ticked | Pass (test) | CampsiteMapScreenTest.thePermissionIsAskedForOnce_andAllowingItShowsTheMap, refusingExplainsWhy_andCanBeTriedAgain, locationTurnedOff_canBeRetried, aPositionThatIsNotFound_canBeRetried |
+| 3 | Entrant can choose a radius, and only campsites inside it are shown, on the map and in a list with the nearest first. | ticked | Pass (test) | CampsiteMapScreenTest.aLargerRadiusFindsMore_andASmallerOneNone, nearbyCampsitesAreOnTheMapAndInTheList; NearbyCampsitesTest.onlyCampsitesInsideTheRadiusAreKept_nearestFirst |
+| 4 | The list shows each campsite's distance, and tapping a campsite opens its details. | ticked | Pass (test) | NearbyCampsitesTest.distancesAndCountsReadWell; CampsiteMapScreenTest.pressingACampsiteOpensIt |
+| 5 | The entrant's location is not saved. | ticked | Met (code) | CampsiteMapScreen.kt keeps the position in memory only while the screen is open |
