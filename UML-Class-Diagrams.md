@@ -1,6 +1,6 @@
 Project Part 4 deliverable: the object-oriented design of vector-grid as a UML class diagram, with key attributes, methods and notes. The diagram has three pages (Model, Control and Data, UI) and is labelled with the commit it was drawn from.
 
-**Current snapshot:** `main` @ `f5f334e`, 29 November 2026
+**Current snapshot:** `main` @ `d918f5a`, 30 November 2026
 
 ## 1. Model classes
 
@@ -64,5 +64,6 @@ Page 2 shows public members only. On that page, an arrow from a group's border m
 - **Start.** `MainActivity` shows `AuthGate`, which picks the first screen: welcome, entrant, owner login or admin login. It also shows the entrant or owner screens for an admin acting as a user (US 03.11.01).
 - **Admin.** `AdminLoginScreenUI` lets in only accounts with the `"admin"` role. `NotificationLogsUI` shows all notifications, or only owner messages.
 - **Links not drawn as arrows.** `OwnerScreens` and `CampsiteListUI` show `CampsiteDetailedCard`, `OwnerReservationsScreen` opens `MessagingScreen` (US 02.12.01), and `EntrantHomeScreenClass` returns to `MainActivity`.
+- **Lottery wins.** Tapping a win, in a pop-up (`PhoneNotifier.intentFor`) or on `NotificationsScreen`, opens `MyEntriesActivity` on the Lottery tab with that win first. Other pop-ups open `NotificationsActivity` (US 01.03.01).
 
 The diagram's notes list the user stories for many of these classes.
