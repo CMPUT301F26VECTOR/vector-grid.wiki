@@ -258,3 +258,17 @@ All ideas and ways to separate the classes and designs were from the user and LL
 
 **Prompts given (summarized):**
 > 1. Why is the build failing?
+
+#### Marissa Jackson
+
+**Tool:**
+> Google. (2026). Gemini (Hydrogen) [Large language model]. Used by Marissa Jackson in November 2026. https://gemini.google.com/app
+
+**Human credit:**
+> I implemented [US 02.10.01: As a campsite owner, I want to send notifications to entrants who have joined the waitlist for my campsite lottery.](https://github.com/CMPUT301F26VECTOR/vector-grid/issues/47). I did the entire issue manually, save for the function that sends the HTTP request. I reviewed and debugged the code that was provided for me.
+
+**Role of the AI tool:**
+> 1. Building and sending JSON for notification services.
+
+**Prompts given (summarized):**
+> 1. How do I implement FCM topic messaging with Firebase FCM HTTP V1 API?
