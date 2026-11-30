@@ -240,3 +240,7 @@ All 66 user story issues were marked closed by the final checkpoint.
 Admin message logging was implemented but complete retrieval of reservation messages remained an area requiring verification.
 
 The team integrated its contributions into the main branch and prepared the application for the final checkpoint and live demonstration.
+
+### AI Acknowledgment
+
+ChatGPT (OpenAI) was used to assist with drafting, organizing and formatting the Sprint Planning and Reviews documentation based on team discussions, GitHub records and information provided by Deepali Ladhar. The generated content was reviewed, corrected and verified by Deepali Ladhar before finalization.
