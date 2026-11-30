@@ -272,3 +272,27 @@ All ideas and ways to separate the classes and designs were from the user and LL
 
 **Prompts given (summarized):**
 > 1. How do I implement FCM topic messaging with Firebase FCM HTTP V1 API?
+
+#### Mirah Sayed
+
+**Tool:**
+> Google. (2026). Gemini (Hydrogen) [Large language model]. Used by Mirah Sayed in November 2026. https://gemini.google.com/app
+
+**Human credit:**
+> I designed, implemented and tested my five Part 4 user stories: US 01.06.01 and US 01.06.02 (I separated the active from the past reservations, added a button to view more details about reservation), US 03.09.01 (admin removes ratings), US 01.13.01 (entrant gives ratings), US 02.08.01 (owner can reject reservation and entrant is notified) and US 02.11.01 (entrants must agree to rules and policies before reservation). I decided the UML design for each screen relevant to my user stories, helper functions required , and the overall logic for functions. I wrote my own test cases, and managed pul requests. 
+**Role of the AI tool:**
+
+> 1.** Testing:** Assisted with drafting dummy objects, (eg. campsiteModels) for time management purposes.
+> 2.** Debugging:** Assisted with understanding build errors, or when a test fails.
+> 3.** Documentation:** Wrote and assisted with headers for each functions. Helped clean code (eg. compressing for loops)
+
+**Prompts given (summarized):**
+> 1. Complete the test by filling in the required parameters.
+> 2. Why is the file failing to compile? is there an issue with Syntax?
+> 3. Given the specific format [insert agreed format] , write the header for each of the following functions.
+> 4. Point out redundant code used in this function.
+
+
+
+
+
