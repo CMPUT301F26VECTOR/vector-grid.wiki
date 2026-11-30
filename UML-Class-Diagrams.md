@@ -1,62 +1,67 @@
-Project Part 3 deliverable: the object-oriented design of vector-grid as a UML class diagram, with key attributes, methods and notes. The design is still evolving, so the diagram is labelled with the commit it was drawn from.
+Project Part 4 deliverable: the object-oriented design of vector-grid as a UML class diagram, with key attributes, methods and notes. The diagram has three pages (Model, Control and Data, UI) and is labelled with the commit it was drawn from.
 
-**Current snapshot:** `main` @ `9b653ce`, 5 November 2026
+**Current snapshot:** `main` @ `c8e46e6`, 29 November 2026
 
-## Model classes
+## 1. Model classes
 
-![UML class diagram of the vector-grid model classes](https://github.com/user-attachments/assets/d0b33157-3749-4e8b-a490-57fc9a5bf6d8)
+![UML class diagram: model classes](https://github.com/user-attachments/assets/cf83e10c-c9ff-4434-9748-309f87e1beec)
 
-**[⬇ Download the full-size diagram (PNG, 4696 × 2782 px)](https://github.com/user-attachments/assets/d0b33157-3749-4e8b-a490-57fc9a5bf6d8)**
+**[⬇ Download the full-size diagram: model classes (PNG, 11968 × 9260 px)](https://github.com/user-attachments/assets/cf83e10c-c9ff-4434-9748-309f87e1beec)**
 
-### Legend
+## 2. Control and data classes
+
+![UML class diagram: control and data classes](https://github.com/user-attachments/assets/db9d09f3-35a2-4181-b1bc-c5d6a0c3a8c8)
+
+**[⬇ Download the full-size diagram: control and data classes (PNG, 13024 × 8804 px)](https://github.com/user-attachments/assets/db9d09f3-35a2-4181-b1bc-c5d6a0c3a8c8)**
+
+## 3. Activities and screens
+
+![UML class diagram: activities and screens](https://github.com/user-attachments/assets/2e3eb5d2-e852-4c27-9e8b-d9b45dc30695)
+
+**[⬇ Download the full-size diagram: activities and screens (PNG, 14128 × 3816 px)](https://github.com/user-attachments/assets/2e3eb5d2-e852-4c27-9e8b-d9b45dc30695)**
+
+## Legend
 
 | Notation | Meaning |
 | --- | --- |
-| Solid box | Class that exists in the code |
-| Grey dashed box, «planned» | Not built yet, or built but not used yet |
+| Solid box | Class the app uses (on page 3, an activity or composable) |
+| Grey dashed box, «unused» | In the code, but no screen uses it |
 | Diamond | Aggregation |
-| Open arrow | Association (a link by Firestore id) |
+| Open arrow (pages 1 and 2) | Association (on page 1, by Firestore id, with multiplicity) |
 | Dashed open arrow | Dependency |
+| Arrow on page 3 | Calls or starts, in code (including through small helper composables) |
+| `+` / `-` | Public / private |
+| `{static}` | Companion object member |
 
-### Key design notes
+Page 2 shows public members only. On that page, an arrow from a group's border means one or more of its classes use the other end.
 
-- **Links are Firestore ids, not object references.** `CampsiteModel.ownerId` → `Owner.uid`, `Lottery.campsiteId` → `CampsiteModel.id`, and `waitingList` / `winners` / `notSelected` hold entrant uids.
-- **Users.** `EntrantProfile` and `Owner` are both stored in `Users/{uid}` and are told apart by `role` (`"entrant"` or `"owner"`).
-- **Campsites.** `CampsiteModel` is read-only (getters only) and is stored in `campsites/{id}`.
-- **Lottery.** `drawWinners()` picks `numberOfWinners` entrants at random from `waitingList`; `winners` and `notSelected` are both subsets of `waitingList`. The draw runs when the owner opens the waitlist screen (`LotteryRepository.drawIfDue`), not on a timer. Each lottery covers one campsite.
-- **Planned classes.** The grey dashed classes are either in the code but not used yet (the admin classes, for US 03.01.01 to 03.12.01) or planned for the second half (such as `Reservation` and `Availability`).
+## Key design notes
 
-The user stories each class supports are listed in the notes on the diagram.
+### Model
 
+- **Links are Firestore ids, not object references.** `CampsiteModel.ownerId` matches `Owner.uid`. `Lottery.campsiteIds`, `waitingList`, `winners` and `notSelected` hold ids, as do the links from `Reservation`, `Review` and `Message`. `Owner.campsites` is filled in memory only; screens use `CampsiteRepository.getByOwner`.
+- **Users.** Entrants, owners and admins are stored in `Users/{uid}` and told apart by role (`"entrant"`, `"owner"` or `"admin"`). Entrants sign in with their device (US 01.09.01).
+- **Lotteries.** A lottery covers one or more campsites, which may belong to different owners (US 02.04.02, 02.04.08); `campsiteId` is the main one. A campsite can be in many lotteries.
+- **Draws.** `drawWinners()` picks `numberOfWinners` entrants at random. It runs when an owner signs in or opens the waitlist, or when an admin presses Draw now (`forceDraw`). There is no server timer (US 02.05.01).
+- **Reservations.** The status is `"active"`, `"cancelled"` (by the entrant) or `"rejected"` (by the owner). A reservation is past when its end date is before today (US 01.04.01 to 01.07.01, 02.07.01 to 02.08.01, 02.11.01).
+- **Ratings and messages.** Ratings are kept in `CampsiteModel.ratings` (US 01.13.01). A message's `senderId` is the entrant's id, or the reservation's id when the owner wrote it (US 01.14.01, 02.12.01).
+- **Notifications.** Two classes read the `notifications` collection: `LotteryResultNotification` for draw results and offer status, and `EntrantNotification` for everything the entrant is shown.
+- **Unused classes.** `Admin`, `AllEntrants`, `AllOwners` and `AllCampsites` are not used by any screen. Admin data comes from Firestore through `AdminRepository`.
 
+### Control and data
 
-## Parneet Part 4: Notifications, CSV, QR code and admin logs
+- **Singleton.** Every `«object»` has one instance for the whole app.
+- **Repository.** The repositories keep Firestore out of the model classes and the rules.
+- **Observer.** Firestore listeners (`NotificationRepository.listenForEntrant`, `ReservationRepository.listenForCampsiteReservations`, and `AdminRepository.retrieveAllEntrants`, `retrieveAllOwners` and `retrieveAllProfiles`) and Compose state update the screens.
+- **Dependency injection by parameter.** Screens take load, save and delete functions, so tests run without Firebase.
+- **Sessions.** Every repository gets its session from `FirebaseSecurity`: `db` (entrant), `ownerDb` (owner) or `adminDB` (admin). `AdminAccess.actingAsUser` makes the first two give the admin's session (US 03.11.01).
+- **Rules without Firebase.** The classes in the rules and forms group have no Android or Firestore code, so they are unit tested directly.
+- **Admin removal.** `AdminRemoval` works out how lotteries change and `AdminRepository` saves the changes (US 03.01.01, 03.07.01).
 
-**Current snapshot:** `main` @ `3293a39`, 26 November 2026
+### UI
 
-<img width="2020" height="1483" alt="UML_Parneet_Part4" src="https://github.com/user-attachments/assets/9d3adfa2-e747-46f1-90f0-7c88f3e95c6c" />
+- **Start.** `MainActivity` shows `AuthGate`, which picks the first screen: welcome, entrant, owner login or admin login. It also shows the entrant or owner screens for an admin acting as a user (US 03.11.01).
+- **Admin.** `AdminLoginScreenUI` lets in only accounts with the `"admin"` role. `NotificationLogsUI` shows all notifications, or only owner messages.
+- **Links not drawn as arrows.** `OwnerScreens` and `CampsiteListUI` show `CampsiteDetailedCard`, `OwnerReservationsScreen` opens `MessagingScreen` (US 02.12.01), and `EntrantHomeScreenClass` returns to `MainActivity`.
 
-**[✏️ Edit the diagram in draw.io (.drawio file)](https://github.com/user-attachments/files/35490645/UML_Parneet_Part4.drawio)**
-
-**[⬇ Download the full-size diagram (PNG, 2020 × 1483 px)](https://github.com/user-attachments/assets/9d3adfa2-e747-46f1-90f0-7c88f3e95c6c)**
-
-### Legend
-
-| Notation | Meaning |
-| --- | --- |
-| Solid box | Class that exists in the code |
-| Grey box | Class that already existed (made by a teammate or in Part 3), shown for context |
-| Yellow note | Design note, with the user stories it covers |
-| Solid open arrow | Association (saves and loads by Firestore id) |
-| Dashed open arrow | Dependency |
-
-### Key design notes
-
-- **Notifications are Firestore documents.** Every notification is saved in `notifications/{id}`. `LotteryRepository.drawIfDue` saves `"won"` and `"notSelected"`, and `ReservationRepository.save()` now saves `"reserved"`. `EntrantNotification` reads all of these types and gives each one a title and a text.
-- **Pop-ups.** `NotificationWatcher` sits on the entrant home screen and listens to the entrant's notifications. `PhoneNotifier` shows a pop-up for each new one while the app is open. Nothing pops up if the entrant turned notifications off (`NotificationsOff` in `Users/{uid}`).
-- **CSV.** `ReservationCsv` makes one row per reservation, with its status. Cancelled reservations show `"cancelled"` and their cancel date. `NotificationsScreen` saves the file where the entrant picks.
-- **QR code.** A campsite QR code holds `campermax://campsite/{id}`. `QrScanner` uses the Google code scanner, `CampsiteQr` reads the id, and `CampsiteDetailsActivity` opens the campsite with the Join button (`LotterySection`).
-- **Admin logs.** `NotificationLogsUI` shows every notification (US 03.08.01), or only owner messages from `notification_logs` (US 03.12.01). Both are read with `FirebaseSecurity.adminDB`.
-
-The user stories each class supports are listed in the notes on the diagram.
-
+The diagram's notes list the user stories for many of these classes.
