@@ -1,84 +1,12 @@
-## Sprint 1: October 19–25, 2026
+<html>
+<body>
+<!--StartFragment--><h1><span>Sprint Planning and Reviews</span></h1><p><span>The team communicated through Discord, weekly lab meetings and GitHub. GitHub issues, commits and pull requests were used to track individual responsibilities, implementation progress and integration.</span></p><h2><span>Sprint 1: October 19–25, 2026</span></h2><p><strong><span>Communication:</span></strong><span> Discord group discussions</span><br><strong><span>Lab Date:</span></strong><span> October 20, 2026</span></p><h3><span>Sprint Objectives</span></h3><ul><li><p><span>Discuss the application structure and shared components.</span></p></li><li><p><span>Identify dependencies between Entrant, Campsite Owner and Admin functionality.</span></p></li><li><p><span>Prepare for the implementation of the halfway checkpoint user stories.</span></p></li></ul><h3><span>Discussion</span></h3><p><span>During this week, team members discussed the application's structure and shared their opinions on how development should be organized.</span></p><p><span>The main topics included:</span></p><ul><li><p><span>Responsibilities for shared classes.</span></p></li><li><p><span>Firebase integration and application data.</span></p></li><li><p><span>Coordination between different user roles.</span></p></li><li><p><span>Dependencies between shared components.</span></p></li></ul><p><span>This was an initial planning discussion. Individual user story assignments were not finalized during this meeting.</span></p><h3><span>Sprint Review</span></h3>
+Team Member | Recorded Progress
+-- | --
+Samarth | Set up GitHub workflows for backlog summaries and estimate synchronization.
+Varun | Began implementing application classes and sign-in/sign-up screens.
+Deepali, Parneet, Marissa, Mirah and Khadijah | Participated in initial planning and preparation for development.
 
-**Communication:** Discord group discussions
-**Lab Date:** October 20, 2026
-
-### Discussion
-
-During this week, team members discussed the application's structure and shared their opinions on how development should be organized.
-
-The main topics included:
-
-- Responsibilities for shared classes.
-- Firebase integration and how different features would access application data.
-- Coordination between Entrant, Campsite Owner and Admin functionality.
-- Clarifying dependencies between shared components before implementing individual features.
-
-This was an informal discussion to exchange ideas and identify concerns. No final decisions were made.
-
-
-
-## Sprint 2: October 26 – November 1, 2026
-
-**Meeting:** Weekly lab meeting with TA mentor
-
-### Discussion
-
-During this week's meeting, we asked our TA for suggestions on distributing development work and clarified how device authentication should work in the application.
-
-We also discussed how different screens would connect and how users would navigate between them.
-
-### Decisions and Work Distribution
-
-After the discussion, we agreed on the following responsibilities:
-
-| Team Members | Assigned Work |
-|---|---|
-| Varun and Samarth | Firebase integration and device authentication |
-| Deepali and Parneet | Entrant functionality |
-| Khadijah, Marissa, and Mirah | Campsite Owner functionality |
-
-
-The team agreed on the overall screen navigation and began implementing features according to the assigned responsibilities.
-
-
-
-## Sprint 3: November 2–6, 2026
-
-**Meeting:** Weekly lab meeting with TA mentor
-
-### Sprint Review
-
-During the previous sprint, team members worked on their assigned user stories. At the end of the week, we reviewed the completed stories and closed their GitHub issues if all acceptance criteria were met.
-
-Some Campsite Owner user stories were still incomplete, so team members continued working on the remaining functionality.
-
-### TA Feedback
-
-During the lab meeting, our TA gave general feedback and emphasized that the features we implement and present should work properly.
-
-### Discussion and Next Steps
-
-The team discussed the remaining work for the halfway checkpoint:
-
-- Samarth took responsibility for the code documentation and UML diagrams.
-- Deepali took responsibility for the Sprint Planning and Reviews deliverable.
-- Other members continued implementing and testing the remaining user stories, particularly Campsite Owner functionality.
-
-No strict distribution of the remaining user stories was decided during this meeting. Members continued contributing to unfinished tasks and preparing the application for the halfway checkpoint.
-
-
-
-
-# User Stories Assigned to Team Members
-
-| Team Member | User Stories |
-|---|---|
-| Deepali Ladhar | US 01.01.01, US 01.01.02, US 01.01.03 |
-| Varun Talwar | US 01.01.04, US 01.07.03, US 01.09.01, US 01.11.01 |
-| Parneet Kaur | US 01.01.06, US 01.02.01, US 01.02.02, US 01.07.03 |
-| Marissa Jackson | US 01.01.04, US 02.03.01, US 02.04.01, US 02.04.02, US 02.05.01. US 02.10.01 |
-| Samarth Sathya Karthik | US 02.01.04, US 02.04.04, US 02.05.01, US 02.09.01 |
-| Mirah Sayed | US 01.01.05, US 01.01.06, US 01.02.01 |
-| Khadijah Abubakari Mejida | US 02.01.01, US 02.03.01, US 02.04.01, US 02.04.02   |
-
+<p><span>All 66 user story issues were marked closed by the final checkpoint.</span></p><p><span>Admin message logging was implemented but complete retrieval of reservation messages remained an area requiring verification.</span></p><p><span>The team integrated its contributions into the main branch and prepared the application for the final checkpoint and live demonstration.</span></p><!--EndFragment-->
+</body>
+</html>
