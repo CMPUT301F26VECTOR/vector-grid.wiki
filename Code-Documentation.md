@@ -1,13 +1,13 @@
 # Code Documentation
 
-Documentation for all 111 Kotlin source files in the app (464 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 114 Kotlin source files in the app (487 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
 ## Contents
 
 - [Models and logic](#models-and-logic)
-  - [ActiveReservationsTab.kt](#activereservationstabkt): Displays the entrant's active reservations (US 01.06.01) and lets them cancel one (US 01.07.01).
+  - [ActiveReservationsTab.kt](#activereservationstabkt): Displays the entrant's active reservations (US 01.06.01) and, under them, the past ones (US 01.06.02).
   - [Admin.kt](#adminkt): An administrator account, who can look after every entrant, owner, campsite and uploaded image in the app (planned from the CRC cards).
   - [AdminAccess.kt](#adminaccesskt): The answer to "may this account open the admin screens?" (US 03.11.01).
   - [AdminProfile.kt](#adminprofilekt): Any account on the admin's list of profiles (US 03.05.01).
@@ -28,6 +28,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CancellationConfirmationDialog.kt](#cancellationconfirmationdialogkt): Confirms reservation cancellation (US 01.07.01).
   - [ComposeMessageComponent.kt](#composemessagecomponentkt): A box where the entrant or the campsite owner writes a message about a reservation, with a Send button (US 01.14.01, 02.12.01).
   - [DateAvailability.kt](#dateavailabilitykt): Checks whether a selected date range is available.
+  - [DeviceLocation.kt](#devicelocationkt): The answer to "where is this phone?" (WOW factor: Map view).
   - [EntrantNotification.kt](#entrantnotificationkt): A notification saved in the Firestore "notifications" collection.
   - [EntrantProfile.kt](#entrantprofilekt): An entrant's profile, saved in the Firestore "Users" collection under their user id (see EntrantAuthManager).
   - [GoogleMapsLinks.kt](#googlemapslinkskt): Opens the Google Maps app for things this app doesn't build by itself: directions to a campsite, and showing its pin in Google Maps (US 01.01.05, 02.01.04).
@@ -38,6 +39,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryResultsTab.kt](#lotteryresultstabkt): The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01).
   - [LotterySettingsForm.kt](#lotterysettingsformkt): What the owner has entered in LotterySettingsForm, before it becomes a Lottery.
   - [Message.kt](#messagekt): One message between an entrant and the campsite owner about a reservation (US 01.14.01, 02.12.01).
+  - [NearbyCampsites.kt](#nearbycampsiteskt): A campsite and how far it is from the entrant (WOW factor: Map view).
   - [NotificationSendingServices.kt](#notificationsendingserviceskt): Sends an owner's notification to everyone on a lottery's waitlist (US 02.10.01).
   - [Owner.kt](#ownerkt): A campsite owner's account details, saved in the Firestore "Users" collection when they sign up (see SignUpScreen).
   - [OwnerAccess.kt](#owneraccesskt): Signs campsite owners in and makes their accounts.
@@ -82,6 +84,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [CampsiteDetailedView.kt](#campsitedetailedviewkt): The full campsite details screen, styled like the mockup: a green "Details" header with a back arrow, then a card with the campsite's rating, name, location, the photo (when there is one), a Google Map with the campsite's pin (with Directions and Open in Google Maps buttons), rating, description, services, price per night, a calendar and a Join lottery / Join waitlist button.
   - [CampsiteDetailsActivity.kt](#campsitedetailsactivitykt): Opens one campsite's details in its own screen.
   - [CampsiteListUI.kt](#campsitelistuikt): The admin's list of every campsite, where one can be deleted.
+  - [CampsiteMapScreen.kt](#campsitemapscreenkt): Shown before the entrant has allowed the app to use their location.
   - [CampsiteQrScreen.kt](#campsiteqrscreenkt): QR code screen for one of the owner's campsites (US 02.02.01).
   - [CampsiteSummaryView.kt](#campsitesummaryviewkt): The campsite summary card: name, rating, campground and location, number of guests, price, available dates and, when there is one, the open lottery (US 01.01.03, US 01.01.04).
   - [CampsiteView.kt](#campsiteviewkt): Shows a campsite's rating as stars on the details card: the average of the entrants' ratings (US 01.01.04), the same number the summary card shows.
@@ -130,7 +133,7 @@ _Classes that hold the app's data and rules. They have no screens._
 
 ### ActiveReservationsTab.kt
 
-Displays the entrant's active reservations (US 01.06.01) and lets them cancel one (US 01.07.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
+Displays the entrant's active reservations (US 01.06.01) and, under them, the past ones (US 01.06.02). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ActiveReservationsTab.kt))
 
 <details>
 <summary>Show details (4 documented declarations)</summary>
@@ -150,11 +153,11 @@ fun ActiveReservationsTab(
 )
 ```
 
-Displays the entrant's active reservations (US 01.06.01) and lets them cancel
-one (US 01.07.01).
+Displays the entrant's active reservations (US 01.06.01) and, under them, the past
+ones (US 01.06.02). Each opens its details, and an active one can be cancelled
+(US 01.07.01).
 
-Outstanding issues: a card doesn't show the campsite's location and can't be
-opened for more details (US 01.06.01), and past stays aren't listed (US 01.06.02).
+Outstanding issues: none known.
 
 
 **Parameters**
@@ -1843,6 +1846,107 @@ Used right before saving and again right after.
 
 </details>
 
+### DeviceLocation.kt
+
+The answer to "where is this phone?" (WOW factor: Map view). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/DeviceLocation.kt))
+
+<details>
+<summary>Show details (8 documented declarations)</summary>
+
+#### interface LocationResult
+
+```kotlin
+sealed interface LocationResult
+```
+
+The answer to "where is this phone?" (WOW factor: Map view).
+
+##### data class Found
+
+```kotlin
+data class Found(val latitude: Double, val longitude: Double) : LocationResult
+```
+
+The phone's position.
+
+
+**Properties**
+
+- `latitude`: its latitude
+- `longitude`: its longitude
+
+##### object TurnedOff
+
+```kotlin
+data object TurnedOff : LocationResult
+```
+
+Location is turned off in the phone's settings.
+
+##### object NotFound
+
+```kotlin
+data object NotFound : LocationResult
+```
+
+Location is on, but no position came in time.
+
+#### object DeviceLocation
+
+```kotlin
+object DeviceLocation
+```
+
+Gets the phone's position from Android's own location service (WOW factor: Map view).
+The position is only given to the caller; it is never saved or sent to Firebase.
+
+Outstanding issues: indoors or on a new emulator it can take up to 30 seconds.
+
+##### val PERMISSIONS
+
+```kotlin
+val PERMISSIONS
+```
+
+The permissions to ask for. Android lets the entrant allow only the approximate one.
+
+##### fun hasPermission
+
+```kotlin
+fun hasPermission(context: Context): Boolean
+```
+
+Says whether the app may use the location, precise or approximate.
+
+
+**Parameters**
+
+- `context`: the screen that wants it
+
+**Returns**
+
+- true if either permission is allowed
+
+##### fun find
+
+```kotlin
+fun find(context: Context, onResult: (LocationResult) -> Unit): () -> Unit
+```
+
+Finds the phone's position once. Call it only when hasPermission is true.
+
+
+**Parameters**
+
+- `context`: the screen that wants it
+- `onResult`: gets the position or why there is none, on the main thread
+
+**Returns**
+
+- call it to stop looking, for example when the screen closes
+
+</details>
+
 ### EntrantNotification.kt
 
 A notification saved in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantNotification.kt))
@@ -3378,6 +3482,161 @@ const val MAX_LENGTH
 ```
 
 The longest message allowed.
+
+</details>
+
+### NearbyCampsites.kt
+
+A campsite and how far it is from the entrant (WOW factor: Map view). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NearbyCampsites.kt))
+
+<details>
+<summary>Show details (9 documented declarations)</summary>
+
+#### data class NearbyCampsite
+
+```kotlin
+data class NearbyCampsite(val campsite: CampsiteModel, val distanceKm: Double)
+```
+
+A campsite and how far it is from the entrant (WOW factor: Map view).
+
+Outstanding issues: none known.
+
+
+**Properties**
+
+- `campsite`: the campsite
+- `distanceKm`: how far it is, in kilometres
+
+#### object NearbyCampsites
+
+```kotlin
+object NearbyCampsites
+```
+
+Finds the campsites near a position (WOW factor: Map view). It has no Android or
+Firestore code, so it is unit tested.
+
+Outstanding issues: distances are straight lines, not driving distances.
+
+##### val RADIUS_CHOICES_KM
+
+```kotlin
+val RADIUS_CHOICES_KM
+```
+
+The radiuses the entrant can choose, in kilometres.
+
+##### val DEFAULT_RADIUS_KM
+
+```kotlin
+const val DEFAULT_RADIUS_KM
+```
+
+The radius the map starts with, in kilometres.
+
+##### fun distanceKm
+
+```kotlin
+fun distanceKm(
+    fromLatitude: Double,
+    fromLongitude: Double,
+    toLatitude: Double,
+    toLongitude: Double
+): Double
+```
+
+The straight-line distance between two positions (the haversine formula).
+
+
+**Parameters**
+
+- `fromLatitude`: the first position's latitude
+- `fromLongitude`: the first position's longitude
+- `toLatitude`: the second position's latitude
+- `toLongitude`: the second position's longitude
+
+**Returns**
+
+- the distance in kilometres
+
+##### fun within
+
+```kotlin
+fun within(
+    campsites: List<CampsiteModel>,
+    latitude: Double,
+    longitude: Double,
+    radiusKm: Double
+): List<NearbyCampsite>
+```
+
+Keeps the campsites inside the radius, nearest first. A campsite exactly on the
+radius is kept, and one with no map location is left out.
+
+
+**Parameters**
+
+- `campsites`: every campsite
+- `latitude`: the entrant's latitude
+- `longitude`: the entrant's longitude
+- `radiusKm`: the radius in kilometres
+
+**Returns**
+
+- the campsites inside it, with their distances
+
+##### fun withoutLocation
+
+```kotlin
+fun withoutLocation(campsites: List<CampsiteModel>): Int
+```
+
+Counts the campsites that can't be on the map.
+
+
+**Parameters**
+
+- `campsites`: every campsite
+
+**Returns**
+
+- how many have no map location
+
+##### fun distanceText
+
+```kotlin
+fun distanceText(km: Double): String
+```
+
+A distance as text.
+
+
+**Parameters**
+
+- `km`: the distance in kilometres
+
+**Returns**
+
+- e.g. "Less than 1 km away", "4.2 km away" or "128 km away"
+
+##### fun countText
+
+```kotlin
+fun countText(count: Int, radiusKm: Int): String
+```
+
+How many campsites were found, as text.
+
+
+**Parameters**
+
+- `count`: how many are inside the radius
+- `radiusKm`: the radius in kilometres
+
+**Returns**
+
+- e.g. "4 campsites within 100 km"
 
 </details>
 
@@ -5029,22 +5288,17 @@ blanks or zeros.
 ##### fun addRating
 
 ```kotlin
-fun addRating(
-    campsiteId: String,
-    rating: Double,
-    currentRatings: List<Double>,
-    onDone: (Boolean) -> Unit
-)
+fun addRating(campsiteId: String, rating: Double, onDone: (Boolean) -> Unit)
 ```
 
-Adds a new rating (1-5 stars) to a campsite's ratings list and updates Firestore.
+Adds a new rating (1-5 stars) to a campsite, as the entrant (US 01.13.01). It is
+added to the list as saved at that moment, so ratings given at once are all kept.
 
 
 **Parameters**
 
 - `campsiteId`: the campsite document id
 - `rating`: the rating score (1 to 5)
-- `currentRatings`: the current list of ratings
 - `onDone`: called with true if successful, false otherwise
 
 </details>
@@ -6603,6 +6857,7 @@ US 01.01.01 - Search by name, campground, or location.
 US 01.01.02 - Filter by location, occupancy, and dates.
 US 01.01.03 - Display matching campsite listings.
 US 01.01.05 - Tapping a campsite card opens its details.
+WOW factor (Map view) - Opens CampsiteMapScreen, the campsites within a radius.
 US 01.01.06, 01.02.01, 01.02.02 - The details show LotterySection, so the
 entrant can join or leave that campsite's lottery waitlist.
 
@@ -6744,6 +6999,9 @@ Renders the rating section on the campsite details view (US 01.13.01).
 Entrants who have a past reservation at this campsite can rate it from 1 to 5 stars,
 and the campsite's average rating updates after submission.
 
+Outstanding issues: no screen opens it; Browse and the QR details use RatingSection,
+which rates each stay once.
+
 
 **Parameters**
 
@@ -6827,6 +7085,130 @@ Outstanding issues: none known.
 - `load`: loads every campsite; Firestore by default, replaced in tests
 - `delete`: deletes a campsite by id and says whether it worked; Firestore by default, replaced in tests
 - `loadNames`: loads user id -> name, to show owners; Firestore by default, replaced in tests
+
+</details>
+
+### CampsiteMapScreen.kt
+
+Shown before the entrant has allowed the app to use their location. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/CampsiteMapScreen.kt))
+
+<details>
+<summary>Show details (6 documented declarations)</summary>
+
+#### val LOCATION_NEEDED
+
+```kotlin
+const val LOCATION_NEEDED
+```
+
+Shown before the entrant has allowed the app to use their location.
+
+#### val LOCATION_OFF
+
+```kotlin
+const val LOCATION_OFF
+```
+
+Shown when location is turned off in the phone's settings.
+
+#### val LOCATION_NOT_FOUND
+
+```kotlin
+const val LOCATION_NOT_FOUND
+```
+
+Shown when the phone couldn't find its position.
+
+#### fun CampsiteMapScreen
+
+```kotlin
+fun CampsiteMapScreen(
+    campsites: List<CampsiteModel>,
+    onBackClick: () -> Unit,
+    onCampsiteClick: (CampsiteModel) -> Unit,
+    radiusKm: Int = NearbyCampsites.DEFAULT_RADIUS_KM,
+    onRadiusChange: (Int) -> Unit = {},
+    loading: Boolean = false,
+    loadError: String = "",
+    locationAllowed: (() -> Boolean)? = null,
+    askForLocation: (((Boolean) -> Unit) -> Unit)? = null,
+    findLocation: (((LocationResult) -> Unit) -> (() -> Unit))? = null,
+    map: @Composable (LocationResult.Found, Int, List<NearbyCampsite>, (CampsiteModel) -> Unit) -> Unit = { position,
+    radius,
+    nearby,
+    onOpen -> NearbyMap(position, radius, nearby, onOpen) }
+)
+```
+
+The entrant's map of campsites within a radius of their phone (WOW factor: Map view).
+The entrant picks the radius; the map shows their position, the radius and a pin for
+each campsite inside it, and the list under it has the distances, nearest first.
+Browse Campsites opens it.
+
+It asks for the location permission when it opens. The position is kept in memory
+only while the screen is open.
+
+Outstanding issues: the map is an empty grid in a build without a Google Maps key
+(see README); the list still works. The position is found once, so a moving entrant
+has to press Find me again.
+
+
+**Parameters**
+
+- `campsites`: every campsite
+- `onBackClick`: called when the back arrow or the phone's back button is pressed
+- `onCampsiteClick`: called with the campsite the entrant opens
+- `radiusKm`: the chosen radius in kilometres
+- `onRadiusChange`: called with the radius the entrant picks
+- `loading`: true while the campsites are loading
+- `loadError`: shown instead of the count if the campsites couldn't be loaded, or ""
+- `locationAllowed`: says whether the app may use the location; Android's answer when null
+- `askForLocation`: asks for the permission and gives the answer; Android's dialog when null
+- `findLocation`: finds the phone and gives back what stops it; DeviceLocation when null
+- `map`: draws the map from the position, radius and campsites; a Google Map by default, replaced in tests
+
+#### fun NearbyMap
+
+```kotlin
+fun NearbyMap(
+    position: LocationResult.Found,
+    radiusKm: Int,
+    nearby: List<NearbyCampsite>,
+    onOpen: (CampsiteModel) -> Unit
+)
+```
+
+The map on CampsiteMapScreen: the entrant in blue, the radius as a circle, and a red
+pin for each campsite. Pressing a pin shows its name, and pressing the name opens it.
+Tests and previews get a placeholder (see LocalShowRealMaps).
+
+Outstanding issues: needs a Google Maps key in local.properties (see README).
+
+
+**Parameters**
+
+- `position`: where the entrant is
+- `radiusKm`: the radius in kilometres
+- `nearby`: the campsites inside it
+- `onOpen`: called with the campsite whose name is pressed
+
+#### fun radiusBounds
+
+```kotlin
+fun radiusBounds(center: LatLng, radiusKm: Int): LatLngBounds
+```
+
+The box around a circle, so the map can zoom to fit it.
+
+
+**Parameters**
+
+- `center`: the middle of the circle
+- `radiusKm`: the circle's radius in kilometres
+
+**Returns**
+
+- the box
 
 </details>
 
@@ -8054,9 +8436,9 @@ The Lottery tab (LotteryResultsTab) shows the entrant's draw results, and
 lets a winner reserve dates inside the booking period (US 02.05.01,
 US 02.04.04).
 
-The Reservations tab (ActiveReservationsTab) shows the active reservations.
+The Reservations tab (ActiveReservationsTab) shows the active and past reservations.
 
-Outstanding issues: past reservations aren't shown yet (US 01.06.02).
+Outstanding issues: none known.
 
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
