@@ -204,3 +204,25 @@ This page records who worked on each project deliverable and how AI tools were u
 > 4. Show past messages again, and notify entrants of owners' messages.
 > 5. Open the lottery offer from a win's notification, and add total cost to the CSV.
 > 6. Draft the acceptance evidence from the tests and code.
+
+### AI assistance
+#### Varun Talwar: OpenAI ChatGPT
+
+**Tool:**
+OpenAI. (2026). ChatGPT (GPT-6.2) [Large language model]. [https://chatgpt.com/](https://chatgpt.com/?utm_source=chatgpt.com) 
+used from November 6,2026 to November 30, 2026
+
+**Human credit:**
+All ideas and ways to separate the classes and designs were from the user and LLM was used for syntax, functions required for firebase, storage, Authentication pages, plugins required to implement the import statements. There was also help provided by the TA members for implementing the functions like Authentication.
+
+**Role of the AI tool:**
+> 1. **Code:** helped to debug and explained how to implement the ideas for admin repository, Storage of the images, profile pictures and also the event listeners for the database. It has also provided help for understanding of the syntax of firebase firestore instances and image picker. Also, it was used for getting to know the plugins required for the features to be implemented. LLM was also used to implement the database rules on the firebase which were coded in Javascript. These rules for storage and firebase database were provided by the LLM.
+
+**Prompts given:**
+>1. Provide me a syntax for firebase and event listeners also make a roadmap how can be implemented, 2026-11-14
+>2. Provide me the syntax, dependencies and make a roadmap how to implement, 2026-11-11
+>3. provide me the syntax, dependencies needed for image picker and how to upload, remove and update the profile picture, 2026-11-11
+>4. Help me to update the database rules and storage bucket rules on firebase console, how can I make them not expire, 2026-11-20
+
+  
+
