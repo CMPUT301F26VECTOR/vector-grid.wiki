@@ -1,0 +1,1 @@
+Just a reminder that these are mockups. The features shown are implemented and working in the app, but the app's UI looks ever so slightly different than the mockup.
