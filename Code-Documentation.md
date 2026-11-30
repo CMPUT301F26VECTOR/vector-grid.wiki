@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 115 Kotlin source files in the app (497 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 115 Kotlin source files in the app (505 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -1954,7 +1954,7 @@ Finds the phone's position once. Call it only when hasPermission is true.
 A notification saved in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/EntrantNotification.kt))
 
 <details>
-<summary>Show details (26 documented declarations)</summary>
+<summary>Show details (27 documented declarations)</summary>
 
 #### data class EntrantNotification
 
@@ -2010,6 +2010,14 @@ fun isOwnerMessage(): Boolean
 ```
 
 True if a campsite owner sent this message.
+
+##### fun isWin
+
+```kotlin
+fun isWin(): Boolean
+```
+
+True if the entrant won a lottery, so there is an offer to open (US 01.03.01).
 
 ##### fun title
 
@@ -3148,12 +3156,12 @@ Missing values become blanks or zero.
 The Lottery tab of My Reservations & Entries: the entrant's draw results (US 02.05.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/LotteryResultsTab.kt))
 
 <details>
-<summary>Show details (5 documented declarations)</summary>
+<summary>Show details (6 documented declarations)</summary>
 
 #### fun LotteryResultsTab
 
 ```kotlin
-fun LotteryResultsTab()
+fun LotteryResultsTab(offerLotteryId: String = "")
 ```
 
 The Lottery tab of My Reservations & Entries: the entrant's draw results
@@ -3168,6 +3176,11 @@ Supports campsite selection, date availability, offer decline,
 booking review and reservation confirmation.
 
 Outstanding issues: None known.
+
+
+**Parameters**
+
+- `offerLotteryId`: the lottery whose result is shown first, when its notification was tapped, or ""
 
 #### fun DeclineOfferConfirmationDialog
 
@@ -3281,6 +3294,27 @@ Outstanding issues: None known.
 - `initialStart`: first day already picked, in milliseconds (midnight UTC), for tests
 - `initialEnd`: last day already picked, in milliseconds (midnight UTC), for tests
 - `save`: saves the reservation, or gives null; Firestore by default, replaced in tests
+
+#### fun offerFirst
+
+```kotlin
+fun offerFirst(
+    results: List<LotteryResultNotification>,
+    lotteryId: String
+): List<LotteryResultNotification>
+```
+
+Puts one lottery's results first, and leaves the rest in order (US 01.03.01).
+
+
+**Parameters**
+
+- `results`: the entrant's lottery results
+- `lotteryId`: the lottery to put first, or "" for none
+
+**Returns**
+
+- the same results
 
 </details>
 
@@ -3956,7 +3990,7 @@ account is removed again so the email can be reused.
 Shows notifications as pop-ups on the phone, like "You won the lottery!". ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/PhoneNotifier.kt))
 
 <details>
-<summary>Show details (8 documented declarations)</summary>
+<summary>Show details (9 documented declarations)</summary>
 
 #### object PhoneNotifier
 
@@ -3969,7 +4003,7 @@ Shows notifications as pop-ups on the phone, like "You won the lottery!".
 NotificationWatcher (below) watches the entrant's notifications in
 Firestore while the app is open and shows a pop-up for each new one.
 If the entrant turned notifications off, nothing pops up (US 01.10.01).
-Tapping a pop-up opens the Notifications screen.
+Tapping a win opens its lottery offer, and any other pop-up the Notifications screen.
 
 Used for US 01.03.01, US 01.03.02 and US 01.10.01.
 
@@ -4020,6 +4054,25 @@ user first. Older phones always allow it.
 **Returns**
 
 - true if pop-ups are allowed
+
+##### fun intentFor
+
+```kotlin
+fun intentFor(context: Context, n: EntrantNotification): Intent
+```
+
+Picks what tapping a notification opens: the lottery offer for a win
+(US 01.03.01), and the Notifications screen for anything else.
+
+
+**Parameters**
+
+- `context`: the app context
+- `n`: the notification
+
+**Returns**
+
+- the intent that opens the screen
 
 ##### fun show
 
@@ -4499,7 +4552,7 @@ Outstanding issues: None known.
 Makes the text for a CSV file with the entrant's reservations, so they can download it and open it in Excel or Google Sheets. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/ReservationCsv.kt))
 
 <details>
-<summary>Show details (6 documented declarations)</summary>
+<summary>Show details (7 documented declarations)</summary>
 
 #### object ReservationCsv
 
@@ -4565,6 +4618,23 @@ Makes one line of the file for one reservation.
 **Returns**
 
 - the line
+
+##### fun costText
+
+```kotlin
+fun costText(cost: Double): String
+```
+
+Writes a cost with two decimals and no dollar sign, so a spreadsheet reads it as a number.
+
+
+**Parameters**
+
+- `cost`: the total cost, or 0 for a reservation saved before costs were kept
+
+**Returns**
+
+- the cost, like "126.00", or "" if it isn't known
 
 ##### fun clean
 
@@ -8542,7 +8612,7 @@ One message, with who wrote it and when.
 Opens the "My Reservations & Entries" screen (MyEntriesScreen). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MyEntriesActivity.kt))
 
 <details>
-<summary>Show details (1 documented declaration)</summary>
+<summary>Show details (5 documented declarations)</summary>
 
 #### class MyEntriesActivity
 
@@ -8552,9 +8622,9 @@ class MyEntriesActivity : ComponentActivity()
 
 Opens the "My Reservations & Entries" screen (MyEntriesScreen). Started by
 the "My Reservations & Entries" card on the entrant home screen. The back
-arrow closes it.
+arrow closes it. A win's notification opens it on the Lottery tab (US 01.03.01).
 
-Used for US 01.02.01 and US 01.02.02.
+Used for US 01.02.01, US 01.02.02 and US 01.03.01.
 
 Outstanding issues: None known.
 
@@ -8562,6 +8632,48 @@ Outstanding issues: None known.
 **AI assistance (Parneet Kaur):** part of this code was written with Claude; Parneet tested it and checked that it works.
 
 Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+##### companion object Companion
+
+```kotlin
+companion object
+```
+
+Which tab to open, and how to open a win's offer.
+
+##### val WAITLISTED_TAB
+
+```kotlin
+const val WAITLISTED_TAB
+```
+
+The position of the Waitlisted tab, which opens first.
+
+##### val LOTTERY_TAB
+
+```kotlin
+const val LOTTERY_TAB
+```
+
+The position of the Lottery tab, where offers are.
+
+##### fun offerIntent
+
+```kotlin
+fun offerIntent(context: Context, lotteryId: String): Intent
+```
+
+Makes the intent that opens a win's offer on the Lottery tab (US 01.03.01).
+
+
+**Parameters**
+
+- `context`: the app context
+- `lotteryId`: the lottery that was won, or "" if not known
+
+**Returns**
+
+- the intent
 
 </details>
 
@@ -8575,7 +8687,12 @@ The "My Reservations & Entries" screen from our mockups (entrant screen 9). ([so
 #### fun MyEntriesScreen
 
 ```kotlin
-fun MyEntriesScreen(onBackClick: () -> Unit)
+fun MyEntriesScreen(
+    onBackClick: () -> Unit,
+    startTab: Int = MyEntriesActivity.WAITLISTED_TAB,
+    offerLotteryId: String = "",
+    lotteryTab: @Composable (String) -> Unit = { LotteryResultsTab(it) }
+)
 ```
 
 The "My Reservations & Entries" screen from our mockups (entrant screen 9).
@@ -8602,6 +8719,9 @@ Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://cl
 **Parameters**
 
 - `onBackClick`: called when the back arrow is pressed
+- `startTab`: the tab that is open first
+- `offerLotteryId`: the lottery whose offer is shown first on the Lottery tab, or ""
+- `lotteryTab`: shows the Lottery tab for that lottery; replaced in tests
 
 #### fun WaitlistedTab
 
@@ -8839,7 +8959,7 @@ fun NotificationsScreen(onBackClick: () -> Unit)
 ```
 
 The entrant's Notifications screen. It opens from the "Notifications" card
-on the home screen, or when a pop-up is tapped.
+on the home screen, or when a pop-up is tapped. Tapping a win opens its offer.
 
 It shows all the entrant's notifications: lottery wins and losses,
 reservations, cancellations and owner messages. At the top there is a
@@ -8877,7 +8997,13 @@ The switch to turn notifications on or off (US 01.10.01).
 #### fun NotificationCard
 
 ```kotlin
-fun NotificationCard(title: String, campsiteName: String, text: String, time: String)
+fun NotificationCard(
+    title: String,
+    campsiteName: String,
+    text: String,
+    time: String,
+    onClick: (() -> Unit)? = null
+)
 ```
 
 One notification in the list.
@@ -8889,6 +9015,7 @@ One notification in the list.
 - `campsiteName`: the campsite name, or "" if we don't know it
 - `text`: the notification text
 - `time`: when it was sent
+- `onClick`: called when the card is tapped, or null if there is nothing to open
 
 </details>
 
