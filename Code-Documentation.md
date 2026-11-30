@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 114 Kotlin source files in the app (488 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 115 Kotlin source files in the app (492 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -109,6 +109,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [NotificationsScreen.kt](#notificationsscreenkt): The entrant's Notifications screen.
   - [OwnerCardUIforList.kt](#ownercarduiforlistkt): One owner on the admin's list, with a delete button that asks first.
   - [OwnerHomeScreenUI.kt](#ownerhomescreenuikt): The campsite owner's home screen: a welcome line and cards for the owner's screens, in the app's green look (the same as Browse Campsites and the entrant home).
+  - [OwnerNotificationLogScreen.kt](#ownernotificationlogscreenkt): The owner's log screens, opened from the owner home screen.
   - [OwnerNotifyEntrantsScreen.kt](#ownernotifyentrantsscreenkt): Screen where the owner writes a notification to everyone on a lottery's waitlist (US 02.10.01).
   - [OwnerProfileListUI.kt](#ownerprofilelistuikt): The admin's list of campsite owners, where one can be deleted.
   - [OwnerReservationsScreen.kt](#ownerreservationsscreenkt): Reservations screen for the campsite owner, with three tabs
@@ -5910,7 +5911,7 @@ entrant wrote are kept.
 Saves and loads notifications in the Firestore "notifications" collection. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/NotificationRepository.kt))
 
 <details>
-<summary>Show details (8 documented declarations)</summary>
+<summary>Show details (10 documented declarations)</summary>
 
 #### object NotificationRepository
 
@@ -6040,6 +6041,41 @@ fun loadNamesForAdmin(onResult: (Map<String, String>) -> Unit)
 ```
 
 Loads the names of users and campsites, so the admin log can show
+names instead of ids.
+
+
+**Parameters**
+
+- `onResult`: gets a map of id to name
+
+##### fun getSentNotificationsForOwner
+
+```kotlin
+fun getSentNotificationsForOwner(
+    onResult: (List<EntrantNotification>) -> Unit,
+    onError: (String) -> Unit,
+    ownerId: String
+)
+```
+
+Loads the messages campsite owners sent to entrants (US 02.10.02).
+Owners' messages are saved in the "notification_logs" collection
+(US 02.10.01), so each one is changed into an EntrantNotification
+with type "ownerMessage".
+
+
+**Parameters**
+
+- `onResult`: gets the owner messages, newest first
+- `onError`: gets an error message if loading failed
+
+##### fun loadNamesForOwner
+
+```kotlin
+fun loadNamesForOwner(onResult: (Map<String, String>) -> Unit)
+```
+
+Loads the names of users and campsites, so the owner log can show
 names instead of ids.
 
 
@@ -8820,6 +8856,7 @@ fun OwnerHomeScreenUI(
     onRegisterClick: () -> Unit = {},
     onMyCampsitesClick: () -> Unit = {},
     onReservationsClick: () -> Unit = {},
+    onNotificationsClick: () -> Unit = {},
     adminActing: Boolean = false
 )
 ```
@@ -8843,6 +8880,57 @@ cards still open the right screens.
 - `onMyCampsitesClick`: called when My Campsites is pressed
 - `onReservationsClick`: called when Reservations is pressed
 - `adminActing`: true when an admin uses the owner screens (US 03.11.01), so the button says it goes back to the admin home **AI assistance (Samarth Sathya Karthik):** the Reservations card was implemented using Claude AI; Samarth tested it and checked that it works. Anthropic. (2026). *Claude* (Claude Opus 5.5) [Large language model]. https://claude.ai
+
+</details>
+
+### OwnerNotificationLogScreen.kt
+
+The owner's log screens, opened from the owner home screen. ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/OwnerNotificationLogScreen.kt))
+
+<details>
+<summary>Show details (2 documented declarations)</summary>
+
+#### fun OwnerNotificationLogScreen
+
+```kotlin
+fun OwnerNotificationLogScreen(onBack: () -> Unit, ownerId: String)
+```
+
+The owner's log screens, opened from the owner home screen.
+
+Adapted from NotificationLogsUI in NotificationLogsUI.kt
+
+
+
+**Parameters**
+
+- `onBack`: called when the back arrow or "Go Back" is pressed
+- `ownerId`: owner's Firestore ID
+
+#### fun OwnerNotificationLogList
+
+```kotlin
+fun OwnerNotificationLogList(
+    title: String,
+    logs: List<EntrantNotification>,
+    names: Map<String, String>,
+    loading: Boolean,
+    message: String,
+    onBack: () -> Unit
+)
+```
+
+The list part of the log screen. Adapted from NotificationLogList in NotificationLogsUI.kt
+
+
+**Parameters**
+
+- `title`: the screen's title
+- `logs`: the notifications to show, newest first
+- `names`: a map of id to name for users and campsites
+- `loading`: true while the logs are loading
+- `message`: an error message, or ""
+- `onBack`: called when the back arrow or "Go Back" is pressed
 
 </details>
 
