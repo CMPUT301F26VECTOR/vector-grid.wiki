@@ -162,16 +162,15 @@ The following table records the Part 4 responsibilities based on the GitHub issu
 
 ### Sprint Review
 
-| **Team Member** | **Progress and Outcomes** |
+| Team Member | Progress and Outcomes |
 | --- | --- |
-| Deepali | Implemented declining reservation offers and displaying declined status to campsite owners. |
-| Varun | Developed Part 4 admin and entrant functionality, including admin image deletion. |
-| Parneet | Lottery notifications, reservation notifications and QR scanning remained assigned for completion. |
-| Marissa | Continued integrating owner notification functionality with the main branch. |
-| Samarth | Implemented owner reservation lists, booked dates, lottery editing and campsite image functionality. |
-| Mirah | Implemented campsite rules agreement and owner reservation rejection functionality. |
-| Khadijah | Added the six new user story issues and prepared the associated development work. |
-
+| Deepali | Implemented declining reservation offers, confirmation before declining and displaying declined status to campsite owners. Added UI tests and closed US 01.04.03. |
+| Varun | Implemented admin campsite browsing and removal, profile browsing and removal, image browsing and removal, campsite owner removal and entrant profile image management (US 03.01.01, 03.02.01, 03.03.01, 03.04.01, 03.05.01, 03.06.01, 03.07.01, 01.08.02). Further improvements were carried forward to Sprint 5. |
+| Parneet | Responsible for entrant notifications, reservation and cancellation confirmations, QR code scanning and admin logs. Implementation was carried forward to Sprint 5. |
+| Marissa | Worked on integrating owner notification functionality with the main branch (US 02.10.01). |
+| Samarth | Implemented campsite image upload, campsite editing, lottery editing, booked dates and active, past and cancelled reservation lists (US 02.01.02, 02.01.03, 02.04.06, 02.06.01, 02.07.01, 02.07.02, 02.07.03). Added unit and UI tests. Further improvements were carried forward to Sprint 5. |
+| Mirah | Implemented owner reservation rejection and campsite rules agreement before reservation confirmation (US 02.08.01, 02.11.01). |
+| Khadijah | Created six additional user story issues and merged reservation decline functionality and UI tests. |
 ### Sprint Outcome
 
 Development of Part 4 features was underway. The decline reservation offer story was closed while other features were implemented or remained in progress.
@@ -205,7 +204,7 @@ The team asked the TA whether permission from other campsite owners was required
 
 The team decided not to implement a separate permission request process. Instead, campsite owners can remove their own campsite from a lottery before the registration period begins.
 
-Based on the clarification provided in the Canvas discussion, the team implemented an option for admins to force a lottery draw. Once the registration period ends, the lottery is automatically drawn the next time the respective campsite owner or an admin opens the application. Admins can also manually trigger a lottery draw for demonstration purposes.
+Based on the clarification provided in the Canvas discussion, the team implemented an option for admins to force a lottery draw. Once the registration period ends, the lottery is automatically drawn the next time the respective campsite owner opens the application. Admins can also manually trigger a lottery draw for demonstration purposes.
 
 The team continued communicating through Discord to coordinate the remaining implementation, testing and integration work.
 
