@@ -236,8 +236,6 @@ Additional regression tests and fixes were added during final integration.
 
 All 66 user story issues were marked closed by the final checkpoint.
 
-Admin message logging was implemented but complete retrieval of reservation messages remained an area requiring verification.
-
 The team integrated its contributions into the main branch and prepared the application for the final checkpoint and live demonstration.
 
 ### AI Acknowledgment
