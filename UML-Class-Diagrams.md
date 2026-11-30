@@ -2,23 +2,25 @@ Project Part 4 deliverable: the object-oriented design of vector-grid as a UML c
 
 **Current snapshot:** `main` @ `d918f5a`, 30 November 2026
 
+**Editable source (Google Drive, comment access):** https://drive.google.com/file/d/1Xea8Bz0MFscQpDGnlWL1mHB396q6pzGo/view?usp=sharing
+
 ## 1. Model classes
 
-![UML class diagram: model classes](https://github.com/user-attachments/assets/2b19f680-5b01-4f27-bdba-cd9c8c839b8c)
+![UML class diagram: model classes](https://github.com/user-attachments/assets/cd9ac2ae-1d33-4e83-a53f-0070ad32c23c)
 
-**[⬇ Download the full-size diagram: model classes (PNG, 8000 × 6270 px)](https://github.com/user-attachments/assets/2b19f680-5b01-4f27-bdba-cd9c8c839b8c)**
+**[⬇ Download the full-size diagram: model classes (PNG, 8976 × 7077 px)](https://github.com/user-attachments/assets/cd9ac2ae-1d33-4e83-a53f-0070ad32c23c)**
 
 ## 2. Control and data classes
 
-![UML class diagram: control and data classes](https://github.com/user-attachments/assets/a4472ff6-ef39-4e9e-b074-5a782e437ea2)
+![UML class diagram: control and data classes](https://github.com/user-attachments/assets/a7c310f7-b5a9-4dbc-81c2-09d2a2a225bf)
 
-**[⬇ Download the full-size diagram: control and data classes (PNG, 8000 × 5508 px)](https://github.com/user-attachments/assets/a4472ff6-ef39-4e9e-b074-5a782e437ea2)**
+**[⬇ Download the full-size diagram: control and data classes (PNG, 9774 × 6771 px)](https://github.com/user-attachments/assets/a7c310f7-b5a9-4dbc-81c2-09d2a2a225bf)**
 
 ## 3. Activities and screens
 
-![UML class diagram: activities and screens](https://github.com/user-attachments/assets/2c99fe09-a79f-4753-ba11-3d18725c3e84)
+![UML class diagram: activities and screens](https://github.com/user-attachments/assets/4f19bbea-5921-4e29-b3e1-fd55008e075b)
 
-**[⬇ Download the full-size diagram: activities and screens (PNG, 8000 × 2159 px)](https://github.com/user-attachments/assets/2c99fe09-a79f-4753-ba11-3d18725c3e84)**
+**[⬇ Download the full-size diagram: activities and screens (PNG, 10596 × 2862 px)](https://github.com/user-attachments/assets/4f19bbea-5921-4e29-b3e1-fd55008e075b)**
 
 ## Legend
 
