@@ -1,6 +1,6 @@
 # Code Documentation
 
-Documentation for all 114 Kotlin source files in the app (487 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
+Documentation for all 114 Kotlin source files in the app (488 documented classes, functions and properties), taken from the KDoc comments in the code. This page is rebuilt automatically on every push to `main` by `.github/workflows/wiki-code-docs.yml`, so it always matches the current code. To change it, edit the comments in the code, not this page.
 
 The same documentation as a full Dokka website: **https://cmput301f26vector.github.io/vector-grid/**
 
@@ -63,7 +63,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [EntrantAuthManager.kt](#entrantauthmanagerkt): Signs entrants in with their device, with no username or password (Firebase anonymous sign-in), and makes sure each entrant has a profile in the Firestore "Users" collection with role "entrant".
   - [FirebaseSecurity.kt](#firebasesecuritykt): The app's Firebase connections, shared by every screen.
   - [LotteryRepository.kt](#lotteryrepositorykt): Saves and loads lotteries in the Firestore "lotteries" collection.
-  - [MessageRepository.kt](#messagerepositorykt): Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01).
+  - [MessageRepository.kt](#messagerepositorykt): Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01, 02.12.01).
   - [NotificationRepository.kt](#notificationrepositorykt): Saves and loads notifications in the Firestore "notifications" collection.
   - [RatingRepository.kt](#ratingrepositorykt): Lets an entrant rate a campsite they stayed at (US 01.13.01).
   - [ReservationRepository.kt](#reservationrepositorykt): Saves and loads lottery winners' reservations in the Firestore "reservations" collection (US 02.04.04), and loads the draw notifications for an entrant from the "notifications" collection (US 02.05.01).
@@ -101,7 +101,7 @@ The same documentation as a full Dokka website: **https://cmput301f26vector.gith
   - [LotteryEntrantsScreen.kt](#lotteryentrantsscreenkt): Loads every lottery for a campsite and shows the newest one first; when the campsite has more than one, the owner can pick which to see (US 02.09.01).
   - [LotteryUI.kt](#lotteryuikt): The lottery part of the entrant's campsite details screen.
   - [MainActivity.kt](#mainactivitykt): The screen the app opens on.
-  - [MessagingScreen.kt](#messagingscreenkt): The messages about one reservation, oldest first, with a box to write another (US 01.14.01, and for the owner's side US 02.12.01).
+  - [MessagingScreen.kt](#messagingscreenkt): The messages about one reservation, oldest first, with a box to write another (US 01.14.01, 02.12.01).
   - [MyEntriesActivity.kt](#myentriesactivitykt): Opens the "My Reservations & Entries" screen (MyEntriesScreen).
   - [MyEntriesScreen.kt](#myentriesscreenkt): The "My Reservations & Entries" screen from our mockups (entrant screen 9).
   - [NotificationLogsUI.kt](#notificationlogsuikt): The admin's log screens, opened from the admin home screen.
@@ -1746,7 +1746,7 @@ fun ComposeMessageComponent(
     isOwner: Boolean,
     senderId: String = if (isOwner) reservationId else FirebaseSecurity.auth.currentUser?.uid ?: "",
     send: (Message, (Boolean) -> Unit) -> Unit = { message,
-    onDone -> MessageRepository.save(message, onDone) }
+    onDone -> MessageRepository.save(message, if (isOwner) FirebaseSecurity.ownerDb else FirebaseSecurity.db, onDone) }
 )
 ```
 
@@ -3111,7 +3111,6 @@ period (US 02.04.04); the reservation is then shown on the card.
 
 An entrant with a reservation can also write a message to the campsite
 owner from it (US 01.14.01, see MessagingScreen).
-The owner can't read the entrant's messages yet; that is the owner's story (US 02.12.01).
 
 Supports campsite selection, date availability, offer decline,
 booking review and reservation confirmation.
@@ -3435,7 +3434,7 @@ Saved in the Firestore "messages" collection by MessageRepository, one
 document per message. The owner is found through the campsite, so no owner id
 is stored here.
 
-Outstanding issues: no owner screen opens the messages yet (US 02.12.01).
+Outstanding issues: none known.
 
 
 **Properties**
@@ -5783,10 +5782,10 @@ Fields that older lotteries don't have get safe defaults.
 
 ### MessageRepository.kt
 
-Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessageRepository.kt))
+Saves messages between entrants and campsite owners in the Firestore "messages" collection (US 01.14.01, 02.12.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessageRepository.kt))
 
 <details>
-<summary>Show details (5 documented declarations)</summary>
+<summary>Show details (6 documented declarations)</summary>
 
 #### object MessageRepository
 
@@ -5795,18 +5794,23 @@ object MessageRepository
 ```
 
 Saves messages between entrants and campsite owners in the Firestore "messages"
-collection (US 01.14.01). Uses the entrant's login (FirebaseSecurity.db).
+collection (US 01.14.01, 02.12.01). Uses the entrant's login unless the caller
+passes the owner's (FirebaseSecurity.ownerDb).
 
 One document per message, so the owner's story can show or remove a single
 message later.
 
-Outstanding issues: an owner on a phone with no entrant signed in can't use it
-yet, because it uses the entrant's login (US 02.12.01).
+Outstanding issues: messages sent on Nov 29, 2026 were saved under the lottery's id,
+which every winner shares, so owners' replies from then can't be shown.
 
 ##### fun save
 
 ```kotlin
-fun save(message: Message, onDone: (Boolean) -> Unit = {})
+fun save(
+    message: Message,
+    db: FirebaseFirestore = FirebaseSecurity.db,
+    onDone: (Boolean) -> Unit = {}
+)
 ```
 
 Saves one message.
@@ -5815,6 +5819,7 @@ Saves one message.
 **Parameters**
 
 - `message`: the message to save
+- `db`: the session to save with; the entrant's by default
 - `onDone`: gets true once Firestore has saved it, or false if it failed
 
 ##### fun toMap
@@ -5855,17 +5860,48 @@ Builds a message back from a Firestore document's data. Missing values become bl
 ##### fun getMessageThread
 
 ```kotlin
-fun getMessageThread(reservationId: String, onResult: (List<Message>?) -> Unit)
+fun getMessageThread(
+    reservationId: String,
+    lotteryId: String = "",
+    entrantId: String = "",
+    db: FirebaseFirestore = FirebaseSecurity.db,
+    onResult: (List<Message>?) -> Unit
+)
 ```
 
 Loads the messages about one reservation, oldest first. They are sorted here, so
-Firestore needs no extra index.
+Firestore needs no extra index. If the older messages can't be loaded, the rest
+are still given.
 
 
 **Parameters**
 
 - `reservationId`: the reservation
+- `lotteryId`: the lottery that was won, to find the entrant's older messages, or ""
+- `entrantId`: the entrant who made the reservation, or ""
+- `db`: the session to load with; the entrant's by default
 - `onResult`: gets the messages, or null if loading failed
+
+##### fun mergeThread
+
+```kotlin
+fun mergeThread(current: List<Message>, older: List<Message>, entrantId: String): List<Message>
+```
+
+Puts a reservation's messages together with the entrant's older ones. Older ones
+were saved under the lottery's id, which every winner shares, so only the ones this
+entrant wrote are kept.
+
+
+**Parameters**
+
+- `current`: the messages saved under the reservation
+- `older`: the messages saved under its lottery
+- `entrantId`: the entrant who made the reservation
+
+**Returns**
+
+- the messages, oldest first, each once
 
 </details>
 
@@ -8333,7 +8369,7 @@ Android Studio preview of CampsiteDetailedCard with a sample campsite.
 
 ### MessagingScreen.kt
 
-The messages about one reservation, oldest first, with a box to write another (US 01.14.01, and for the owner's side US 02.12.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessagingScreen.kt))
+The messages about one reservation, oldest first, with a box to write another (US 01.14.01, 02.12.01). ([source](https://github.com/CMPUT301F26VECTOR/vector-grid/blob/main/Project_halfway/app/src/main/java/com/example/project_halfway/MessagingScreen.kt))
 
 <details>
 <summary>Show details (2 documented declarations)</summary>
@@ -8345,18 +8381,23 @@ fun MessagingScreen(
     reservationId: String,
     isOwner: Boolean,
     onBackClick: () -> Unit = {},
+    lotteryId: String = "",
+    entrantId: String = "",
     load: (String, (List<Message>?) -> Unit) -> Unit = { id,
-    onResult -> MessageRepository.getMessageThread(id, onResult) },
+    onResult -> val db = if (isOwner) FirebaseSecurity.ownerDb else FirebaseSecurity.db MessageRepository.getMessageThread(id, lotteryId, entrantId, db, onResult) },
     send: (Message, (Boolean) -> Unit) -> Unit = { message,
-    onDone -> MessageRepository.save(message, onDone) }
+    onDone -> MessageRepository.save(message, if (isOwner) FirebaseSecurity.ownerDb else FirebaseSecurity.db, onDone) }
 )
 ```
 
 The messages about one reservation, oldest first, with a box to write another
-(US 01.14.01, and for the owner's side US 02.12.01).
+(US 01.14.01, 02.12.01).
+
+It covers the whole screen, so it looks the same wherever it is opened from: the
+Lottery tab, or a reservation card inside a scrolling list.
 
 Outstanding issues: new messages from the other person show once it is opened
-again. No owner screen opens it yet (US 02.12.01).
+again, and the other person isn't notified.
 
 
 **Parameters**
@@ -8364,7 +8405,9 @@ again. No owner screen opens it yet (US 02.12.01).
 - `reservationId`: the reservation the messages are about
 - `isOwner`: true when the campsite owner is looking
 - `onBackClick`: called when the back arrow or the phone's back button is pressed
-- `load`: loads the messages; Firestore by default, replaced in tests
+- `lotteryId`: the lottery that was won, to also find the entrant's older messages, or ""
+- `entrantId`: the entrant who made the reservation, or ""
+- `load`: loads the messages; Firestore with the right login by default, replaced in tests
 - `send`: saves a message and says whether it worked; Firestore by default, replaced in tests
 
 #### fun MessageCard
